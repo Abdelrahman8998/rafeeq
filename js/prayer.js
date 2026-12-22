@@ -18,17 +18,9 @@
   let savedMethod = load('method');
   if (savedMethod && !Object.hasOwn(methods, savedMethod)) savedMethod = '';
   let madhab = load('asr') === 'hanafi' ? 'hanafi' : 'shafi';
-  let toggles = load('alerts');
-  if (!toggles) {
-    toggles = {};
-    for (const key of keys) {
-      try { toggles[key] = localStorage.getItem('adhan_' + key[0].toUpperCase() + key.slice(1)) !== 'false'; }
-      catch { toggles[key] = true; }
-    }
-  }
-  let armed = false, previewing = false, lastTick = Date.now(), calendarKey = '', zoneKey = '', timeFmt, gregFmt, hijriFmt, dayFmt;
+  let armed = false, lastTick = Date.now(), calendarKey = '', zoneKey = '', timeFmt, gregFmt, hijriFmt, dayFmt;
   let today = [], events = [], active = '', searched = [], placeRequest = 0;
-  const audio = $('adhan-audio');
+  let audioContext, audioBuffer, source;
   function fmt(zone) {
     if (zoneKey === zone) return;
     zoneKey = zone;
@@ -71,56 +63,58 @@
     const box = $('prayers-list');
     box.innerHTML = today.map(({key,when}) => `<div class="prayer-item" id="prayer-${key}">
       <div class="prayer-name-group"><i class="fas fa-${icons[key]} prayer-icon" aria-hidden="true"></i><span>${names[key]}</span></div>
-      <div class="time-control-group"><span class="prayer-time">${Number.isFinite(when) ? timeFmt.format(when) : 'غير متاح'}</span>
-      <button class="adhan-toggle ${toggles[key] ? 'enabled' : 'disabled'}" type="button" data-prayer="${key}" aria-label="أذان ${names[key]}" aria-pressed="${!!toggles[key]}" ${Number.isFinite(when) ? '' : 'disabled'}><i aria-hidden="true" class="fas fa-${toggles[key] ? 'bell' : 'bell-slash'}"></i></button></div>
+      <div class="time-control-group"><span class="prayer-time">${Number.isFinite(when) ? timeFmt.format(when) : 'غير متاح'}</span></div>
     </div>`).join('');
   }
-  $('prayers-list').addEventListener('click', (e) => {
-    const button = e.target.closest('[data-prayer]');
-    if (!button) return;
-    const k = button.dataset.prayer;
-    toggles[k] = !toggles[k];
-    save('alerts', toggles);
-    button.setAttribute('aria-pressed', String(toggles[k]));
-    button.classList.toggle('enabled', toggles[k]);
-    button.classList.toggle('disabled', !toggles[k]);
-    button.firstElementChild.className = toggles[k] ? 'fas fa-bell' : 'fas fa-bell-slash';
-    if (toggles[k] && !armed) $('adhan-status').textContent = 'اضغط «تفعيل الصوت» لتشغيل الأذان في هذه الصفحة.';
-  });
   function stopAudio() {
-    previewing = false;
-    audio.pause();
-    if (audio.readyState) audio.currentTime = 0;
+    if (source) {
+      source.onended = null;
+      try { source.stop(); } catch {}
+      source.disconnect();
+      source = undefined;
+    }
     $('adhan-stop').hidden = true;
   }
-  audio.addEventListener('ended', stopAudio);
   $('adhan-stop').addEventListener('click', stopAudio);
+  function playAudio() {
+    if (!audioContext || audioContext.state !== 'running' || !audioBuffer) throw new Error('Audio unavailable');
+    stopAudio();
+    source = audioContext.createBufferSource();
+    source.buffer = audioBuffer;
+    source.connect(audioContext.destination);
+    source.onended = stopAudio;
+    source.start();
+    $('adhan-stop').hidden = false;
+  }
   $('adhan-enable').addEventListener('click', async () => {
+    const button = $('adhan-enable');
     if (armed) {
       armed = false;
       stopAudio();
-      $('adhan-enable').textContent = 'تفعيل الصوت';
+      button.textContent = 'تفعيل الصوت';
+      button.setAttribute('aria-pressed','false');
       $('adhan-status').textContent = 'صوت الأذان متوقف.';
       return;
     }
-    // Play the same media element from an explicit tap, then reuse it at prayer time.
+    // Unlock Web Audio from the user's tap without playing any preview audio.
+    button.disabled = true;
     try {
-      await audio.play();
-      stopAudio();
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) throw new Error('AudioContext unavailable');
+      audioContext ||= new Audio();
+      await audioContext.resume();
+      if (!audioBuffer) {
+        const response = await fetch('./assets/audio/adhan.mp3');
+        if (!response.ok) throw new Error('Cannot load adhan');
+        audioBuffer = await audioContext.decodeAudioData(await response.arrayBuffer());
+      }
       armed = true;
       lastTick = Date.now();
-      $('adhan-enable').textContent = 'إيقاف التنبيه الصوتي';
-      $('adhan-status').textContent = 'صوت الأذان مفعّل طالما هذه الصفحة على الشاشة.';
-    } catch { $('adhan-status').textContent = 'تعذّر تفعيل الصوت. اضغط مرة أخرى وتأكد أن المتصفح يسمح به.'; }
-  });
-  $('adhan-preview').addEventListener('click', async () => {
-    try {
-      stopAudio();
-      await audio.play();
-      previewing = true;
-      $('adhan-stop').hidden = false;
-      $('adhan-status').textContent = 'يعمل الآن تسجيل الأذان التجريبي.';
-    } catch { $('adhan-status').textContent = 'تعذّر تشغيل التسجيل في هذا المتصفح.'; }
+      button.textContent = 'إيقاف صوت الأذان';
+      button.setAttribute('aria-pressed','true');
+      $('adhan-status').textContent = 'صوت الأذان مفعّل لهذه الصفحة.';
+    } catch { $('adhan-status').textContent = 'تعذّر تفعيل الصوت. تأكّد من سماح المتصفح بالصوت ثم أعد المحاولة.'; }
+    finally { button.disabled = false; }
   });
   function notificationsLabel() {
     $('adhan-notify').textContent = !('Notification' in window) || !('serviceWorker' in navigator) ? 'الإشعارات غير مدعومة' : Notification.permission === 'granted' ? 'الإشعارات مسموحة' : 'السماح بالإشعارات';
@@ -142,13 +136,14 @@
     save('last-' + event.key, event.when);
     const title = 'حان وقت صلاة ' + names[event.key];
     $('adhan-status').textContent = title;
-    if (armed && !previewing) {
-      stopAudio();
-      audio.play().then(() => { $('adhan-stop').hidden = false; }).catch(() => {
+    if (armed) {
+      try { playAudio(); }
+      catch {
         armed = false;
         $('adhan-enable').textContent = 'تفعيل الصوت';
+        $('adhan-enable').setAttribute('aria-pressed','false');
         $('adhan-status').textContent = title + '، لكن المتصفح منع الصوت. فعّله مجددًا.';
-      });
+      }
     }
     if (notify) {
       try {
@@ -164,7 +159,7 @@
     calendar(now);
     $('liveClock').textContent = timeFmt.format(now);
     if (!document.hidden && ms >= lastTick && ms - lastTick <= 15000) {
-      const due = events.find(x => toggles[x.key] && x.when > lastTick && x.when <= ms);
+      const due = events.find(x => x.when > lastTick && x.when <= ms);
       if (due) void announce(due);
     }
     lastTick = ms;
@@ -240,7 +235,7 @@
   for (const [value, label] of Object.entries(methods)) $('prayer-method').add(new Option(label,value));
   $('prayer-method').addEventListener('change', (e) => { savedMethod = e.target.value; save('method', savedMethod); refresh(); });
   $('asr-method').addEventListener('change', (e) => { madhab = e.target.value; save('asr', madhab); refresh(); });
-  document.addEventListener('visibilitychange', () => { lastTick = Date.now(); if (!document.hidden) tick(); });
+  document.addEventListener('visibilitychange', () => { lastTick = Date.now(); if (document.hidden) stopAudio(); else tick(); });
   refresh();
   setInterval(tick, 1000);
 })();

@@ -379,7 +379,7 @@
     <link rel="stylesheet" href="assets/shell.css">
     <script defer src="js/shell.js"></script>
 </head>
-<body>
+<body class="page-qibla">
 
     <div id="loader-overlay">
         <div class="premium-spinner"></div>
@@ -391,7 +391,7 @@
         <div class="luxury-header fade-up">
             <h1><i class="fas fa-kaaba"></i> اتجاه القبلة</h1>
             <div id="statusBadge" class="status-badge">
-                <i class="fas fa-location-crosshairs"></i> جاري جلب الموقع...
+                <i class="fas fa-location-crosshairs"></i> تحديد الموقع…
             </div>
         </div>
 
@@ -413,7 +413,7 @@
         </div>
 
         <div class="instruction-card fade-up">
-            <p id="bearing-text" role="status"></p><p id="instructionText">يرجى وضع الهاتف بشكل أفقي (مسطح) بعيداً عن المعادن، وتحريكه على شكل رقم 8 باللغة الإنجليزية (∞) لضمان معايرة البوصلة بدقة عالية.</p>
+            <p id="bearing-text" role="status"></p><p id="instructionText">يرجى وضع الهاتف بشكل أفقي (مسطح) بعيدًا عن المعادن. لو لاحظت اختلاف الاتجاه، حرّكه على شكل رقم 8 لمعايرة البوصلة.</p>
             <button id="permissionBtn" class="action-btn" onclick="requestCompassPermission()">تفعيل البوصلة</button>
         </div>
 
@@ -487,7 +487,7 @@
                     qiblaAngle = calculateQibla(lat, lng);
                     document.getElementById('bearing-text').textContent = `اتجاه القبلة: ${Math.round(qiblaAngle)}° من الشمال الحقيقي`;
                     qiblaIndicator.style.transform = `rotate(${qiblaAngle}deg)`;
-                    updateStatus("تم الحساب. جاري توجيه البوصلة...");
+                    updateStatus("تم حساب اتجاه القبلة");
                     initCompass();
                 },
                 (error) => {
@@ -579,9 +579,9 @@
                 .then(response => {
                     if (response === 'granted') {
                         permissionBtn.style.display = 'none';
-                        document.getElementById('instructionText').innerText = "يرجى وضع الهاتف بشكل أفقي (مسطح) بعيداً عن المعادن، وتحريكه على شكل رقم 8 باللغة الإنجليزية (∞) لضمان معايرة البوصلة بدقة عالية.";
+                        document.getElementById('instructionText').innerText = "يرجى وضع الهاتف بشكل أفقي (مسطح) بعيدًا عن المعادن. لو لاحظت اختلاف الاتجاه، حرّكه على شكل رقم 8 لمعايرة البوصلة.";
                         window.addEventListener('deviceorientation', handleOrientation, true);
-                        updateStatus("جاري البحث عن الاتجاه...");
+                        updateStatus("حرّك الهاتف لقراءة الاتجاه");
                     } else {
                         updateStatus("تم رفض إذن البوصلة", "error");
                     }

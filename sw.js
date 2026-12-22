@@ -1,5 +1,5 @@
 const PREFIX = 'rafiq-al-muslim-shell-';
-const CACHE = PREFIX + '1.0.1';
+const CACHE = PREFIX + '1.1.0';
 const path = (name) => new URL(name, self.registration.scope).href;
 const files = new Set([
   './', 'index.html', 'quran.html', 'azkar.html', 'prayer.html', 'qibla.html', 'radio.html',

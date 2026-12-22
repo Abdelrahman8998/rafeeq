@@ -485,7 +485,7 @@
     <link rel="stylesheet" href="assets/shell.css">
     <script defer src="js/shell.js"></script>
 </head>
-<body>
+<body class="page-prayer">
 
 
     <div class="container" id="app-container">
@@ -505,7 +505,7 @@
         <!-- مربع البحث المخفي -->
         <details class="shell-card city-panel" id="location-panel">
             <summary>تغيير الموقع وطريقة الحساب</summary>
-            <form id="city-search" class="city-search"><label class="visually-hidden" for="search-input">اسم المدينة</label><input id="search-input" type="search" placeholder="اسم المدينة (مثال: مكة)" required><button class="shell-button" type="submit">بحث</button></form>
+            <form id="city-search" class="city-search"><label for="search-input">اسم المدينة</label><input id="search-input" type="search" autocomplete="off" required><button class="shell-button" type="submit">بحث</button></form>
             <button class="shell-button secondary" type="button" id="use-gps">استخدم موقع الجهاز</button>
             <p id="city-status" role="status"></p><div id="city-results"></div>
             <div class="method-selects">
@@ -527,28 +527,26 @@
                 </div>
                 
                 <div class="countdown-container">
-                    <div class="countdown" id="countdown" dir="ltr">00:00:00</div>
+                    <div class="countdown" id="countdown" dir="ltr"></div>
                     <div class="countdown-label">متبقي على الأذان</div>
                 </div>
             </div>
         </div>
 
-        <a href="#adhan-title" class="adhan-jump"><i class="fas fa-bell" aria-hidden="true"></i> إعدادات صوت الأذان والإشعارات</a>
+        <a href="#adhan-title" class="adhan-jump"><i class="fas fa-bell" aria-hidden="true"></i> تنبيهات الأذان</a>
         <!-- قائمة الصلوات -->
         <div class="prayers-list fade-up" id="prayers-list"></div>
         <p class="times-note" id="times-note"></p>
         <section class="shell-card adhan-card" aria-labelledby="adhan-title">
             <h2 id="adhan-title"><i class="fas fa-bell" aria-hidden="true"></i> تنبيهات الأذان</h2>
-            <p>فعّل الصوت واختر الصلوات من الأجراس. يجب أن تبقى صفحة المواقيت ظاهرة والشاشة مفتوحة. لا تعتمد على التنبيه عند إغلاق الصفحة أو قفل الشاشة، خصوصًا على iPhone.</p>
+            <p class="adhan-source">أذان المسجد الحرام</p><p>يعمل التنبيه عندما تظل صفحة المواقيت ظاهرة والشاشة مفتوحة. لا يعمل عند إغلاق الصفحة أو قفل الشاشة.</p>
             <div class="adhan-actions">
-                <button class="shell-button" id="adhan-enable" type="button">تفعيل الصوت</button>
-                <button class="shell-button secondary" id="adhan-preview" type="button">تجربة الأذان</button>
+                <button class="shell-button" id="adhan-enable" type="button" aria-pressed="false">تفعيل الصوت</button>
                 <button class="shell-button secondary" id="adhan-notify" type="button">السماح بالإشعارات</button>
                 <button class="shell-button secondary" id="adhan-stop" type="button" hidden>إيقاف التشغيل</button>
             </div>
             <p id="adhan-status" role="status"></p>
-            <small class="audio-credit"><a href="https://commons.wikimedia.org/wiki/File:Azan.ogg" target="_blank" rel="noopener noreferrer">التسجيل: Andrewler، رخصة CC BY-SA 4.0</a></small>
-            <audio id="adhan-audio" src="assets/audio/adhan.mp3" preload="none"></audio>
+            <small class="audio-credit"><a href="https://commons.wikimedia.org/wiki/File:Adhan%2C_Great_Mosque_of_Mecca_-_Jan_21%2C_2013.webm" target="_blank" rel="noopener noreferrer">تسجيل Seyfula Islam</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">CC BY 3.0</a></small>
         </section>
 
     </div>

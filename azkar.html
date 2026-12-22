@@ -295,10 +295,11 @@
     <link rel="stylesheet" href="assets/shell.css">
     <script defer src="js/shell.js"></script>
 </head>
-<body>
+<body class="page-azkar">
 
 <div class="container">
-    <div class="header-section" id="header">
+    <header class="header-section" id="header">
+        <h1 class="adhkar-title"><i class="fas fa-hands-praying" aria-hidden="true"></i> الأذكار</h1>
         <div class="tabs-container">
             <button class="tab-btn active" id="tab-morning" onclick="switchTab('morning')">
                 <i class="fas fa-sun"></i> أذكار الصباح
@@ -314,7 +315,7 @@
             </div>
             <div class="progress-text" id="progressText">0%</div>
         </div>
-    </div>
+    </header>
 
     <div class="zikr-list" id="zikrList">
         <!-- الكروت ستُرسم هنا عبر الجافاسكربت -->
