@@ -563,8 +563,8 @@
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/all.min.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=1.3.0">
-    <link rel="stylesheet" href="assets/refinements-1.3.css">
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=1.4.0">
+    <link rel="stylesheet" href="assets/refinements-1.4.css">
     <script defer src="js/cleanup-1.2.js"></script>
 </head>
 <body class="page-quran">
@@ -634,21 +634,12 @@
 
     <div id="listenSection" style="display: none;">
         <div class="reciter-picker">
-            <label for="fullReciterSelect" class="reciter-label">صوت القارئ</label><select id="fullReciterSelect" class="reciter-select clean-select" onchange="changeFullReciter()">
-                <option value="https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/">محمد صديق المنشاوي</option>
-                <option value="https://cdn.mp3quran.net/audio/mahmoud-husary/r1/">محمود خليل الحصري</option>
-                <option value="https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/">عبد الباسط عبد الصمد</option>
-                <option value="https://cdn.mp3quran.net/audio/mahmoud-banna/r1/">محمود علي البنا</option>
-                <option value="https://cdn.mp3quran.net/audio/mishary-alafasy/r1/">مشاري العفاسي</option>
-                <option value="https://cdn.mp3quran.net/audio/yasser-dosari/r1/">ياسر الدوسري</option>
-                <option value="https://cdn.mp3quran.net/audio/maher-muaiqly/r1/">ماهر المعيقلي</option>
-                <option value="https://cdn.mp3quran.net/audio/abdulrahman-sudais/r1/">عبدالرحمن السديس</option>
-                <option value="https://cdn.mp3quran.net/audio/saad-ghamdi/r1/">سعد الغامدي</option>
-                <option value="https://cdn.mp3quran.net/audio/fares-abbad/r1/">فارس عباد</option>
-                <option value="https://cdn.mp3quran.net/audio/nasser-qatami/r1/">ناصر القطامي</option>
-            </select>
+            <span class="reciter-label" id="fullReciterLabel">صوت القارئ</span>
+            <button id="fullReciterButton" type="button" class="reader-reciter-trigger full-reciter-trigger" aria-haspopup="dialog" aria-controls="fullReciterDialog" aria-expanded="false" aria-labelledby="fullReciterLabel" aria-label="صوت القارئ: محمد صديق المنشاوي">
+                <i class="fas fa-headphones" aria-hidden="true"></i><span data-full-reciter>محمد صديق المنشاوي</span><i class="fas fa-chevron-down" aria-hidden="true"></i>
+            </button>
         </div>
-        
+
         <div id="listenSurahGrid" class="surah-grid"></div>
     </div>
 
@@ -682,13 +673,35 @@
     </div>
 </dialog>
 
+<dialog class="reader-reciter-dialog recitations-reciter-dialog" id="fullReciterDialog" aria-labelledby="fullReciterTitle" aria-describedby="fullReciterHint">
+    <div class="reader-reciter-sheet">
+        <header class="reader-reciter-head">
+            <div class="reader-reciter-emblem" aria-hidden="true"><i class="fas fa-headphones"></i></div>
+            <div><h2 id="fullReciterTitle">صوت القارئ</h2><p id="fullReciterHint">اختر القارئ الذي تسمع تلاوته في تبويب التلاوات.</p></div>
+            <button type="button" class="reader-reciter-close" id="fullReciterClose" aria-label="إغلاق قائمة القرّاء"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+        </header>
+        <div class="reader-reciter-options recitations-options" role="group" aria-label="القرّاء">
+            <button type="button" class="reader-reciter-option" data-full-stream="https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/" data-full-name="محمد صديق المنشاوي" aria-pressed="true"><span>محمد صديق المنشاوي</span><i class="fas fa-check" aria-hidden="true"></i></button>
+            <button type="button" class="reader-reciter-option" data-full-stream="https://cdn.mp3quran.net/audio/mahmoud-husary/r1/" data-full-name="محمود خليل الحصري" aria-pressed="false"><span>محمود خليل الحصري</span><i class="fas fa-check" aria-hidden="true"></i></button>
+            <button type="button" class="reader-reciter-option" data-full-stream="https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/" data-full-name="عبد الباسط عبد الصمد" aria-pressed="false"><span>عبد الباسط عبد الصمد</span><i class="fas fa-check" aria-hidden="true"></i></button>
+            <button type="button" class="reader-reciter-option" data-full-stream="https://cdn.mp3quran.net/audio/mahmoud-banna/r1/" data-full-name="محمود علي البنا" aria-pressed="false"><span>محمود علي البنا</span><i class="fas fa-check" aria-hidden="true"></i></button>
+            <button type="button" class="reader-reciter-option" data-full-stream="https://cdn.mp3quran.net/audio/mishary-alafasy/r1/" data-full-name="مشاري العفاسي" aria-pressed="false"><span>مشاري العفاسي</span><i class="fas fa-check" aria-hidden="true"></i></button>
+            <button type="button" class="reader-reciter-option" data-full-stream="https://cdn.mp3quran.net/audio/yasser-dosari/r1/" data-full-name="ياسر الدوسري" aria-pressed="false"><span>ياسر الدوسري</span><i class="fas fa-check" aria-hidden="true"></i></button>
+            <button type="button" class="reader-reciter-option" data-full-stream="https://cdn.mp3quran.net/audio/maher-muaiqly/r1/" data-full-name="ماهر المعيقلي" aria-pressed="false"><span>ماهر المعيقلي</span><i class="fas fa-check" aria-hidden="true"></i></button>
+            <button type="button" class="reader-reciter-option" data-full-stream="https://cdn.mp3quran.net/audio/abdulrahman-sudais/r1/" data-full-name="عبدالرحمن السديس" aria-pressed="false"><span>عبدالرحمن السديس</span><i class="fas fa-check" aria-hidden="true"></i></button>
+            <button type="button" class="reader-reciter-option" data-full-stream="https://cdn.mp3quran.net/audio/saad-ghamdi/r1/" data-full-name="سعد الغامدي" aria-pressed="false"><span>سعد الغامدي</span><i class="fas fa-check" aria-hidden="true"></i></button>
+            <button type="button" class="reader-reciter-option" data-full-stream="https://cdn.mp3quran.net/audio/fares-abbad/r1/" data-full-name="فارس عباد" aria-pressed="false"><span>فارس عباد</span><i class="fas fa-check" aria-hidden="true"></i></button>
+            <button type="button" class="reader-reciter-option" data-full-stream="https://cdn.mp3quran.net/audio/nasser-qatami/r1/" data-full-name="ناصر القطامي" aria-pressed="false"><span>ناصر القطامي</span><i class="fas fa-check" aria-hidden="true"></i></button>
+        </div>
+    </div>
+</dialog>
+
 <div role="navigation" aria-label="أقسام التطبيق" class="bottom-nav-fixed">
     <div class="nav-inner">
             <a href="index.html" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
             <a href="quran.html" class="nav-item-bottom active" aria-current="page"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
             <a href="azkar.html" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
             <a href="prayer.html" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>مواقيت</span></a>
-            <a href="qibla.html" class="nav-item-bottom"><i class="fas fa-kaaba" aria-hidden="true"></i><span>القبلة</span></a>
             <a href="radio.html" class="nav-item-bottom"><i class="fas fa-radio" aria-hidden="true"></i><span>الراديو</span></a>
         </div>
 </div>
@@ -976,7 +989,39 @@
     const seek = document.getElementById('fullAudioSeek');
     const toggle = document.getElementById('fullAudioToggle');
     const fullStatus = document.getElementById('fullAudioStatus');
-    const reciterChoice = document.getElementById('fullReciterSelect');
+    const fullReciterButton=document.getElementById('fullReciterButton');
+    const fullReciterDialog=document.getElementById('fullReciterDialog');
+    const fullReciterOptions=[...fullReciterDialog.querySelectorAll('[data-full-stream]')];
+    let fullReciterStream=fullReciterOptions[0].dataset.fullStream;
+    let fullReciterName=fullReciterOptions[0].dataset.fullName;
+    let fullReciterOpener;
+    function updateFullReciter() {
+        for (const option of fullReciterOptions) option.setAttribute('aria-pressed',String(option.dataset.fullStream===fullReciterStream));
+        fullReciterButton.querySelector('[data-full-reciter]').textContent=fullReciterName;
+        fullReciterButton.setAttribute('aria-label','صوت القارئ: '+fullReciterName);
+    }
+    fullReciterButton.addEventListener('click',()=>{
+        fullReciterOpener=fullReciterButton;
+        updateFullReciter();
+        fullReciterDialog.showModal();
+        fullReciterButton.setAttribute('aria-expanded','true');
+        fullReciterOptions.find(x=>x.dataset.fullStream===fullReciterStream)?.focus({preventScroll:true});
+    });
+    for (const option of fullReciterOptions) option.addEventListener('click',()=>{
+        const changed=option.dataset.fullStream!==fullReciterStream;
+        fullReciterStream=option.dataset.fullStream;
+        fullReciterName=option.dataset.fullName;
+        updateFullReciter();
+        fullReciterDialog.close();
+        if (changed) changeFullReciter();
+    });
+    document.getElementById('fullReciterClose').addEventListener('click',()=>fullReciterDialog.close());
+    fullReciterDialog.addEventListener('click',e=>{if(e.target===fullReciterDialog) fullReciterDialog.close();});
+    fullReciterDialog.addEventListener('close',()=>{
+        fullReciterOpener?.setAttribute('aria-expanded','false');
+        fullReciterOpener?.focus({preventScroll:true});
+    });
+    updateFullReciter();
     let selectedSurah, selectedName, scrubbing = false, trackChange = 0;
     function stamp(seconds) {
         seconds = Number.isFinite(seconds) ? Math.max(0,Math.floor(seconds)) : 0;
@@ -1025,9 +1070,9 @@
         const id=++trackChange;
         const file=String(selectedSurah).padStart(3,'0') + '.mp3';
         scrubbing=false;
-        fullAudio.src=reciterChoice.value+file;
+        fullAudio.src=fullReciterStream+file;
         document.getElementById('playingFullSurahName').textContent='سورة '+selectedName;
-        document.getElementById('playingFullReciterName').textContent=reciterChoice.selectedOptions[0].textContent;
+        document.getElementById('playingFullReciterName').textContent=fullReciterName;
         playerPanel.hidden=false;
         document.body.classList.add('recitation-open');
         fullStatus.textContent='';

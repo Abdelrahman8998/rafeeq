@@ -83,8 +83,7 @@ body{--primary-gradient:linear-gradient(132deg,#095b4e 0%,#087762 100%);--bg-col
 .page-prayer .prayer-item.active{transform:none}
 .page-prayer .prayers-list{gap:8px}
 .page-prayer .city-search label{width:100%;font-size:.82rem;font-weight:800}
-.page-qibla .luxury-header,.page-radio .luxury-header{padding-block-start:calc(22px + env(safe-area-inset-top,0px));padding-block-end:19px;margin-block-end:19px}
-.page-qibla .status-badge{font-size:.81rem;line-height:1.5;padding:7px 12px}
+.page-radio .luxury-header{padding-block-start:calc(22px + env(safe-area-inset-top,0px));padding-block-end:19px;margin-block-end:19px}
 .page-radio .player-card{padding:22px 15px 19px;border-radius:20px}
 .page-radio .station-icon{width:98px;height:98px;margin-block-end:13px;font-size:2.75rem}
 .page-radio .equalizer-container{margin-block-end:7px;height:22px}
@@ -97,9 +96,6 @@ body{--primary-gradient:linear-gradient(132deg,#095b4e 0%,#087762 100%);--bg-col
 @media(max-width:359px){.bottom-nav,.bottom-nav-fixed{padding-inline:5px}.greeting-box p{font-size:.74rem}.page-prayer .countdown-container{padding-inline:9px}.page-prayer .main-card{padding:12px}.page-quran .surah-card{min-width:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .page-quran .quran-header{border-radius:0 0 25px 25px!important;padding:calc(22px + env(safe-area-inset-top,0px)) 20px 19px!important}
-.page-qibla .qibla-indicator{width:8px;left:calc(50% - 4px)}
-.page-qibla{overflow-x:clip}
-@media(max-width:359px){.page-qibla .compass-wrapper{width:230px;height:230px}.page-qibla .kaaba-icon{width:39px;height:39px;top:-19px}}
 
 /* v1.2: quiet, touch-sized controls with no sliding panels. */
 .clean-select,.method-selects select,.reciter-select,.page-radio .radio-station{
@@ -164,26 +160,9 @@ body{--primary-gradient:linear-gradient(132deg,#095b4e 0%,#087762 100%);--bg-col
 .dhikr-count{min-height:39px;display:flex;align-items:center;gap:6px;padding:3px 5px 3px 10px;border:1px solid #c0d9ca;background:#edf6f0;border-radius:11px;color:#155345;font:800 .74rem Cairo,sans-serif;cursor:pointer}
 .dhikr-count b{display:grid;place-items:center;min-width:26px;height:26px;border-radius:7px;background:#0a6c58;color:#fff;font:800 .81rem Cairo,sans-serif}
 .dhikr-count[aria-disabled=true]{cursor:default;border-color:#d7e8dd;background:#f7fbf7}
-.page-qibla .qibla-dial{width:min(80vw,285px);aspect-ratio:1;margin:7px auto 14px;filter:drop-shadow(0 8px 14px #0e5a3f16)}
-.qibla-dial svg{display:block;overflow:visible;width:100%;height:100%;}
-.qibla-dial .dial-face{fill:#fff;stroke:#dceae1;stroke-width:2}
-.qibla-dial .dial-inner{fill:#f5f9f6;stroke:#e3ede6;stroke-width:1;stroke-dasharray:2 3}
-.qibla-dial .major{stroke:#559980;stroke-width:1.8}.qibla-dial .minor{stroke:#c1dacd;stroke-width:1}
-.qibla-dial text{text-anchor:middle;dominant-baseline:central;fill:#2f6355;font:800 13px Cairo,sans-serif}
-.qibla-dial text.north{fill:#095b4c;font-weight:900}
-.qibla-dial .compass-hub{fill:#fff;stroke:#cde3d8;stroke-width:1}
-.qibla-dial #compassDial,.qibla-dial #qiblaIndicator{transform-box:view-box;transform-origin:50% 50%;transition:transform .15s linear}
-.qibla-dial #qiblaIndicator,.qibla-dial .pivot{visibility:hidden}
-.qibla-dial.has-bearing #qiblaIndicator,.qibla-dial.has-bearing .pivot{visibility:visible}
-.qibla-dial .compass-triangle{fill:#0a6c58;stroke:#fff;stroke-width:1;stroke-linejoin:round}
-.qibla-dial .pivot{fill:#edcb70}.qibla-dial .direction-ray{stroke:#83b7a4;stroke-width:2;stroke-dasharray:2 4;stroke-linecap:round;}
-.qibla-dial.aligned .compass-triangle{fill:#b78722}.qibla-dial.aligned .compass-hub{stroke:#d6ac4f;stroke-width:2}
-.page-qibla .bearing-card{padding:14px 15px;text-align:start;overflow:hidden;margin-block-start:0}
-.page-qibla .bearing-card::before{display:none}.page-qibla .bearing-card .action-btn{display:block;position:relative}
 .bearing-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-block-end:7px}
 .bearing-row h2{font-size:.95rem;color:#155b4a;margin:0}
 .bearing-row strong{border-radius:9px;background:#e9f5ec;color:#095c4b;padding:4px 9px;font-size:1.15rem}
-.page-qibla .bearing-card p{margin:0 0 7px;color:#405f53;font-size:.80rem;text-align:start}
 @media(max-width:359px){.count-chip{min-width:30px}.page-prayer .next-prayer-label{font-size:.74rem}.page-prayer .countdown{gap:2px}}
 .page-radio .station-picker{border:0;padding:0;margin-block:0 9px;display:grid;gap:6px}
 .station-picker legend{font-size:.78rem;font-weight:820;color:#31574b;margin-block-end:6px}
