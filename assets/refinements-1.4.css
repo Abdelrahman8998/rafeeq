@@ -54,4 +54,9 @@
 .page-quran .recitations-reciter-dialog .reader-reciter-sheet{display:flex;flex-direction:column;max-block-size:calc(100dvh - 40px)}
 .page-quran .recitations-options{overflow-y:auto;overscroll-behavior:contain;min-height:0;flex:1 1 auto;padding-inline-end:3px;gap:6px}
 .page-quran .recitations-options .reader-reciter-option{min-block-size:47px;font-size:.9rem}
-.page-radio .player-card{width:calc(100% + 16px);max-width:410px}
+/* v1.5: the radio card is taller and grows downward; width is back to the v1.3 size. */
+.page-radio .player-card{padding-block-end:33px}
+.page-radio .station-icon{margin-block-end:18px}
+.page-radio .equalizer-container{margin-block-end:12px}
+.page-radio .station-title{margin-block-end:15px}
+.page-radio .controls{margin-block-start:16px}
