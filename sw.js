@@ -9,7 +9,7 @@ self.addEventListener('activate', (event) => event.waitUntil((async () => {
     const url = new URL(tab.url);
     if (!url.href.startsWith(self.registration.scope)) return;
     // Force old tabs through the network once, without keeping a stale reload loop.
-    url.searchParams.set('v','1.7.0');
+    url.searchParams.set('v','1.7.1');
     return tab.navigate(url.href);
   }));
 })()));
