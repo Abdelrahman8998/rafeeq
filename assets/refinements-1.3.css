@@ -1,0 +1,47 @@
+/* Scoped visual refinements. Other pages keep their existing styles. */
+.page-azkar{--paper:#f6f1e7;--card-paper:#fffaf1;--ink:#202c26;--quiet-ink:#3e5147;--forest:#255443;--sand:#d9cbb6;--accent-ink:#594827;background:var(--paper);color:var(--ink)}
+.page-azkar::before{display:none}
+.page-azkar .header-section{background:#fffaf1;border-bottom:1px solid var(--sand);box-shadow:0 3px 13px #49352613;backdrop-filter:none}
+.page-azkar .adhkar-title,.page-azkar .adhkar-title i{color:var(--forest)}
+.page-azkar .tabs-container{background:#efe6d5;border:1px solid #dccdb1}
+.page-azkar .tab-btn{color:#3c493f}
+.page-azkar .tab-btn.active{background:#255443;color:#fffdf6;box-shadow:0 2px 6px #24483926}
+.page-azkar .progress-summary{color:#39483e}
+.page-azkar #adhkar-progress,.page-azkar #adhkar-progress::-webkit-progress-bar{background:#e8dcc4}
+.page-azkar #adhkar-progress::-webkit-progress-value{background:#326449}
+.page-azkar #adhkar-progress::-moz-progress-bar{background:#326449}
+.page-azkar .zikr-card{background:var(--card-paper);border-color:var(--sand);box-shadow:0 2px 10px #4935260c}
+.page-azkar .zikr-card.completed{background:#f1f4e8;border-color:#b8c9b0}
+.page-azkar .zikr-text{color:var(--ink);line-height:1.94}
+.page-azkar .zikr-fadl.has-content{background:#f0e7d4;color:var(--accent-ink);border:1px solid #e4d5b8;font-size:.82rem}
+.page-azkar .dhikr-count{background:#e9f1e4;border-color:#afc5ae;color:#264534}
+.page-azkar .dhikr-count b{background:#255443;color:#fffaf1}
+.page-azkar .dhikr-count[aria-disabled=true]{background:#edf3e5;border-color:#bdcdb5}
+.page-azkar .bottom-nav-fixed{background:#fffbf2;border-top-color:var(--sand)}
+
+.reader-reciter-trigger{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;min-width:0;border:1px solid #afcbbd;background:#f0f7f2;color:#164b3c;border-radius:11px;padding:6px 9px;font:800 .80rem Cairo,sans-serif;cursor:pointer;white-space:nowrap}
+.reader-reciter-trigger .fa-headphones{font-size:.83rem;color:#236651}
+.reader-reciter-trigger .fa-chevron-down{font-size:.64rem;margin-inline-start:2px}
+.reader-reciter-trigger:hover{background:#e9f2eb}
+.reader-reciter-trigger[aria-expanded=true]{background:#deeee2;border-color:#6d9d84}
+.page-quran .reader-reciter-dialog{color:#153c30;inline-size:min(460px,calc(100vw - 24px));max-inline-size:460px;max-block-size:calc(100dvh - 40px);border:1px solid #c1d9cd;background:#fffefa;padding:0;margin:auto;border-radius:21px;box-shadow:0 15px 55px #102f2660;overscroll-behavior:contain}
+.reader-reciter-dialog[open]{animation:reader-reciter-in .16s ease-out}
+.reader-reciter-dialog::backdrop{background:#142f29a0}
+@keyframes reader-reciter-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.reader-reciter-sheet{padding:15px}
+.reader-reciter-head{display:grid;grid-template-columns:41px minmax(0,1fr) 36px;gap:9px;align-items:center;padding-bottom:12px;margin-bottom:10px;border-bottom:1px solid #e1ebe4}
+.reader-reciter-head h2{font-size:1.06rem;color:#124e3e;font-weight:850;margin:0;line-height:1.4}
+.reader-reciter-head p{font-size:.76rem;color:#4a6357;line-height:1.55;margin:2px 0 0}
+.reader-reciter-emblem,.reader-reciter-close{display:grid;place-items:center;border-radius:12px}
+.reader-reciter-emblem{width:41px;height:41px;background:#e7f2e9;color:#17654f}
+.reader-reciter-close{width:36px;height:36px;border:0;background:#f3f6f2;color:#35493e;cursor:pointer}
+.reader-reciter-options{display:grid;gap:7px}
+.reader-reciter-option{width:100%;min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:7px;text-align:start;padding:5px 10px;border:1px solid #d4e2d8;border-radius:12px;background:#fff;color:#234c3e;font:800 .91rem Cairo,sans-serif;cursor:pointer}
+.reader-reciter-option[aria-pressed=true]{border-color:#91b9a3;background:#eaf5ec;color:#104d3c}
+.reader-reciter-option i{visibility:hidden;color:#0a6c58}
+.reader-reciter-option[aria-pressed=true] i{visibility:visible}
+@media(max-width:390px){.page-quran .viewer-header{gap:5px}.page-quran .viewer-header .controls-group{gap:5px}.page-quran .viewer-header .reader-reciter-trigger{min-height:39px;padding-inline:6px;gap:4px}.page-quran .floating-header .reader-reciter-trigger{min-height:37px;gap:4px;font-size:.75rem}.reader-reciter-head p{font-size:.72rem}}
+@media(max-width:359px){.page-quran #closeViewerBtn span{display:none}.reader-reciter-option{font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){.reader-reciter-dialog[open]{animation:none}}
+
+.page-radio .player-card .station-title{font-size:clamp(1.04rem,5.1vw,1.35rem);line-height:1.55;margin-block:2px 10px;position:relative;z-index:2}

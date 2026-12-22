@@ -18,16 +18,13 @@
 .install-card{margin-block-end:18px}.install-card details{margin-block-start:8px;font-size:.85rem}
 .location-status{border:none;background:none;color:inherit;text-align:start;font-family:inherit;min-width:0;margin-inline-end:12px;padding:0}
 .location-status #location-text{overflow-wrap:anywhere}.luxury-bar .current-time-lux{white-space:nowrap;flex-shrink:0}
-.city-search,.adhan-actions,.method-selects{display:flex;flex-wrap:wrap;gap:8px;margin-block:9px;align-items:center}
+.city-search,.method-selects{display:flex;flex-wrap:wrap;gap:8px;margin-block:9px;align-items:center}
 .city-search input,.method-selects select{font:inherit;max-width:100%;min-height:40px;border-radius:9px;border:1px solid #92b5a9;background:#fff;color:#174739;padding-inline:8px}
 .city-search input{flex:1;min-width:120px}.method-selects label{display:grid;gap:3px;font-size:.8rem}.method-selects select{font-size:.8rem}
 #city-results{display:grid;gap:5px}#city-results button{border:0;text-align:start;padding:7px 9px;border-radius:8px;font:700 .8rem Cairo,sans-serif;cursor:pointer}
-#prayers-list .adhan-toggle{border:0;background:none;min-width:40px;min-height:40px}
-.times-note,.audio-credit{font-size:.76rem;line-height:1.7}.times-note{color:var(--text-muted,#435650);padding-inline:5px}
+.times-note{font-size:.76rem;line-height:1.7}.times-note{color:var(--text-muted,#435650);padding-inline:5px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .radio-station{font:700 .82rem Cairo,sans-serif;border:1px solid #92b5a9;border-radius:9px;padding:6px 9px;color:#174739;background:#f1f8f4;max-width:100%;margin-block:0 8px}
-.adhan-jump{display:inline-flex;align-items:center;gap:7px;margin-block:0 12px;padding:7px 10px;border-radius:9px;background:#e8f2ee;color:#075747;text-decoration:none;font-weight:800;font-size:.81rem;min-height:38px}
-#adhan-title{scroll-margin-top:14px}
 
 /* Shared visual rhythm: the existing emerald and gold palette, quieter surfaces. */
 body{--primary-gradient:linear-gradient(132deg,#095b4e 0%,#087762 100%);--bg-color:#f5f8f6}
@@ -85,9 +82,7 @@ body{--primary-gradient:linear-gradient(132deg,#095b4e 0%,#087762 100%);--bg-col
 .page-prayer .prayer-item{padding-block:11px;border-radius:14px;min-height:56px}
 .page-prayer .prayer-item.active{transform:none}
 .page-prayer .prayers-list{gap:8px}
-.adhan-source{font-weight:850;color:#124e42}
 .page-prayer .city-search label{width:100%;font-size:.82rem;font-weight:800}
-.page-prayer #adhan-title,.page-prayer .adhan-actions{scroll-margin-bottom:85px}
 .page-qibla .luxury-header,.page-radio .luxury-header{padding-block-start:calc(22px + env(safe-area-inset-top,0px));padding-block-end:19px;margin-block-end:19px}
 .page-qibla .status-badge{font-size:.81rem;line-height:1.5;padding:7px 12px}
 .page-radio .player-card{padding:22px 15px 19px;border-radius:20px}
@@ -155,20 +150,6 @@ body{--primary-gradient:linear-gradient(132deg,#095b4e 0%,#087762 100%);--bg-col
 .count-chip small{font:750 .58rem Cairo,sans-serif;color:#49685d;line-height:1.1}
 .count-chip.count-second{background:#096954;color:#fff}.count-chip.count-second small{color:#e2f3eb}
 .page-prayer .countdown-label{font-size:.62rem;color:#48665b;margin-block-start:4px;text-align:center}
-.prayer-notice{border-radius:12px;background:#097451;color:#fff;font-weight:800;font-size:.86rem;padding:7px 10px;margin:0 0 8px}
-.adhan-head{display:flex;align-items:center;gap:10px;margin-block-end:11px}
-.adhan-mark{display:grid;place-items:center;border-radius:12px;color:#0a6c58;background:#e8f2ee;width:39px;height:39px;flex:none}
-.adhan-head h2,.adhan-head p{margin:0;line-height:1.5}
-.adhan-head p{font-size:.76rem;color:#506d61}
-.adhan-setting{display:flex;justify-content:space-between;align-items:center;text-align:start;gap:8px;inline-size:100%;min-block-size:54px;border:1px solid #c7ded1;background:#f4f8f5;color:#194f42;padding:7px 10px;border-radius:12px;font-family:inherit;cursor:pointer}
-.adhan-setting strong,.adhan-setting small{display:block;line-height:1.45}
-.adhan-setting strong{font-size:.84rem}.adhan-setting small{font-size:.70rem;color:#4b6459}
-.setting-switch{width:37px;height:22px;border-radius:24px;background:#60776c;flex:none;position:relative}
-.setting-switch::after{content:'';width:16px;height:16px;border-radius:50%;background:#fff;position:absolute;top:3px;right:3px;transition:transform .16s ease}
-.adhan-setting[aria-checked=true] .setting-switch{background:#0a6c58}
-.adhan-setting[aria-checked=true] .setting-switch::after{transform:translateX(-15px)}
-.adhan-actions{min-height:40px}.adhan-actions i{margin-inline-end:3px}.adhan-card p.adhan-limit{font-size:.72rem;color:#49665b}
-#adhan-status:empty{display:none}
 .page-azkar .header-section{padding-block-end:9px;transition:none}
 .progress-summary{display:flex;justify-content:space-between;align-items:center;font-size:.73rem;font-weight:800;color:#3e5f53;margin-block-end:4px}
 #adhkar-progress{appearance:none;border:0;border-radius:8px;width:100%;height:6px;display:block;color:#0a6c58;background:#e2eee5}

@@ -18,10 +18,8 @@
   let savedMethod = load('method');
   if (savedMethod && !Object.hasOwn(methods, savedMethod)) savedMethod = '';
   let madhab = load('asr') === 'hanafi' ? 'hanafi' : 'shafi';
-  let armed = false, lastTick = Date.now(), calendarKey = '', zoneKey = '', timeFmt, gregFmt, hijriFmt, dayFmt;
+  let calendarKey = '', zoneKey = '', timeFmt, gregFmt, hijriFmt, dayFmt;
   let today = [], events = [], active = '', searched = [], placeRequest = 0;
-  const audio = $('adhan-audio');
-  let audioContext, decoded, source, playingId = 0, lastAlert = '';
   function fmt(zone) {
     if (zoneKey === zone) return;
     zoneKey = zone;
@@ -42,13 +40,13 @@
     const id = [day.year,day.month,day.day,p.latitude,p.longitude,p.timezone,method,madhab].join('|');
     if (id === calendarKey) return;
     calendarKey = id;
-    const params = adhan.CalculationMethod[method]();
-    params.madhab = madhab === 'hanafi' ? adhan.Madhab.Hanafi : adhan.Madhab.Shafi;
-    const coords = new adhan.Coordinates(p.latitude, p.longitude);
+    const params = PrayerCalculator.CalculationMethod[method]();
+    params.madhab = madhab === 'hanafi' ? PrayerCalculator.Madhab.Hanafi : PrayerCalculator.Madhab.Shafi;
+    const coords = new PrayerCalculator.Coordinates(p.latitude, p.longitude);
     const calculate = (delta) => {
-      // Adhan accepts civil calendar components and returns absolute UTC instants.
+      // Calculator accepts civil calendar components and returns absolute UTC instants.
       const civil = new Date(+day.year, +day.month - 1, +day.day + delta, 12);
-      const actual = new adhan.PrayerTimes(coords, civil, params);
+      const actual = new PrayerCalculator.PrayerTimes(coords, civil, params);
       return keys.map(key => ({key, when: Number(actual[key])}));
     };
     today = calculate(0);
@@ -67,113 +65,11 @@
       <div class="time-control-group"><span class="prayer-time">${Number.isFinite(when) ? timeFmt.format(when) : 'غير متاح'}</span></div>
     </div>`).join('');
   }
-  function audioUI(on) {
-    $('adhan-stop').hidden = !on;
-    $('adhan-listen').hidden = on;
-  }
-  function stopAudio() {
-    ++playingId;
-    audio.pause();
-    if (audio.readyState) audio.currentTime=0;
-    if (source) {
-      source.onended=null;
-      try { source.stop(); } catch {}
-      source.disconnect();
-      source=undefined;
-    }
-    audioUI(false);
-  }
-  const failure = () => { $('adhan-status').textContent = 'تعذّر تشغيل الصوت. تحقّق من الصوت والاتصال واضغط «استمع للأذان».'; };
-  audio.addEventListener('ended', () => {audioUI(false);$('adhan-status').textContent='';});
-  audio.addEventListener('error', () => { audioUI(false); failure(); });
-  async function playMedia() {
-    if (audio.error) audio.load();
-    const id=++playingId;
-    await audio.play();
-    if (id===playingId) audioUI(true);
-  }
-  function playDecoded() {
-    const node=audioContext.createBufferSource();
-    node.buffer=decoded;
-    node.connect(audioContext.destination);
-    node.onended=()=>{if(node===source){source=undefined;node.disconnect();audioUI(false);}};
-    source=node;
-    node.start();
-    audioUI(true);
-  }
-  $('adhan-listen').addEventListener('click', () => {
-    stopAudio();
-    $('adhan-status').textContent = 'يُشغَّل أذان المسجد الحرام';
-    // Direct HTML audio on a real user tap works even when Web Audio is blocked.
-    playMedia().catch(failure);
-  });
-  $('adhan-stop').addEventListener('click',()=>{stopAudio();$('adhan-status').textContent=armed?'الأذان مفعّل لهذه الصفحة.':'';});
-  $('adhan-enable').addEventListener('click', async () => {
-    const button=$('adhan-enable');
-    if (armed) {
-      armed=false;
-      stopAudio();
-      button.setAttribute('aria-checked','false');
-      $('adhan-status').textContent='الأذان عند دخول الوقت متوقف.';
-      return;
-    }
-    button.disabled=true;
-    button.setAttribute('aria-busy','true');
-    const startedAt=Date.now();
-    $('adhan-status').textContent='جارٍ تجهيز الصوت…';
-    try {
-      const Audio=window.AudioContext||window.webkitAudioContext;
-      if (!Audio) throw new Error('No Web Audio');
-      audioContext ||= new Audio();
-      const resume=audioContext.resume();
-      const buffer=decoded ? Promise.resolve(decoded) : (async()=>{
-        const response=await fetch(audio.src,{cache:'no-store',signal:AbortSignal.timeout(12000)});
-        if (!response.ok) throw new Error('Audio response unavailable');
-        return audioContext.decodeAudioData(await response.arrayBuffer());
-      })();
-      decoded=(await Promise.all([resume,buffer]))[1];
-      if (audioContext.state!=='running') throw new Error('Audio suspended');
-      armed=true;
-      button.setAttribute('aria-checked','true');
-      lastTick=startedAt;
-      $('adhan-status').textContent='الأذان مفعّل لهذه الصفحة.';
-      tick();
-    } catch { $('adhan-status').textContent='لم يتم تفعيل الأذان التلقائي. يمكنك الاستماع مباشرةً.'; }
-    finally { button.disabled=false;button.removeAttribute('aria-busy'); }
-  });
-  async function announce(event) {
-    const tag=event.key+'-'+event.when;
-    if (!armed || lastAlert===tag) return;
-    lastAlert=tag;
-    const title='حان وقت صلاة '+names[event.key];
-    const notice=$('next-prayer-notice');
-    notice.textContent=title;
-    notice.hidden=false;
-    clearTimeout(announce.clear);
-    announce.clear=setTimeout(()=>{notice.hidden=true;},60000);
-    $('adhan-status').textContent=title;
-    stopAudio();
-    try {
-      if (audioContext?.state==='running' && decoded) playDecoded();
-      else await playMedia();
-    } catch {
-      $('adhan-status').textContent=title+'؛ اضغط «استمع للأذان» لسماع الصوت.';
-    }
-    // There is no service worker anymore; native browser notifications are best-effort on desktop only.
-    if ('Notification' in window && Notification.permission==='granted') {
-      try { new Notification(title,{body:place().name,tag,silent:true}); } catch {}
-    }
-  }
   function tick() {
     const now = new Date();
     const ms = +now;
     calendar(now);
     $('liveClock').textContent = timeFmt.format(now);
-    if (!document.hidden && ms >= lastTick) {
-      const due = events.find(x => x.when > lastTick && x.when <= ms && ms-x.when<=60000);
-      if (due) void announce(due);
-    }
-    lastTick = ms;
     const next = events.find(x => x.when > ms);
     const key = next ? next.key : '';
     if (key !== active || !$('next-prayer-name').textContent.trim()) {
@@ -197,7 +93,6 @@
     $('zone-label').textContent = city ? 'التوقيت المحلي للموقع المختار' : 'الموقع الافتراضي. اضغط للتغيير';
     $('prayer-method').value = savedMethod || '';
     $('asr-method').value = madhab;
-    lastTick = Date.now();
     tick();
   }
   function selectCity(c) {
@@ -251,7 +146,7 @@
   for (const [value, label] of Object.entries(methods)) $('prayer-method').add(new Option(label,value));
   $('prayer-method').addEventListener('change', (e) => { savedMethod = e.target.value; save('method', savedMethod); refresh(); });
   $('asr-method').addEventListener('change', (e) => { madhab = e.target.value; save('asr', madhab); refresh(); });
-  document.addEventListener('visibilitychange', () => { lastTick=Date.now(); if (document.hidden) stopAudio(); else tick(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
   refresh();
   setInterval(tick, 1000);
 })();

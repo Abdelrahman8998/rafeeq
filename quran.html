@@ -563,7 +563,8 @@
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/all.min.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css">
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=1.3.0">
+    <link rel="stylesheet" href="assets/refinements-1.3.css">
     <script defer src="js/cleanup-1.2.js"></script>
 </head>
 <body class="page-quran">
@@ -579,10 +580,9 @@
     <div id="floatingHeader" class="floating-header">
         <button class="action-btn" onclick="closeViewer()"><i class="fas fa-arrow-right"></i> <span class="hide-mobile-float">الرجوع</span></button>
         <div class="controls-group">
-            <select id="floatReciterSelect" class="reciter-select" onchange="changeReciter(this.value)" title="اختر القارئ">
-                <option value="ar.husary">الحصري</option>
-                <option value="ar.minshawi">المنشاوي</option>
-            </select>
+            <button id="floatReciterButton" type="button" class="reader-reciter-trigger" aria-haspopup="dialog" aria-controls="readerReciterDialog" aria-expanded="false" aria-label="قارئ الآيات: الحصري">
+                        <i class="fas fa-headphones" aria-hidden="true"></i><span data-reader-reciter>الحصري</span><i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </button>
             <button class="action-btn stop-audio-btn" id="floatStopAudioBtn" onclick="stopAudio()"><i class="fas fa-stop-circle"></i> <span class="hide-mobile-float">إيقاف</span></button>
         </div>
     </div>
@@ -620,10 +620,9 @@
                     <button class="action-btn" onclick="changeFontSize(0.2)" aria-label="تكبير الخط" title="تكبير الخط"><i class="fas fa-plus"></i></button>
                     <button class="action-btn" onclick="changeFontSize(-0.2)" aria-label="تصغير الخط" title="تصغير الخط"><i class="fas fa-minus"></i></button>
                     
-                    <select id="reciterSelect" class="reciter-select" onchange="changeReciter(this.value)" title="اختر القارئ">
-                        <option value="ar.husary">الحصري</option>
-                        <option value="ar.minshawi">المنشاوي</option>
-                    </select>
+                    <button id="reciterButton" type="button" class="reader-reciter-trigger" aria-haspopup="dialog" aria-controls="readerReciterDialog" aria-expanded="false" aria-label="قارئ الآيات: الحصري">
+                        <i class="fas fa-headphones" aria-hidden="true"></i><span data-reader-reciter>الحصري</span><i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </button>
                     <button class="action-btn stop-audio-btn" id="stopAudioBtn" onclick="stopAudio()"><i class="fas fa-stop-circle"></i> <span class="hide-mobile-float">إيقاف</span></button>
                 </div>
             </div>
@@ -668,6 +667,20 @@
     </section>
 
 </div>
+
+<dialog class="reader-reciter-dialog" id="readerReciterDialog" aria-labelledby="readerReciterTitle" aria-describedby="readerReciterHint">
+    <div class="reader-reciter-sheet">
+        <header class="reader-reciter-head">
+            <div class="reader-reciter-emblem" aria-hidden="true"><i class="fas fa-headphones"></i></div>
+            <div><h2 id="readerReciterTitle">صوت القارئ</h2><p id="readerReciterHint">اختر من يقرأ الآيات في هذه الصفحة.</p></div>
+            <button type="button" class="reader-reciter-close" id="readerReciterClose" aria-label="إغلاق قائمة القرّاء"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+        </header>
+        <div class="reader-reciter-options" role="group" aria-label="القرّاء">
+            <button type="button" class="reader-reciter-option" data-ayah-reciter="ar.husary" aria-pressed="true"><span>محمود خليل الحصري</span><i class="fas fa-check" aria-hidden="true"></i></button>
+            <button type="button" class="reader-reciter-option" data-ayah-reciter="ar.minshawi" aria-pressed="false"><span>محمد صديق المنشاوي</span><i class="fas fa-check" aria-hidden="true"></i></button>
+        </div>
+    </div>
+</dialog>
 
 <div role="navigation" aria-label="أقسام التطبيق" class="bottom-nav-fixed">
     <div class="nav-inner">
@@ -769,17 +782,40 @@
     }
 
     // تم تعديل الدالة لربط الهيدر العائم مع الهيدر الأساسي
-    function changeReciter(value) {
-        currentReciter = value || document.getElementById('reciterSelect').value;
-        
-        // مزامنة القارئ المختار في القائمتين معاً
-        document.getElementById('reciterSelect').value = currentReciter;
-        document.getElementById('floatReciterSelect').value = currentReciter;
-
-        if (currentGlobalAyahNumber !== null && !audioPlayer.paused) {
-            playAyah(currentGlobalAyahNumber);
+    const readerDialog=document.getElementById('readerReciterDialog');
+    const readerOptions=[...readerDialog.querySelectorAll('[data-ayah-reciter]')];
+    const readerTriggers=[document.getElementById('reciterButton'),document.getElementById('floatReciterButton')];
+    const shortReaderNames={'ar.husary':'الحصري','ar.minshawi':'المنشاوي'};
+    let readerOpener;
+    function updateReaderChoice() {
+        for (const button of readerTriggers) {
+            button.querySelector('[data-reader-reciter]').textContent=shortReaderNames[currentReciter];
+            button.setAttribute('aria-label','قارئ الآيات: '+shortReaderNames[currentReciter]);
         }
+        for (const option of readerOptions) option.setAttribute('aria-pressed',String(option.dataset.ayahReciter===currentReciter));
     }
+    for (const button of readerTriggers) button.addEventListener('click',()=>{
+        readerOpener=button;
+        updateReaderChoice();
+        readerDialog.showModal();
+        button.setAttribute('aria-expanded','true');
+        readerOptions.find(x=>x.dataset.ayahReciter===currentReciter)?.focus({preventScroll:true});
+    });
+    for (const button of readerOptions) button.addEventListener('click',()=>{
+        const value=button.dataset.ayahReciter;
+        if (value!==currentReciter) {
+            currentReciter=value;
+            updateReaderChoice();
+            if(currentGlobalAyahNumber!==null&&!audioPlayer.paused) playAyah(currentGlobalAyahNumber,false);
+        }
+        readerDialog.close();
+    });
+    document.getElementById('readerReciterClose').addEventListener('click',()=>readerDialog.close());
+    readerDialog.addEventListener('click',e=>{if(e.target===readerDialog) readerDialog.close();});
+    readerDialog.addEventListener('close',()=>{
+        readerOpener?.setAttribute('aria-expanded','false');
+        readerOpener?.focus({preventScroll:true});
+    });
 
     function renderSurahs(surahs) {
         const grid = document.getElementById('surahGrid');
@@ -883,7 +919,7 @@
         window.scrollTo(0, 0);
     }
 
-    function playAyah(globalNum) {
+    function playAyah(globalNum, scroll=true) {
         const mainAudio = document.getElementById('mainFullAudio');
         if (mainAudio) mainAudio.pause();
 
@@ -894,7 +930,7 @@
         const currentSpan = document.getElementById(`ayah-${globalNum}`);
         if(currentSpan) {
             currentSpan.classList.add('playing-ayah');
-            currentSpan.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (scroll) currentSpan.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
         audioPlayer.src = `https://cdn.islamic.network/quran/audio/128/${currentReciter}/${globalNum}.mp3`;

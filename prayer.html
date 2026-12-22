@@ -367,23 +367,7 @@
         
         .prayer-item.active .prayer-time { color: #FFFFFF; }
 
-        .adhan-toggle {
-            font-size: 1.4rem;
-            cursor: pointer;
-            padding: 5px;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .adhan-toggle.enabled { color: var(--primary); }
-        .adhan-toggle.disabled { color: #CBD5E1; }
-        
-        .prayer-item.active .adhan-toggle.enabled { color: var(--accent); }
-        .prayer-item.active .adhan-toggle.disabled { color: rgba(255, 255, 255, 0.3); }
 
-        .adhan-toggle:active { transform: scale(0.8); }
 
         /* Loader */
         #loader-overlay {
@@ -479,7 +463,7 @@
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/all.min.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css">
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=1.3.0">
     <script defer src="js/cleanup-1.2.js"></script>
 </head>
 <body class="page-prayer">
@@ -529,32 +513,14 @@
                         <span class="count-chip"><b id="count-minutes">00</b><small>دقيقة</small></span>
                         <span class="count-chip count-second"><b id="count-seconds">00</b><small>ثانية</small></span>
                     </div>
-                    <div class="countdown-label">متبقي على الأذان</div>
+                    <div class="countdown-label">الوقت المتبقي للصلاة</div>
                 </div>
             </div>
         </div>
 
-        <p id="next-prayer-notice" class="prayer-notice" role="status" hidden></p>
-        <a href="#adhan-title" class="adhan-jump"><i class="fas fa-bell" aria-hidden="true"></i> تنبيهات الأذان</a>
         <!-- قائمة الصلوات -->
         <div class="prayers-list fade-up" id="prayers-list"></div>
         <p class="times-note" id="times-note"></p>
-        <section class="shell-card adhan-card" aria-labelledby="adhan-title">
-            <div class="adhan-head"><span class="adhan-mark"><i class="fas fa-volume-high" aria-hidden="true"></i></span>
-                <div><h2 id="adhan-title" tabindex="-1">أذان الصلاة</h2><p class="adhan-source">تسجيل من المسجد الحرام</p></div>
-            </div>
-            <button id="adhan-enable" class="adhan-setting" type="button" role="switch" aria-checked="false">
-                <span><strong>تشغيل الأذان عند دخول الوقت</strong><small>أثناء عرض هذه الصفحة فقط</small></span><i class="setting-switch" aria-hidden="true"></i>
-            </button>
-            <div class="adhan-actions">
-                <button class="shell-button secondary" id="adhan-listen" type="button"><i class="fas fa-play" aria-hidden="true"></i> استمع للأذان</button>
-                <button class="shell-button secondary" id="adhan-stop" type="button" hidden><i class="fas fa-stop" aria-hidden="true"></i> إيقاف الصوت</button>
-            </div>
-            <p id="adhan-status" role="status"></p>
-            <p class="adhan-limit">عند قفل الشاشة أو مغادرة صفحة المواقيت، قد يمنع المتصفح التنبيه.</p>
-            <small class="audio-credit"><a href="https://commons.wikimedia.org/wiki/File:Adhan%2C_Great_Mosque_of_Mecca_-_Jan_21%2C_2013.webm" target="_blank" rel="noopener noreferrer">تسجيل Seyfula Islam</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">CC BY 3.0</a></small>
-            <audio id="adhan-audio" preload="none" src="assets/audio/adhan.mp3?v=1.2.0"></audio>
-        </section>
 
     </div>
 
@@ -569,7 +535,7 @@
         </div>
     </div>
 
-    <script defer src="js/adhan-library.js?v=1.2.0"></script>
-    <script defer src="js/prayer-1.2.js"></script>
+    <script defer src="js/prayer-calculator.js"></script>
+    <script defer src="js/prayer-1.3.js"></script>
 </body>
 </html>
