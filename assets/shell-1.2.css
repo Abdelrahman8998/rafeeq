@@ -4,9 +4,9 @@
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid #bb933c;outline-offset:3px}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-.bottom-nav .nav-container,.bottom-nav-fixed .nav-inner{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;gap:0}
-.bottom-nav .nav-item,.bottom-nav-fixed .nav-item-bottom{white-space:nowrap;min-width:0;width:100%;padding-inline:0}
-.bottom-nav .nav-item span,.bottom-nav-fixed .nav-item-bottom span{font-size:clamp(.60rem,2.9vw,.72rem)}
+.bottom-nav .nav-container,.bottom-nav-fixed .nav-inner{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:0;justify-items:stretch;align-items:stretch}
+.bottom-nav .nav-item,.bottom-nav-fixed .nav-item-bottom{box-sizing:border-box;white-space:nowrap;min-width:0;width:100%;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.bottom-nav .nav-item span,.bottom-nav-fixed .nav-item-bottom span{display:block;max-width:100%;font-size:clamp(.58rem,2.7vw,.72rem);line-height:1.45}
 .shell-card{background:var(--card-bg,#fff);border:1px solid #0a6c582b;border-radius:20px;padding:16px 18px;margin-block:14px;box-shadow:var(--shadow-sm,0 4px 14px #0a6c580e);color:var(--text-dark,#223b32);overflow-wrap:anywhere}
 .shell-card h2{font-size:1.03rem;color:var(--primary,#0a6c58);line-height:1.5;margin:0 0 8px}
 .shell-card p{margin-block:6px;font-size:.85rem;line-height:1.7}
