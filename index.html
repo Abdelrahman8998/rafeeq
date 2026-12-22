@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>رفيق المسلم</title>
+
+
+    <style>
+        :root {
+            --primary: #0A6C58;
+            --primary-gradient: linear-gradient(135deg, #0A6C58, #118C74);
+            --accent: #D4AF37; /* لون ذهبي راقي */
+            --bg-color: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --border-light: #F1F5F9;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-color);
+            color: var(--text-dark);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); 
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* خلفية إسلامية هادئة */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" opacity="0.015"><path fill="none" stroke="%230A6C58" stroke-width="2" d="M400 50 L450 150 L550 150 L475 225 L500 325 L400 275 L300 325 L325 225 L250 150 L350 150 Z"/></svg>');
+            background-size: 150px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* الهيدر الجديد الاحترافي */
+        .app-header {
+            background: var(--primary-gradient);
+            padding: calc(40px + env(safe-area-inset-top, 0px)) 24px 40px;
+            border-radius: 0 0 32px 32px;
+            color: white;
+            position: relative;
+            z-index: 5;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .greeting-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .greeting-box i {
+            font-size: 1.8rem;
+            color: var(--accent);
+        }
+
+        .greeting-box h2 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin: 0;
+        }
+
+        
+
+        .dates-container {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .date-badge {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            padding: 7px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .date-badge i {
+            color: var(--accent);
+            font-size: 1rem;
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            max-width: 520px;
+            margin: -20px auto 0;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .modern-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 28px 24px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            opacity: 0;
+            transform: translateY(15px);
+            animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modern-card:nth-child(1) { animation-delay: 0.1s; }
+        .modern-card:nth-child(2) { animation-delay: 0.2s; }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* بطاقة الآية */
+        .verse-card {
+            border-right: 4px solid var(--primary);
+        }
+        
+        .verse-card::before {
+            content: '\f10d'; /* أيقونة اقتباس */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--border-light);
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .card-title i {
+            color: var(--accent);
+        }
+
+        .copy-btn {
+            background: var(--bg-color);
+            border: 1px solid var(--border-light);
+            color: var(--text-muted);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+
+        .copy-btn:active { transform: scale(0.9); }
+        .copy-btn.copied {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .verse-text {
+            font-family: 'Amiri Quran', serif;
+            font-size: 1.6rem;
+            line-height: 1.9;
+            text-align: center;
+            color: var(--text-dark);
+            margin: 20px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .verse-ref {
+            text-align: left;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* بطاقة الصلاة على النبي */
+        .salawat-card {
+            background: linear-gradient(to bottom, #FFFFFF, #F8FAF9);
+            border-right: 4px solid var(--accent);
+        }
+
+        .salawat-box {
+            background: rgba(10, 108, 88, 0.04);
+            padding: 5px;
+            border-radius: 16px;
+            border: 1px dashed rgba(10, 108, 88, 0.2);
+            margin-top: 15px;
+        }
+
+        .salawat-text {
+            font-family: 'Amiri Quran', serif;
+            font-size: 1.4rem;
+            line-height: 2;
+            text-align: center;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        /* شريط التنقل السفلي */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border-light);
+            padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+            z-index: 999;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .nav-container {
+            max-width: 520px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: var(--text-muted);
+            padding: 8px 12px;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-item i {
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item span {
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item.active i {
+            transform: translateY(-3px);
+        }
+        
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            width: 18px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        /* شاشة التحميل */
+        #loader-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        #loader-overlay.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            animation: pulse 1.5s infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+
+        @media (max-width: 480px) {
+            .app-header { padding: calc(30px + env(safe-area-inset-top, 0px)) 20px 35px; }
+            .greeting-box h2 { font-size: 1.25rem; }
+            .verse-text { font-size: 1.4rem; }
+            .salawat-text { font-size: 1.25rem; }
+            .modern-card { padding: 24px 20px; }
+        }
+    </style>
+    <meta name="theme-color" content="#0a6c58">
+    <link rel="icon" href="icons/icon-192.png" type="image/png">
+    <link rel="stylesheet" href="assets/fa/css/all.min.css">
+    <link rel="stylesheet" href="assets/shell-1.2.css">
+    <script defer src="js/cleanup-1.2.js"></script>
+</head>
+<body class="page-home">
+
+<div id="mainContainer">
+    <!-- الهيدر الاحترافي -->
+    <header class="app-header">
+        <div class="header-top">
+            <div class="greeting-box">
+                <div class="brand-mark"><i class="fas fa-mosque" aria-hidden="true"></i></div>
+                <div><h1>رفيق المسلم</h1><p>القرآن والأذكار ومواقيت الصلاة</p></div>
+            </div>
+        </div>
+        <div class="dates-container">
+            <div class="date-badge" id="hijriDateSpan"></div>
+            <div class="date-badge" id="gregorianDateSpan"></div>
+        </div>
+    </header>
+
+    <!-- المحتوى -->
+    <main class="main-content">
+        <!-- بطاقة آية اليوم -->
+        <div class="modern-card verse-card">
+            <div class="card-header">
+                <div class="card-title">
+                    <i class="fas fa-book-open"></i>
+                    <span>آية اليوم</span>
+                </div>
+                <button onclick="copyVerse()" id="copyBtn" class="copy-btn" aria-label="نسخ الآية" title="نسخ الآية">
+                    <i class="far fa-copy"></i>
+                </button>
+            </div>
+            <div class="verse-text" id="ayahText"></div>
+            <div class="verse-ref" id="ayahRef"></div>
+        </div>
+        
+        <!-- بطاقة الصلاة على النبي -->
+        <div class="modern-card salawat-card">
+            <div class="card-header">
+                <div class="card-title">
+                    <i class="fas fa-heart"></i>
+                    <span>عطّر فمك</span>
+                </div>
+            </div>
+            <div class="salawat-box">
+                <div class="salawat-text">
+                    اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ عَدَدَ مَا ذَكَرَهُ الذَّاكِرُونَ، وَغَفَلَ عَنْ ذِكْرِهِ الْغَافِلُونَ
+                </div>
+            </div>
+        </div>
+        <section class="home-shortcuts" aria-labelledby="shortcuts-title">
+            <h2 id="shortcuts-title">عباداتك اليومية</h2>
+            <div class="home-shortcut-grid">
+                <a href="quran.html"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+                <a href="prayer.html"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
+                <a href="azkar.html"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- شريط التنقل السفلي -->
+<nav aria-label="أقسام التطبيق" class="bottom-nav" id="bottomNavBar">
+    <div class="nav-container">
+            <a href="index.html" class="nav-item active" aria-current="page"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+            <a href="quran.html" class="nav-item"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+            <a href="azkar.html" class="nav-item"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+            <a href="prayer.html" class="nav-item"><i class="fas fa-clock" aria-hidden="true"></i><span>مواقيت</span></a>
+            <a href="qibla.html" class="nav-item"><i class="fas fa-kaaba" aria-hidden="true"></i><span>القبلة</span></a>
+            <a href="radio.html" class="nav-item"><i class="fas fa-radio" aria-hidden="true"></i><span>الراديو</span></a>
+        </div>
+</nav>
+
+<script>
+    const versesLibrary = [
+        { text: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", ref: "البقرة · 201" },
+        { text: "إِنَّ اللَّهَ مَعَ الصَّابِرِينَ", ref: "البقرة · 153" },
+        { text: "وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ", ref: "الطلاق · 2-3" },
+        { text: "فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ", ref: "البقرة · 152" },
+        { text: "قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ", ref: "الزمر · 53" },
+        { text: "وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ", ref: "النجم · 39" },
+        { text: "فَقَالُوا عَلَى اللَّهِ تَوَكَّلْنَا رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِلْقَوْمِ الظَّالِمِينَ", ref: "يونس · 85" },
+        { text: "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً", ref: "آل عمران · 8" },
+        { text: "وَاللَّهُ غَالِبٌ عَلَىٰ أَمْرِهِ وَلَٰكِنَّ أَكْثَرَ النَّاسِ لَا يَعْلَمُونَ", ref: "يوسف · 21" },
+        { text: "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا", ref: "البقرة · 286" }
+        // بقية الآيات تعمل كما هي...
+    ];
+
+    let currentVerse = versesLibrary[0];
+
+    function updateVerseUI() {
+        const ayahTextDiv = document.getElementById('ayahText');
+        const ayahRefDiv = document.getElementById('ayahRef');
+        if (ayahTextDiv && ayahRefDiv) {
+            ayahTextDiv.innerHTML = `"${currentVerse.text}"`;
+            ayahRefDiv.innerHTML = currentVerse.ref;
+        }
+    }
+
+    function copyVerse() {
+        const textToCopy = `"${currentVerse.text}"\n[سورة ${currentVerse.ref}]`;
+        if (!navigator.clipboard) { window.prompt("انسخ الآية", textToCopy); return; }
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            const btn = document.getElementById('copyBtn');
+            const icon = btn.querySelector('i');
+            
+            btn.classList.add('copied');
+            icon.className = 'fas fa-check';
+            if (navigator.vibrate) navigator.vibrate(40);
+            
+            setTimeout(() => {
+                icon.className = 'far fa-copy';
+                btn.classList.remove('copied');
+            }, 2000);
+        }).catch(() => window.prompt("انسخ الآية", textToCopy));
+    }
+
+    function initVerse() {
+        const day = new Date();
+        const daysSinceEpoch = Math.floor(Date.UTC(day.getFullYear(), day.getMonth(), day.getDate()) / 86400000);
+        const dailyIndex = daysSinceEpoch % versesLibrary.length;
+        currentVerse = versesLibrary[dailyIndex];
+        updateVerseUI();
+    }
+
+    function initDates() {
+        try {
+            const today = new Date();
+            const gregorianOptions = { day: 'numeric', month: 'long', year: 'numeric' };
+            const hijriOptions = { day: 'numeric', month: 'long', year: 'numeric' };
+
+            const gregorianDate = new Intl.DateTimeFormat('ar-EG', gregorianOptions).format(today);
+            const hijriDate = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', hijriOptions).format(today);
+
+            document.getElementById('gregorianDateSpan').innerHTML = `<i class="fa-regular fa-calendar-alt"></i> ${gregorianDate}`;
+            document.getElementById('hijriDateSpan').innerHTML = `<i class="fas fa-moon"></i> ${hijriDate}`;
+        } catch (e) {
+            console.error("Date formatting not supported", e);
+        }
+    }
+
+
+    initVerse();
+    initDates();
+</script>
+</body>
+</html>
