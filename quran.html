@@ -562,12 +562,6 @@
         }
     
         /* ---- ورد يومي ---- */
-        .wird-card { width: 100%; text-align: start; border: 1px solid #DBE7DE; background: #F4FAF6; border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; display: grid; gap: 7px; cursor: pointer; font-family: inherit; }
-        .wird-head { display: flex; align-items: center; gap: 7px; font-size: .85rem; font-weight: 800; color: #0A6C58; }
-        .wird-bar { height: 8px; border-radius: 6px; background: #DCEBE2; overflow: hidden; display: block; }
-        .wird-bar > span { display: block; height: 100%; background: linear-gradient(90deg,#0A6C58,#118C74); border-radius: 6px; transition: width .3s; }
-        .wird-meta { font-size: .76rem; color: #5A7268; font-weight: 600; }
-        .wird-target { font-size: .74rem; color: #0A6C58; font-weight: 800; background: #E7F2EC; border: 0; border-radius: 9px; padding: 5px 9px; cursor: pointer; justify-self: start; }
         /* ---- ورقة الآية ---- */
         .sheet-backdrop { position: fixed; inset: 0; background: #0b1b1580; z-index: 1200; display: flex; align-items: flex-end; justify-content: center; }
         .sheet { width: 100%; max-width: 560px; max-height: 82vh; overflow-y: auto; background: #fff; border-radius: 22px 22px 0 0; padding: 16px 16px calc(20px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 40px #00000030; }
@@ -715,7 +709,7 @@
     <link rel="stylesheet" href="assets/refinements-1.4.css?v=3.0.0">
     <script defer src="js/pwa-1.9.js?v=3.0.0"></script>
     <link rel="stylesheet" href="assets/app-2.0.css?v=3.0.0">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=3.1.0">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=3.1.1">
 </head>
 <body class="page-quran">
 <script src="js/boot-1.0.js?v=3.0.0"></script>
@@ -762,11 +756,6 @@
     </div>
 
     <div id="readSection">
-        <button type="button" id="wirdCard" class="wird-card" hidden onclick="resumeReading()">
-            <span class="wird-head"><i class="fas fa-seedling" aria-hidden="true"></i> وردك النهارده</span>
-            <span class="wird-bar" aria-hidden="true"><span id="wirdFill" style="width:0%"></span></span>
-            <span class="wird-meta" id="wirdMeta"></span>
-            <button type="button" class="wird-target" id="wirdTarget" onclick="event.stopPropagation();cycleWirdTarget()">الهدف: ٤ صفحات</button>
         </button>
         <button type="button" class="fav-entry" id="favEntry" onclick="openFavs()">
             <i class="fas fa-star" aria-hidden="true"></i>
@@ -1520,7 +1509,6 @@
         const n = parseInt(numberInSurah, 10);
         if (!(n >= 1)) return;
         window.RafeeqReading.set(currentSurahNumber, n);
-        try { rafeeqWirdNote(currentSurahNumber, n); } catch (e) {}
         updateSurahCardMark(currentSurahNumber);
         refreshContinueCard();
     }
@@ -2167,64 +2155,6 @@
         if (e.target === this) closeSheet();
     });
 
-
-    /* ================= مشاركة الآية كصورة ================= */
-    /* ================= الورد اليومي ================= */
-    var WIRD_KEY = 'rafeeq:wird';
-    var WIRD_TARGETS = [2, 4, 6, 8, 10, 20];
-    var wirdState = null;
-
-    function todayKey() {
-        var d = new Date();
-        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-    }
-    function loadWird() {
-        var raw = null;
-        try { raw = JSON.parse(localStorage.getItem(WIRD_KEY)); } catch (e) {}
-        var today = todayKey();
-        if (!raw || raw.day !== today) {
-            raw = { day: today, target: (raw && raw.target) || 4, startPage: 0, curPage: 0 };
-            try { localStorage.setItem(WIRD_KEY, JSON.stringify(raw)); } catch (e) {}
-        }
-        wirdState = raw;
-        return raw;
-    }
-    function saveWird() {
-        try { localStorage.setItem(WIRD_KEY, JSON.stringify(wirdState)); } catch (e) {}
-    }
-    function rafeeqWirdNote(s, a) {
-        var page = pageOf(s, a);
-        if (!page) return;
-        var st = loadWird();
-        if (!st.startPage) st.startPage = page;
-        st.curPage = page;
-        saveWird();
-        refreshWird();
-    }
-    function refreshWird() {
-        var card = document.getElementById('wirdCard');
-        if (!card) return;
-        var st = loadWird();
-        var done = st.startPage && st.curPage ? Math.max(0, st.curPage - st.startPage + 1) : 0;
-        var target = st.target || 4;
-        var pct = Math.min(100, Math.round((done / target) * 100));
-        card.hidden = false;
-        document.getElementById('wirdFill').style.width = pct + '%';
-        var meta = document.getElementById('wirdMeta');
-        if (done >= target) meta.textContent = 'خلصت ورد النهارده، تقبّل الله ✓ (' + toArabicNum(done) + ' صفحات)';
-        else if (!done) meta.textContent = 'لسه ما بدأتش النهارده. افتح أي سورة واقرأ.';
-        else meta.textContent = 'قرأت ' + toArabicNum(done) + ' من ' + toArabicNum(target) + ' صفحات';
-        document.getElementById('wirdTarget').textContent = 'الهدف: ' + toArabicNum(target) + ' صفحات';
-    }
-    function cycleWirdTarget() {
-        var st = loadWird();
-        var i = WIRD_TARGETS.indexOf(st.target);
-        st.target = WIRD_TARGETS[(i + 1) % WIRD_TARGETS.length];
-        saveWird();
-        refreshWird();
-    }
-    loadWird();
-    refreshWird();
     refreshFavCount();
 
 </script>
