@@ -8,7 +8,7 @@
 
     <script>try{if(localStorage.getItem('rafeeq.theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
     <!-- إضافة خاصية defer تمنع تجميد المتصفح أثناء تحميل البيانات الضخمة -->
-    <script src="quran.js?v=2.0.9" defer></script>
+    <script src="quran.js?v=2.1.0" defer></script>
     <style>
         :root {
             --primary: #0A6C58;
@@ -562,9 +562,9 @@
         }
     <style>
         /* v1.8: متابعة القراءة، البحث الذكي، حجم الخط، الوضع الليلي */
-        .search-row{display:block;max-width:520px;margin:0 auto 10px}
+        .search-row{display:flex;align-items:stretch;gap:8px;max-width:520px;margin:0 auto 12px}
         .search-row .search-box{margin:0;flex:1 1 auto;min-width:0}
-        .jump-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;max-width:520px;margin:0 auto 16px;min-height:46px;padding:0 14px;border-radius:13px;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.16);color:#fff;font:800 .8rem Cairo,sans-serif;cursor:pointer;white-space:nowrap}
+        .jump-btn{display:flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;width:auto;min-width:84px;max-width:108px;margin:0;min-height:46px;padding:0 10px;border-radius:13px;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.16);color:#fff;font:800 .76rem Cairo,sans-serif;cursor:pointer;white-space:nowrap;line-height:1}
         .jump-btn:active{transform:scale(.96)}
         .continue-card{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:13px 15px;margin:0 0 14px;border:1px solid #cfe3d8;border-radius:18px;background:linear-gradient(135deg,#f3faf6,#eef6ef);color:#14483b;font-family:Cairo,sans-serif;cursor:pointer;box-shadow:0 3px 12px #163c2910}
         .continue-card[hidden]{display:none}
@@ -667,17 +667,16 @@
             .quran-header { margin-left: 0; margin-right: 0; margin-top: -30px; padding: 32px 26px 30px !important; border-radius: 0 0 30px 30px !important; }
             .quran-header h1 { font-size: 2rem; margin-bottom: 18px; }
             .search-row { max-width: 620px; }
-            .jump-btn { max-width: 620px; }
         }
     </style>
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/all.min.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=2.0.9">
-    <link rel="stylesheet" href="assets/refinements-1.4.css?v=2.0.9">
-    <script defer src="js/pwa-1.9.js?v=2.0.9"></script>
-    <link rel="stylesheet" href="assets/app-2.0.css?v=2.0.9">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=2.0.9">
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=2.1.0">
+    <link rel="stylesheet" href="assets/refinements-1.4.css?v=2.1.0">
+    <script defer src="js/pwa-1.9.js?v=2.1.0"></script>
+    <link rel="stylesheet" href="assets/app-2.0.css?v=2.1.0">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=2.1.0">
 </head>
 <body class="page-quran">
 
@@ -703,15 +702,14 @@
 
     <!-- الهيدر الأساسي -->
     <div class="quran-header fade-up">
-    <button type="button" class="theme-toggle" onclick="rafeeqToggleTheme()" aria-label="الوضع الليلي" aria-pressed="false"><i class="fas fa-moon"></i></button>
         <h1>القرآن الكريم</h1>
         <div class="search-row">
             <div class="search-box">
                 <input type="text" id="searchInput" placeholder="ابحث باسم السورة أو بكلمة من الآية" aria-label="ابحث في المصحف" autocomplete="off">
                 <i class="fas fa-search"></i>
             </div>
+            <button type="button" class="jump-btn" id="jumpBtn" onclick="openJump()" aria-label="انتقال إلى آية برقمها"><i class="fas fa-crosshairs"></i><span>آية</span></button>
         </div>
-        <button type="button" class="jump-btn" id="jumpBtn" onclick="openJump()" aria-label="انتقال إلى آية برقمها"><i class="fas fa-crosshairs"></i><span>انتقال إلى آية</span></button>
         
         <div class="mode-switcher">
             <button class="mode-btn active" id="tab-read" onclick="switchMode('read')">
@@ -855,15 +853,15 @@
 
 <nav aria-label="أقسام التطبيق" class="bottom-nav-fixed">
     <div class="nav-inner">
-        <a href="index.html?v=2.0.9" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
-        <a href="quran.html?v=2.0.9" class="nav-item-bottom active" aria-current="page"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
-        <a href="azkar.html?v=2.0.9" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
-        <a href="prayer.html?v=2.0.9" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
-        <a href="more.html?v=2.0.9" class="nav-item-bottom"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
+        <a href="index.html?v=2.1.0" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+        <a href="quran.html?v=2.1.0" class="nav-item-bottom active" aria-current="page"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+        <a href="azkar.html?v=2.1.0" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+        <a href="prayer.html?v=2.1.0" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
+        <a href="more.html?v=2.1.0" class="nav-item-bottom"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
     </div>
 </nav>
 
-<script src="js/reading-1.8.js?v=2.0.9"></script>
+<script src="js/reading-1.8.js?v=2.1.0"></script>
 <script>
     let fullQuranData = [];
     let currentMode = 'read'; 
@@ -1907,6 +1905,6 @@
         setTimeout(loadQuran, 100); 
     });
 </script>
-<script src="js/theme-2.0.js?v=2.0.9"></script>
+<script src="js/theme-2.0.js?v=2.1.0"></script>
 </body>
 </html>

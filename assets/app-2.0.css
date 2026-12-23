@@ -1,10 +1,9 @@
 /* v2.0: شريط تنقل بخمسة أقسام + زر الوضع الليلي في الهيدر */
-.theme-toggle{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:12px;z-index:1001;width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.45);background:#ffffff;color:#0a6c58;border:1px solid #d8e6dc;display:grid;place-items:center;font-size:1.05rem;cursor:pointer;box-shadow:0 4px 12px #0000001f}
+.theme-toggle{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:1001;width:36px;height:36px;border-radius:11px;background:#ffffff;color:#0a6c58;border:1px solid #d8e6dc;display:grid;place-items:center;font-size:.86rem;cursor:pointer;box-shadow:0 3px 9px #0000001a;padding:0}
+.theme-toggle::after{content:"";position:absolute;inset:-7px;border-radius:16px}
 .theme-toggle:active{transform:scale(.94)}
 .app-header,.page-head,.header-section,.luxury-bar,.luxury-header,.quran-header{position:relative}
 html[data-theme="dark"] .theme-toggle{background:#1B2621;border-color:#2c3d34;color:#E7EFE9}
-.page-prayer .luxury-bar{padding-left:64px}
-.page-azkar .header-top{padding-left:58px}
 .nav-item.active,.nav-item-bottom.active{color:#0a6c58!important}
 .nav-item.active span,.nav-item-bottom.active span{color:inherit}
 .page-quran .mode-btn{min-height:44px}
@@ -20,3 +19,7 @@ html[data-theme="dark"] .theme-toggle{background:#1B2621;border-color:#2c3d34;co
 
 /* مساحة أسفل المحتوى حتى لا يختفي آخر سطر خلف الشريط السفلي */
 .main-content,.page-wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+
+/* الشريط السفلي ثابت في كل الصفحات */
+.bottom-nav-fixed{position:fixed!important;inset-inline:0!important;bottom:0!important;left:0!important;right:0!important;z-index:950!important;width:100%}
+.bottom-nav-fixed .nav-inner{margin-inline:auto}
