@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="assets/fa/css/all.min.css">
     <link rel="stylesheet" href="assets/shell-1.2.css?v=3.0.0">
     <link rel="stylesheet" href="assets/app-2.0.css?v=3.0.0">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=3.2.1">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=3.2.2">
     <script defer src="js/pwa-1.9.js?v=3.0.0"></script>
     <style>
         *{box-sizing:border-box}
@@ -59,7 +59,6 @@
 <script src="js/boot-1.0.js?v=3.0.0"></script>
 
 <header class="page-head">
-    <button type="button" class="theme-toggle" onclick="rafeeqToggleTheme(); syncThemeRow();" aria-label="الوضع الليلي" aria-pressed="false" id="themeToggle"><i class="fas fa-moon"></i></button>
     <h1><i class="fas fa-ellipsis" aria-hidden="true"></i> المزيد</h1>
     <p>كل الأقسام والإعدادات</p>
 </header>
@@ -112,7 +111,7 @@
     <section class="group">
         <div class="group-head"><h2>الإعدادات</h2></div>
         <div class="group-body">
-            <a class="row" href="settings.html?v=3.2.1">
+            <a class="row" href="settings.html?v=3.2.2">
                 <span class="row-icon"><i class="fas fa-sliders" aria-hidden="true"></i></span>
                 <span class="row-body">
                     <span class="row-title">إعدادات التطبيق</span>
@@ -127,14 +126,6 @@
                     <span class="row-desc">الإشعارات والمنبهات والبطارية والموقع</span>
                 </span>
                 <i class="fas fa-chevron-left row-chevron" aria-hidden="true"></i>
-            </button>
-            <button type="button" class="row" id="themeRow" onclick="rafeeqToggleTheme(); syncThemeRow();" aria-pressed="false">
-                <span class="row-icon"><i class="fas fa-circle-half-stroke" aria-hidden="true"></i></span>
-                <span class="row-body">
-                    <span class="row-title">الوضع الليلي</span>
-                    <span class="row-desc">ألوان مريحة للعين في الإضاءة المنخفضة</span>
-                </span>
-                <span class="switch-track" id="themeSwitch" aria-hidden="true"><span class="switch-knob"></span></span>
             </button>
         </div>
     </section>
@@ -165,15 +156,7 @@
             }
         } catch (e) {}
     })();
-    function syncThemeRow() {
-        var on = document.documentElement.getAttribute('data-theme') === 'dark';
-        var t = document.getElementById('themeSwitch');
-        var r = document.getElementById('themeRow');
-        var ic = document.querySelector('#themeToggle i');
-        if (t) t.classList.toggle('on', on);
-        if (r) r.setAttribute('aria-pressed', on ? 'true' : 'false');
-        if (ic) ic.className = on ? 'fas fa-sun' : 'fas fa-moon';
-    }
+    function syncThemeRow() {}
     document.addEventListener('DOMContentLoaded', syncThemeRow);
     syncThemeRow();
 </script>
