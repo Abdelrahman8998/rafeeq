@@ -490,12 +490,21 @@
         .adhan-prayers { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
         .adhan-chip { padding: 7px 9px; border-radius: 11px; flex: 1 1 0; min-width: 0; border: 1px solid #D7E3DC; background: #fff; color: #41594F; font: 700 .78rem Cairo, sans-serif; cursor: pointer; min-height: 38px; }
         .adhan-chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .notif-row { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid #E4EDE8; border-radius: 14px; background: #FBFDFC; margin-bottom: 8px; cursor: pointer; }
+        .notif-row input { width: 20px; height: 20px; accent-color: var(--primary); flex: none; }
+        .notif-row span { font-size: .86rem; font-weight: 700; }
+        .notif-row label { font-size: .86rem; font-weight: 700; }
+        .notif-row select { margin-inline-start: auto; padding: 8px 10px; border-radius: 10px; border: 1px solid #D7E3DC; background: #fff; font: 700 .84rem Cairo, sans-serif; color: var(--text-dark); }
+        .notif-master { background: #E7F2EC; border-color: #CFE3D9; }
+        .notif-master span { font-size: .92rem; font-weight: 850; color: #0A6C58; }
+        .notif-sub { font-size: .82rem; font-weight: 850; color: var(--text-dark); margin: 14px 0 8px; }
+        #notif-body.off { opacity: .45; }
 </style>
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/all.min.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=2.4.1">
-    <script defer src="js/pwa-1.9.js?v=2.4.1"></script>
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=2.5.0">
+    <script defer src="js/pwa-1.9.js?v=2.5.0"></script>
     <style>
         /* v1.9: بوصلة القبلة */
         .rose-n{top:9%;left:50%;color:#0a6c58}
@@ -505,8 +514,8 @@
         #city-search input{min-height:44px}
         #city-search .shell-button{min-height:44px}
     </style>
-    <link rel="stylesheet" href="assets/app-2.0.css?v=2.4.1">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=2.4.1">
+    <link rel="stylesheet" href="assets/app-2.0.css?v=2.5.0">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=2.5.0">
 </head>
 <body class="page-prayer">
 
@@ -564,25 +573,36 @@
         <!-- قائمة الصلوات -->
         <div class="prayers-list fade-up" id="prayers-list"></div>
 
-        <!-- الأذان -->
-        <section class="shell-card adhan-card fade-up" id="adhan-card" aria-labelledby="adhan-title">
+        <!-- الإشعارات -->
+        <section class="shell-card adhan-card" id="adhan-card" aria-labelledby="notif-title">
             <div class="adhan-head">
-                <h2 id="adhan-title"><i class="fas fa-volume-high" aria-hidden="true"></i> الأذان</h2>
+                <h2 id="notif-title"><i class="fas fa-bell" aria-hidden="true"></i> الإشعارات</h2>
             </div>
-            <p class="adhan-note">اختار الأذان اللي يعجبك، واسمع أي واحد قبل ما تختاره. الأذان بيشتغل والتطبيق مفتوح.</p>
-            <label class="adhan-toggle"><input type="checkbox" id="adhan-on"><span>شغّل الأذان تلقائيًا عند دخول الوقت</span></label>
-            <div class="adhan-prayers" id="adhan-prayers" role="group" aria-label="الصلوات اللي هيشتغل فيها الأذان"></div>
-            <div class="adhan-list" id="adhan-list"></div>
-            <div class="adhan-row">
-                <label for="adhan-pre">تنبيه قبل الأذان</label>
-                <select id="adhan-pre">
-                    <option value="0">بدون</option>
-                    <option value="5">٥ دقائق</option>
-                    <option value="10">١٠ دقائق</option>
-                    <option value="15">١٥ دقيقة</option>
-                </select>
+            <p class="adhan-note">كل نوع إشعار ليه مفتاح لوحده، والمفتاح الكبير بيقفلهم كلهم مرة واحدة.</p>
+
+            <label class="notif-row notif-master"><input type="checkbox" id="notif-master"><span>كل الإشعارات</span></label>
+
+            <div id="notif-body">
+                <label class="notif-row"><input type="checkbox" id="adhan-on"><span>الأذان عند دخول الوقت</span></label>
+                <div class="adhan-prayers" id="adhan-prayers" role="group" aria-label="الصلوات اللي هيشتغل فيها الأذان"></div>
+
+                <div class="notif-row">
+                    <label for="adhan-pre">تنبيه قبل الأذان</label>
+                    <select id="adhan-pre">
+                        <option value="0">بدون</option>
+                        <option value="5">٥ دقائق</option>
+                        <option value="10">١٠ دقائق</option>
+                        <option value="15">١٥ دقيقة</option>
+                    </select>
+                </div>
+
+                <label class="notif-row"><input type="checkbox" id="adhan-adhkar"><span>أذكار بعد الصلاة</span></label>
+                <label class="notif-row"><input type="checkbox" id="adhan-me"><span>أذكار الصباح والمساء</span></label>
+
+                <h3 class="notif-sub">صوت الأذان</h3>
+                <div class="adhan-list" id="adhan-list"></div>
             </div>
-            <label class="adhan-toggle adhan-toggle-inline"><input type="checkbox" id="adhan-adhkar" checked><span>تذكير بأذكار بعد الصلاة</span></label>
+
             <div class="adhan-actions">
                 <button class="shell-button" type="button" id="adhan-notify">فعّل الإشعارات</button>
                 <button class="shell-button secondary" type="button" id="adhan-stop">إيقاف الصوت</button>
@@ -599,17 +619,17 @@
 
     <nav aria-label="أقسام التطبيق" class="bottom-nav-fixed">
     <div class="nav-inner">
-        <a href="index.html?v=2.4.1" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
-        <a href="quran.html?v=2.4.1" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
-        <a href="azkar.html?v=2.4.1" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
-        <a href="prayer.html?v=2.4.1" class="nav-item-bottom active" aria-current="page"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
-        <a href="more.html?v=2.4.1" class="nav-item-bottom"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
+        <a href="index.html?v=2.5.0" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+        <a href="quran.html?v=2.5.0" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+        <a href="azkar.html?v=2.5.0" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+        <a href="prayer.html?v=2.5.0" class="nav-item-bottom active" aria-current="page"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
+        <a href="more.html?v=2.5.0" class="nav-item-bottom"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
     </div>
 </nav>
 
     <script defer src="js/prayer-calculator.js"></script>
     <script defer src="js/prayer-1.3.js"></script>
-    <script defer src="js/adhan-2.0.js?v=2.4.1"></script>
-<script src="js/theme-2.0.js?v=2.4.1"></script>
+    <script defer src="js/adhan-2.0.js?v=2.5.0"></script>
+<script src="js/theme-2.0.js?v=2.5.0"></script>
 </body>
 </html>

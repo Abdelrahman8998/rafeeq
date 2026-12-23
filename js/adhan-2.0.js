@@ -25,7 +25,7 @@
   const store = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} };
 
   const PRAYERS = ['fajr','dhuhr','asr','maghrib','isha'];
-  const settings = Object.assign({on:false, pick:'azan1', pre:0, notify:false, adhkar:true, prayers:{}}, load(STORE, {}));
+  const settings = Object.assign({master:true, on:false, pick:'azan1', pre:0, notify:false, adhkar:true, me:true, prayers:{}}, load(STORE, {}));
   if (!settings.prayers || typeof settings.prayers !== 'object') settings.prayers = {};
   PRAYERS.forEach(k => { if (settings.prayers[k] === undefined) settings.prayers[k] = true; });
   if (!TRACKS.some(t => t.id === settings.pick)) settings.pick = 'azan1';
@@ -157,6 +157,12 @@
       list.append(row);
     }
 
+    const master = $('notif-master');
+    if (master) master.checked = settings.master !== false;
+    const body = $('notif-body');
+    if (body) body.classList.toggle('off', settings.master === false);
+    const me = $('adhan-me');
+    if (me) me.checked = settings.me !== false;
     const on = $('adhan-on');
     if (on) on.checked = !!settings.on;
     const adh = $('adhan-adhkar');
@@ -215,7 +221,9 @@
         .filter(ev => Number.isFinite(ev.when) && ev.when > now - 60000)
         .slice(0, 12)
         .map(ev => ({at: Math.round(ev.when), prayer: ev.key, sound: settings.pick, pre: Number(settings.pre) || 0,
-                     on: !!settings.on && settings.prayers[ev.key] !== false, adhkar: !!settings.adhkar}));
+                     on: settings.master !== false && !!settings.on && settings.prayers[ev.key] !== false,
+                     adhkar: settings.master !== false && !!settings.adhkar,
+                     me: settings.master !== false && settings.me !== false}));
       try { bridge.setAdhanPlan(JSON.stringify(plan)); } catch {}
     }
 
@@ -229,6 +237,7 @@
 
   function check() {
     syncNative();
+    if (settings.master === false) return;
     const times = window.RafiqTimes;
     const now = Date.now();
     const from = lastCheck - 1000;
@@ -266,6 +275,20 @@
         }
       }
 
+      // أذكار الصباح والمساء: بعد الفجر وبعد العصر بـ ٢٠ دقيقة
+      if (settings.me !== false && (ev.key === 'fajr' || ev.key === 'asr')) {
+        const at = ev.when + 20 * 60000;
+        if (at > from && at <= now) {
+          const k = 'm|' + ev.key + '|' + stamp;
+          const played = playedSet();
+          if (!played.has(k)) {
+            markPlayed(k);
+            notify(ev.key === 'fajr' ? 'أذكار الصباح' : 'أذكار المساء',
+                   ev.key === 'fajr' ? 'ابدأ يومك بأذكار الصباح.' : 'اقفل يومك بأذكار المساء.');
+          }
+        }
+      }
+
       // دخول الوقت
       if (ev.when > from && ev.when <= now) {
         const played = playedSet();
@@ -284,6 +307,20 @@
   /* ---- التهيئة ---- */
   function init() {
     if (!$('adhan-list')) return;
+
+    $('notif-master').addEventListener('change', (e) => {
+      settings.master = e.target.checked;
+      saveSettings();
+      paint();
+      say(settings.master ? 'الإشعارات شغالة.' : 'كل الإشعارات متوقفة.');
+      if (!settings.master) stop();
+    });
+
+    $('adhan-me').addEventListener('change', (e) => {
+      settings.me = e.target.checked;
+      saveSettings();
+      say(settings.me ? 'هنبّهك بأذكار الصباح والمساء.' : 'تذكير أذكار الصباح والمساء اتوقف.');
+    });
 
     $('adhan-on').addEventListener('change', (e) => {
       settings.on = e.target.checked;
