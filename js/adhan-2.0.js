@@ -309,6 +309,8 @@
     return out;
   }
 
+  window.RafiqReminders = buildReminders;
+
   function check() {
     syncNative();
     if (settings.master === false) return;
