@@ -291,11 +291,6 @@
           out.push({ at: +base, kind: 'fasting', title: 'صيام بكرة',
                      body: 'بكرة ' + weekdays[next.getDay()] + '، ناوي تصوم؟' });
         }
-        const hd = hijriDay(next);
-        if (settings.white && (hd === 13 || hd === 14 || hd === 15)) {
-          out.push({ at: +base, kind: 'white', title: 'الأيام البيض',
-                     body: 'بكرة ' + hd + ' من الشهر الهجري، من الأيام البيض.' });
-        }
       }
       if (settings.qiyam) {
         const night = new Date();
@@ -306,6 +301,22 @@
         }
       }
     }
+    if (settings.white) {
+      for (let i = 1; i <= 40; i++) {
+        const d = new Date();
+        d.setDate(d.getDate() + i);
+        const hd = hijriDay(d);
+        if (hd !== 13 && hd !== 14 && hd !== 15) continue;
+        const ev = new Date(d);
+        ev.setDate(ev.getDate() - 1);
+        ev.setHours(20, 0, 0, 0);
+        if (+ev > now) {
+          out.push({ at: +ev, kind: 'white', title: 'الأيام البيض',
+                     body: 'بكرة ' + hd + ' من الشهر الهجري، من الأيام البيض.' });
+        }
+      }
+    }
+    out.sort((a, b) => a.at - b.at);
     return out;
   }
 
