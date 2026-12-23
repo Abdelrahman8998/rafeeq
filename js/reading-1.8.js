@@ -30,7 +30,7 @@
   }
 
   function set(surah, ayah) {
-    s = parseInt(surah, 10); a = parseInt(ayah, 10);
+    var s = parseInt(surah, 10), a = parseInt(ayah, 10);
     if (!(s >= 1 && s <= 114 && a >= 1)) return;
     var prev = get();
     if (prev && prev.s === s && prev.a === a) return;

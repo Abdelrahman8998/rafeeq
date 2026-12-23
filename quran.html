@@ -1469,7 +1469,7 @@
         while (lo <= hi) {
             const mid = (lo + hi) >> 1;
             const el = ayahEls[mid];
-            if (el.offsetTop + el.offsetHeight / 2 <= target) { best = mid; lo = mid + 1; }
+            if (el.offsetTop <= target) { best = mid; lo = mid + 1; }
             else { hi = mid - 1; }
         }
         const n = parseInt(ayahEls[best].dataset.ayah, 10);
