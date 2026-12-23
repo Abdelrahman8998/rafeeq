@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="assets/fa/css/all.min.css">
     <link rel="stylesheet" href="assets/shell-1.2.css?v=3.0.0">
     <link rel="stylesheet" href="assets/app-2.0.css?v=3.0.0">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=3.1.3">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=3.1.4">
     <script defer src="js/pwa-1.9.js?v=3.0.0"></script>
     <style>
         *{box-sizing:border-box}
@@ -25,8 +25,7 @@
         .group-head h2{margin:0;font:850 .82rem Cairo,sans-serif;color:#4f6f60;letter-spacing:.2px}
         .group-head::after{content:"";flex:1;height:1px;background:#e0ebe4}
         .group-body{display:flex;flex-direction:column;gap:9px;background:#fff;border:1px solid #e2ece6;border-radius:20px;padding:7px;box-shadow:0 4px 16px rgba(18,58,42,.05)}
-        .row{display:flex;align-items:center;gap:13px;padding:12px 12px;min-height:64px;border-radius:15px;background:transparent;border:0;width:100%;text-align:start;text-decoration:none;color:#123f34;font-family:Cairo,sans-serif;cursor:pointer;transition:background .15s ease}
-        .row + .row{border-top:1px solid #eef4f0}
+        .row{display:flex;align-items:center;gap:13px;padding:12px 12px;text-decoration:none;min-height:64px;border-radius:15px;background:transparent;border:0;width:100%;text-align:start;text-decoration:none;color:#123f34;font-family:Cairo,sans-serif;cursor:pointer;transition:background .15s ease}
         .row:active{background:#f1f7f3}
         .row-icon{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:1.02rem;color:#0a6c58;background:linear-gradient(145deg,#e8f4ee,#d8ebe1)}
         .row-icon.gold{color:#8a6d1f;background:linear-gradient(145deg,#fbf2d8,#f3e6bf)}
@@ -45,7 +44,6 @@
         html[data-theme="dark"] .group-head::after{background:#24332b}
         html[data-theme="dark"] .group-body{background:#141E19;border-color:#24332b;box-shadow:none}
         html[data-theme="dark"] .row{color:#D6E9DE}
-        html[data-theme="dark"] .row + .row{border-top-color:#1e2b24}
         html[data-theme="dark"] .row:active{background:#1a2620}
         html[data-theme="dark"] .row-icon{color:#8ED0B4;background:linear-gradient(145deg,#1d2b24,#18241e)}
         html[data-theme="dark"] .row-icon.gold{color:#e0c374;background:linear-gradient(145deg,#2a2418,#221d13)}
@@ -56,6 +54,7 @@
         html[data-theme="dark"] .switch-track{background:#24332b}
         html[data-theme="dark"] .switch-track.on{background:#2f8f72}
         html[data-theme="dark"] .more-note{color:#8FA79C}
+            .row, .row:hover, .row:focus{text-decoration:none!important}
     </style>
 </head>
 <body class="page-more">
@@ -123,7 +122,7 @@
     <section class="group">
         <div class="group-head"><h2>الإعدادات</h2></div>
         <div class="group-body">
-            <a class="row" href="prayer.html?settings=1&v=3.1.3">
+            <a class="row" href="prayer.html?settings=1&v=3.1.4">
                 <span class="row-icon"><i class="fas fa-sliders" aria-hidden="true"></i></span>
                 <span class="row-body">
                     <span class="row-title">إعدادات التطبيق</span>
