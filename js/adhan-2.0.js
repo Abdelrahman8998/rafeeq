@@ -54,13 +54,17 @@
   window.openSettingsSheet = openSettingsSheet;
   window.closeSettingsSheet = closeSettingsSheet;
 
-  document.addEventListener('DOMContentLoaded', () => {
+  function openSettingsFromUrl() {
     try {
       const q = new URLSearchParams(location.search);
       if (q.get('settings') === '1') openSettingsSheet();
     } catch (e) {}
+  }
+  window.addEventListener('load', () => setTimeout(openSettingsFromUrl, 250));
+  document.addEventListener('DOMContentLoaded', () => {
     const ss = document.getElementById('settingsSheet');
     if (ss) ss.addEventListener('click', (e) => { if (e.target === ss) closeSettingsSheet(); });
+    setTimeout(openSettingsFromUrl, 900);
   });
 
   function paintSummary() {
