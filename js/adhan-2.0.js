@@ -37,6 +37,8 @@
   let lastCheck = Date.now();
   const status = () => $('adhan-status');
 
+  function bind(el, ev, fn) { if (el) el.addEventListener(ev, fn); }
+
   function closeAdhanSheet() {
     const el = $('adhanSheet');
     if (el) el.hidden = true;
@@ -424,7 +426,7 @@
   function init() {
     if (!$('adhan-list')) return;
 
-    $('notif-master').addEventListener('change', (e) => {
+    bind($('notif-master'), 'change', (e) => {
       settings.master = e.target.checked;
       saveSettings();
       paint();
@@ -451,14 +453,15 @@
       say(settings.qiyam ? 'هنبّهك بقيام الليل.' : 'تذكير قيام الليل اتوقف.');
     });
 
-    $('adhan-on').addEventListener('change', (e) => {
+    bind($('adhan-on'), 'change', (e) => {
       settings.on = e.target.checked;
       saveSettings();
       say(settings.on ? 'الأذان هشتغل تلقائيًا عند دخول الوقت.' : 'الأذان متوقف.');
       if (!settings.on) stop();
     });
 
-    $('adhan-pre').addEventListener('change', (e) => {
+    const preEl = $('adhan-pre');
+    if (preEl) preEl.addEventListener('change', (e) => {
       settings.pre = Number(e.target.value) || 0;
       saveSettings();
       say(settings.pre ? 'هيوصلك تنبيه قبل الوقت بـ ' + settings.pre + ' دقائق.' : 'التنبيه قبل الوقت متوقف.');
@@ -469,7 +472,7 @@
     const sheetEl = $('adhanSheet');
     if (sheetEl) sheetEl.addEventListener('click', (e) => { if (e.target === sheetEl) closeAdhanSheet(); });
 
-    $('adhan-notify').addEventListener('click', askNotify);
+    bind($('adhan-notify'), 'click', askNotify);
     $('adhan-adhkar').addEventListener('change', (e) => {
       settings.adhkar = e.target.checked;
       saveSettings();

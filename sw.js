@@ -13,7 +13,7 @@ const CORE = [
   './qibla.html',
   './tasbih.html',
   './names.html',
-  './duas.html',
+  './settings.html',
   './more.html',
   './assets/shell-1.2.css',
   './assets/refinements-1.4.css',

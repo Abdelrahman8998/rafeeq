@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>إعدادات التطبيق</title>
+    <script>try{if(localStorage.getItem('rafeeq.theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+    <meta name="theme-color" content="#0a6c58">
+    <link rel="icon" href="icons/icon-192.png" type="image/png">
+    <link rel="stylesheet" href="assets/fa/css/all.min.css">
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=3.2.0">
+    <link rel="stylesheet" href="assets/app-2.0.css?v=3.2.0">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=3.2.0">
+    <script defer src="js/pwa-1.9.js?v=3.2.0"></script>
+    <style>
+        *{box-sizing:border-box}
+        body{margin:0;font-family:Cairo,sans-serif;background:#f5f8f6;color:#1e332a;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
+        .page-head{background:linear-gradient(132deg,#095b4e 0%,#087762 100%);color:#fff;padding:calc(22px + env(safe-area-inset-top,0px)) 18px 26px;border-radius:0 0 28px 28px;box-shadow:0 10px 24px #0a6c5833;position:relative}
+        .head-row{display:flex;align-items:center;gap:12px}
+        .back-btn{width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;font-size:.95rem;text-decoration:none;flex:none}
+        .page-head h1{margin:0;font:850 1.24rem Cairo,sans-serif;display:flex;align-items:center;gap:8px}
+        .page-head p{margin:8px 0 0;font:600 .78rem Cairo,sans-serif;color:#d6ece2}
+        .wrap{max-width:720px;margin:0 auto;padding:16px 14px 26px}
+        .group{margin-bottom:18px}
+        .group-head{margin:0 4px 10px}
+        .group-head h2{margin:0;font:850 .84rem Cairo,sans-serif;color:#4f6f60}
+        .group-body{background:#fff;border:1px solid #e2ece6;border-radius:20px;padding:6px;box-shadow:0 4px 16px rgba(18,58,42,.05)}
+        .srow{display:flex;align-items:center;gap:12px;padding:12px;min-height:60px;border-radius:15px;background:transparent;border:0;width:100%;text-align:start;text-decoration:none;color:#123f34;font-family:Cairo,sans-serif;cursor:pointer}
+        .srow:active{background:#f1f7f3}
+        .s-icon{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:.98rem;color:#0a6c58;background:linear-gradient(145deg,#e8f4ee,#d8ebe1)}
+        .s-body{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
+        .s-title{font:800 .93rem Cairo,sans-serif;color:#123f34}
+        .s-desc{font:600 .73rem/1.6 Cairo,sans-serif;color:#5d7a6d}
+        .switch-track{position:relative;width:48px;height:28px;border-radius:999px;background:#d7e4dc;transition:background .18s ease;flex:none}
+        .switch-track.on{background:#0a6c58}
+        .switch-knob{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .18s ease;box-shadow:0 1px 3px #00000033}
+        .switch-track.on .switch-knob{transform:translateX(20px)}
+        .srow select{min-height:44px;padding:0 10px;border-radius:12px;border:1px solid #d7e3dc;background:#fff;font:700 .84rem Cairo,sans-serif;color:#123f34}
+        .note{margin:4px 4px 0;font:600 .73rem Cairo,sans-serif;color:#5d7a6d;text-align:center;line-height:1.9}
+        html[data-theme="dark"] body{background:#0E1512;color:#E7EFE9}
+        html[data-theme="dark"] .group-head h2{color:#8FA79C}
+        html[data-theme="dark"] .group-body{background:#141E19;border-color:#24332b;box-shadow:none}
+        html[data-theme="dark"] .srow{color:#D6E9DE}
+        html[data-theme="dark"] .srow:active{background:#1a2620}
+        html[data-theme="dark"] .s-icon{color:#8ED0B4;background:linear-gradient(145deg,#1d2b24,#18241e)}
+        html[data-theme="dark"] .s-title{color:#D6E9DE}
+        html[data-theme="dark"] .s-desc{color:#8FA79C}
+        html[data-theme="dark"] .switch-track{background:#24332b}
+        html[data-theme="dark"] .switch-track.on{background:#2f8f72}
+        html[data-theme="dark"] .srow select{background:#141E19;border-color:#24332b;color:#E7EFE9}
+        html[data-theme="dark"] .note{color:#8FA79C}
+    </style>
+</head>
+<body class="page-settings">
+<script src="js/boot-1.0.js?v=3.2.0"></script>
+
+<header class="page-head">
+    <div class="head-row">
+        <a class="back-btn" href="more.html?v=3.2.0" aria-label="رجوع"><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        <h1><i class="fas fa-sliders" aria-hidden="true"></i> إعدادات التطبيق</h1>
+    </div>
+    <p>كل إعدادات التطبيق في مكان واحد</p>
+</header>
+
+<main class="wrap">
+    <section class="group">
+        <div class="group-head"><h2>الإشعارات</h2></div>
+        <div class="group-body">
+            <button type="button" class="srow" id="rowMaster">
+                <span class="s-icon"><i class="fas fa-bell" aria-hidden="true"></i></span>
+                <span class="s-body"><span class="s-title">كل الإشعارات</span><span class="s-desc">المفتاح الكبير اللي بيقفل كل التنبيهات مرة واحدة</span></span>
+                <span class="switch-track" id="swMaster" aria-hidden="true"><span class="switch-knob"></span></span>
+            </button>
+            <button type="button" class="srow" id="rowAdhkar">
+                <span class="s-icon"><i class="fas fa-hands-praying" aria-hidden="true"></i></span>
+                <span class="s-body"><span class="s-title">أذكار بعد الصلاة</span><span class="s-desc">تنبيه بالأذكار بعد كل صلاة</span></span>
+                <span class="switch-track" id="swAdhkar" aria-hidden="true"><span class="switch-knob"></span></span>
+            </button>
+            <button type="button" class="srow" id="rowMe">
+                <span class="s-icon"><i class="fas fa-sun" aria-hidden="true"></i></span>
+                <span class="s-body"><span class="s-title">أذكار الصباح والمساء</span><span class="s-desc">تنبيه بوقت أذكار الصباح والمساء</span></span>
+                <span class="switch-track" id="swMe" aria-hidden="true"><span class="switch-knob"></span></span>
+            </button>
+            <div class="srow">
+                <span class="s-icon"><i class="fas fa-hourglass-half" aria-hidden="true"></i></span>
+                <span class="s-body"><span class="s-title">تنبيه قبل الأذان</span><span class="s-desc">تنبيه قبل دخول الوقت</span></span>
+                <select id="preSelect" aria-label="مدة التنبيه قبل الأذان">
+                    <option value="0">بدون</option>
+                    <option value="5">٥ دقائق</option>
+                    <option value="10">١٠ دقائق</option>
+                    <option value="15">١٥ دقيقة</option>
+                </select>
+            </div>
+            <button type="button" class="srow" id="rowNotify">
+                <span class="s-icon"><i class="fas fa-circle-check" aria-hidden="true"></i></span>
+                <span class="s-body"><span class="s-title">تفعيل الإشعارات</span><span class="s-desc" id="notifyState">لسه ما اتفعّلتش</span></span>
+                <i class="fas fa-chevron-left" aria-hidden="true" style="color:#9ab3a7"></i>
+            </button>
+        </div>
+    </section>
+
+    <section class="group">
+        <div class="group-head"><h2>تذكيرات اختيارية</h2></div>
+        <div class="group-body">
+            <button type="button" class="srow" id="rowFasting">
+                <span class="s-icon"><i class="fas fa-moon" aria-hidden="true"></i></span>
+                <span class="s-body"><span class="s-title">صيام الاثنين والخميس</span><span class="s-desc">تنبيه الليلة اللي قبلها</span></span>
+                <span class="switch-track" id="swFasting" aria-hidden="true"><span class="switch-knob"></span></span>
+            </button>
+            <button type="button" class="srow" id="rowWhite">
+                <span class="s-icon"><i class="fas fa-circle" aria-hidden="true"></i></span>
+                <span class="s-body"><span class="s-title">الأيام البيض (١٣–١٥ هجري)</span><span class="s-desc">تنبيه قبل كل يوم من الأيام البيض</span></span>
+                <span class="switch-track" id="swWhite" aria-hidden="true"><span class="switch-knob"></span></span>
+            </button>
+            <button type="button" class="srow" id="rowQiyam">
+                <span class="s-icon"><i class="fas fa-star" aria-hidden="true"></i></span>
+                <span class="s-body"><span class="s-title">قيام الليل</span><span class="s-desc">تذكير الساعة ١٠ مساءً</span></span>
+                <span class="switch-track" id="swQiyam" aria-hidden="true"><span class="switch-knob"></span></span>
+            </button>
+        </div>
+    </section>
+
+    <section class="group">
+        <div class="group-head"><h2>التطبيق</h2></div>
+        <div class="group-body">
+            <button type="button" class="srow" id="rowTheme">
+                <span class="s-icon"><i class="fas fa-circle-half-stroke" aria-hidden="true"></i></span>
+                <span class="s-body"><span class="s-title">الوضع الليلي</span><span class="s-desc">ألوان مريحة للعين في الإضاءة المنخفضة</span></span>
+                <span class="switch-track" id="swTheme" aria-hidden="true"><span class="switch-knob"></span></span>
+            </button>
+            <button type="button" class="srow" id="rowPerm" hidden onclick="openPerms()">
+                <span class="s-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></span>
+                <span class="s-body"><span class="s-title">أذونات التطبيق</span><span class="s-desc">الإشعارات والمنبهات والبطارية والموقع</span></span>
+                <i class="fas fa-chevron-left" aria-hidden="true" style="color:#9ab3a7"></i>
+            </button>
+        </div>
+    </section>
+
+    <p class="note">رفيق المسلم • النسخة ٣.٢.٠</p>
+</main>
+
+<nav aria-label="أقسام التطبيق" class="bottom-nav-fixed">
+    <div class="nav-inner">
+        <a href="index.html?v=3.2.0" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+        <a href="quran.html?v=3.2.0" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+        <a href="azkar.html?v=3.2.0" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+        <a href="prayer.html?v=3.2.0" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
+        <a href="more.html?v=3.2.0" class="nav-item-bottom active" aria-current="page"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
+    </div>
+</nav>
+
+<script src="js/theme-2.0.js?v=3.2.0"></script>
+<script>
+(function () {
+    var KEY = 'rafiq.adhan';
+    function read() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+    function write(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+    var s = read();
+
+    function paint() {
+        document.getElementById('swMaster').classList.toggle('on', s.master !== false);
+        document.getElementById('swAdhkar').classList.toggle('on', s.adhkar !== false);
+        document.getElementById('swMe').classList.toggle('on', s.me !== false);
+        document.getElementById('swFasting').classList.toggle('on', !!s.fasting);
+        document.getElementById('swWhite').classList.toggle('on', !!s.white);
+        document.getElementById('swQiyam').classList.toggle('on', !!s.qiyam);
+        document.getElementById('swTheme').classList.toggle('on', document.documentElement.getAttribute('data-theme') === 'dark');
+        var pre = document.getElementById('preSelect');
+        if (pre) pre.value = String(s.pre || 0);
+        var granted = typeof Notification !== 'undefined' && Notification.permission === 'granted';
+        document.getElementById('notifyState').textContent = granted ? 'مفعّلة' : 'لسه ما اتفعّلتش — اضغط للتفعيل';
+    }
+    function toggle(key, invert) {
+        s[key] = invert ? (s[key] === false) : !s[key];
+        write(s); paint();
+    }
+    document.getElementById('rowMaster').addEventListener('click', function () { toggle('master', true); });
+    document.getElementById('rowAdhkar').addEventListener('click', function () { toggle('adhkar', true); });
+    document.getElementById('rowMe').addEventListener('click', function () { toggle('me', true); });
+    document.getElementById('rowFasting').addEventListener('click', function () { toggle('fasting'); });
+    document.getElementById('rowWhite').addEventListener('click', function () { toggle('white'); });
+    document.getElementById('rowQiyam').addEventListener('click', function () { toggle('qiyam'); });
+    document.getElementById('preSelect').addEventListener('change', function (e) {
+        s.pre = Number(e.target.value) || 0; write(s); paint();
+    });
+    document.getElementById('rowTheme').addEventListener('click', function () {
+        if (window.rafeeqToggleTheme) window.rafeeqToggleTheme();
+        setTimeout(paint, 60);
+    });
+    document.getElementById('rowNotify').addEventListener('click', function () {
+        if (typeof Notification === 'undefined') return;
+        Notification.requestPermission().then(function () { paint(); });
+    });
+    window.openPerms = function () {
+        try { if (window.RafiqNative && RafiqNative.openPermissions) RafiqNative.openPermissions(); } catch (e) {}
+    };
+    try {
+        if (window.RafiqNative && RafiqNative.openPermissions) document.getElementById('rowPerm').hidden = false;
+    } catch (e) {}
+    paint();
+})();
+</script>
+</body>
+</html>
