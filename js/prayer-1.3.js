@@ -52,6 +52,8 @@
     today = calculate(0);
     // Include neighboring civil days for events after midnight at high latitudes.
     events = [...calculate(-1), ...today, ...calculate(1)].filter(x => Number.isFinite(x.when)).sort((a,b) => a.when - b.when);
+    // بنسلّم المواقيت لسكربت الأذان.
+    window.RafiqTimes = {events, today, place: p};
     $('gregorian-date').querySelector('span').textContent = gregFmt.format(now);
     $('hijri-date').querySelector('span').textContent = hijriFmt.format(now);
     $('times-note').textContent = today.some(x => !Number.isFinite(x.when)) ? 'بعض المواقيت لم تُحسب هنا بسبب ظروف الشروق والغروب. راجع تقويم مسجدك.' : 'طريقة الحساب: ' + methods[method] + ' • راجع مسجدك عند اختلاف المواقيت.';

@@ -136,3 +136,15 @@ html[data-theme="dark"] .page-azkar #adhkar-progress::-moz-progress-bar{backgrou
 html[data-theme="dark"] .page-azkar .zikr-card.completed{background:#17251F!important;border-color:#2C4438!important}
 html[data-theme="dark"] .page-azkar .dhikr-count{background:#17251F!important;border-color:#2C4438!important;color:#CFE3D8!important}
 html[data-theme="dark"] .page-azkar .dhikr-count b{background:#4FB08F!important;color:#08201A!important}
+
+/* الأذان */
+html[data-theme="dark"] .adhan-toggle,
+html[data-theme="dark"] .adhan-pick,
+html[data-theme="dark"] .adhan-row,
+html[data-theme="dark"] .adhan-row select{background:#151E19!important;border-color:#25332C!important;color:#E7EFE9!important}
+html[data-theme="dark"] .adhan-opt.is-picked .adhan-pick{background:#12332A!important;border-color:#2C6B55!important}
+html[data-theme="dark"] .adhan-play{background:#17251F!important;border-color:#2C4438!important;color:#8ED0B4!important}
+html[data-theme="dark"] .adhan-note,
+html[data-theme="dark"] .adhan-status,
+html[data-theme="dark"] .adhan-dur{color:#9CB0A6!important}
+html[data-theme="dark"] .adhan-head h2{color:#8ED0B4!important}

@@ -1,6 +1,6 @@
 /* رفيق المسلم: عامل خدمة واحد يخزّن التطبيق مرة واحدة ويخدمه من المخزون.
    لا تكرار: كل ملف يتخزن بنسخة واحدة، والبحث يستخدم نفس النسخة. */
-const VERSION = '2.1.6';
+const VERSION = '2.2.0';
 const CACHE = 'rafeeq-' + VERSION;
 
 const CORE = [
@@ -35,6 +35,13 @@ const CORE = [
   './js/qibla-1.9.js',
   './js/theme-2.0.js',
   './js/tasbih-2.0.js',
+  './js/adhan-2.0.js',
+  './audio/adhan/azan1.mp3',
+  './audio/adhan/azan2.mp3',
+  './audio/adhan/azan3.mp3',
+  './audio/adhan/azan4.mp3',
+  './audio/adhan/azan5.mp3',
+  './audio/adhan/azan6.mp3',
   './quran.js',
   './data/adhkar/index.json',
   './data/adhkar/s-1.json',

@@ -1,0 +1,249 @@
+/* رفيق المسلم — الأذان
+   يقرأ المواقيت اللي حسبتها صفحة المواقيت (window.RafiqTimes)،
+   ويشغّل الأذان اللي اختاره المستخدم عند دخول الوقت.
+   كل الإعدادات محفوظة في الجهاز: rafiq.adhan */
+(() => {
+  'use strict';
+
+  const $ = (id) => document.getElementById(id);
+  const STORE = 'rafiq.adhan';
+  const PLAYED = 'rafiq.adhan.played';
+  const TRACKS = [
+    {id:'azan1', name:'أذان ١', dur:'٢:١٣', file:'audio/adhan/azan1.mp3'},
+    {id:'azan2', name:'أذان ٢', dur:'٣:١٦', file:'audio/adhan/azan2.mp3'},
+    {id:'azan3', name:'أذان ٣', dur:'٣:٢٧', file:'audio/adhan/azan3.mp3'},
+    {id:'azan4', name:'أذان ٤', dur:'١:٥٩', file:'audio/adhan/azan4.mp3'},
+    {id:'azan5', name:'أذان ٥', dur:'٢:٥٣', file:'audio/adhan/azan5.mp3'},
+    {id:'azan6', name:'أذان ٦', dur:'٤:٤٢', file:'audio/adhan/azan6.mp3'}
+  ];
+  const NAMES = {fajr:'الفجر', dhuhr:'الظهر', asr:'العصر', maghrib:'المغرب', isha:'العشاء'};
+
+  const load = (key, fallback) => {
+    try { const v = JSON.parse(localStorage.getItem(key)); return v && typeof v === 'object' ? v : fallback; }
+    catch { return fallback; }
+  };
+  const store = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} };
+
+  const settings = Object.assign({on:false, pick:'azan1', pre:0, notify:false}, load(STORE, {}));
+  if (!TRACKS.some(t => t.id === settings.pick)) settings.pick = 'azan1';
+  if (![0,5,10,15].includes(Number(settings.pre))) settings.pre = 0;
+
+  let audio = null;
+  let playing = null;      // اللي شغال دلوقتي: 'preview' أو 'adhan'
+  let lastCheck = Date.now();
+  const status = () => $('adhan-status');
+
+  function say(text) {
+    const el = status();
+    if (el) el.textContent = text;
+  }
+
+  function saveSettings() {
+    store(STORE, settings);
+  }
+
+  function track(id) {
+    return TRACKS.find(t => t.id === id) || TRACKS[0];
+  }
+
+  function ensureAudio() {
+    if (!audio) {
+      audio = new Audio();
+      audio.preload = 'none';
+      audio.addEventListener('ended', () => { playing = null; paint(); });
+      audio.addEventListener('error', () => {
+        playing = null;
+        paint();
+        say('تعذّر تشغيل الصوت. اتأكد إن الملفات نزلت وانت متصل بالإنترنت أول مرة.');
+      });
+    }
+    return audio;
+  }
+
+  function playFile(file, mode) {
+    const el = ensureAudio();
+    if (playing === mode) { el.pause(); playing = null; paint(); return; }
+    playing = mode;
+    paint();
+    el.src = file;
+    const started = el.play();
+    if (started && typeof started.catch === 'function') {
+      started.catch(() => {
+        playing = null;
+        paint();
+        say('المتصفح منع التشغيل التلقائي. اضغط «اسمع» مرة عشان يسمح بالصوت بعد كده.');
+      });
+    }
+  }
+
+  function stop() {
+    if (audio) { audio.pause(); audio.currentTime = 0; }
+    playing = null;
+    paint();
+  }
+
+  /* ---- الرسم ---- */
+  function paint() {
+    const list = $('adhan-list');
+    if (!list) return;
+    list.replaceChildren();
+    for (const t of TRACKS) {
+      const row = document.createElement('div');
+      row.className = 'adhan-opt' + (settings.pick === t.id ? ' is-picked' : '');
+
+      const pick = document.createElement('button');
+      pick.type = 'button';
+      pick.className = 'adhan-pick';
+      pick.setAttribute('aria-pressed', String(settings.pick === t.id));
+      pick.innerHTML = '<span class="adhan-check" aria-hidden="true"><i class="fas fa-check"></i></span>' +
+        '<span class="adhan-name">' + t.name + '</span>' +
+        '<span class="adhan-dur">' + t.dur + '</span>';
+      pick.addEventListener('click', () => {
+        settings.pick = t.id;
+        settings.on = true;
+        saveSettings();
+        paint();
+        say('تم اختيار ' + t.name + '. هتشغّل تلقائيًا عند دخول الوقت.');
+      });
+
+      const play = document.createElement('button');
+      play.type = 'button';
+      play.className = 'adhan-play';
+      const isThis = playing === 'preview' && audio && audio.src.indexOf(t.file) !== -1;
+      play.setAttribute('aria-label', (isThis ? 'وقّف ' : 'اسمع ') + t.name);
+      play.innerHTML = '<i class="fas fa-' + (isThis ? 'stop' : 'play') + '" aria-hidden="true"></i>';
+      play.addEventListener('click', () => playFile(t.file, 'preview'));
+
+      row.append(pick, play);
+      list.append(row);
+    }
+
+    const on = $('adhan-on');
+    if (on) on.checked = !!settings.on;
+    const pre = $('adhan-pre');
+    if (pre) pre.value = String(settings.pre);
+    const notify = $('adhan-notify');
+    if (notify) {
+      const granted = typeof Notification !== 'undefined' && Notification.permission === 'granted';
+      notify.textContent = granted ? 'الإشعارات مفعّلة' : 'فعّل إشعارات المواقيت';
+      notify.disabled = granted;
+      notify.classList.toggle('is-on', granted);
+    }
+  }
+
+  /* ---- الإشعارات ---- */
+  function askNotify() {
+    if (typeof Notification === 'undefined') { say('المتصفح ده مش بيدعم الإشعارات.'); return; }
+    if (Notification.permission === 'granted') { settings.notify = true; saveSettings(); paint(); say('الإشعارات مفعّلة.'); return; }
+    if (Notification.permission === 'denied') { say('الإشعارات مرفوضة من إعدادات المتصفح. فعّلها من إعدادات الموقع.'); return; }
+    Notification.requestPermission().then((p) => {
+      settings.notify = p === 'granted';
+      saveSettings();
+      paint();
+      say(settings.notify ? 'الإشعارات مفعّلة.' : 'من غير الإشعارات، الأذان هيشتغل بس والتطبيق مفتوح.');
+    });
+  }
+
+  function notify(title, body) {
+    if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+    try { new Notification(title, {body, icon:'icons/icon-192.png', badge:'icons/icon-192.png', tag:'rafeeq-prayer'}); } catch {}
+  }
+
+  /* ---- التوقيت ---- */
+  function playedSet() {
+    const arr = load(PLAYED, []);
+    return new Set(Array.isArray(arr) ? arr.slice(-40) : []);
+  }
+
+  function markPlayed(key) {
+    const set = playedSet();
+    set.add(key);
+    store(PLAYED, [...set].slice(-40));
+  }
+
+  function check() {
+    const times = window.RafiqTimes;
+    const now = Date.now();
+    const from = lastCheck - 1000;
+    lastCheck = now;
+    if (!times || !Array.isArray(times.events) || !times.events.length) return;
+
+    for (const ev of times.events) {
+      if (!Number.isFinite(ev.when)) continue;
+      const stamp = new Date(ev.when).toISOString();
+      const key = 'p|' + ev.key + '|' + stamp;
+      const preKey = 'a|' + ev.key + '|' + stamp;
+
+      // تنبيه قبل الوقت
+      if (settings.pre > 0) {
+        const at = ev.when - settings.pre * 60000;
+        if (at > from && at <= now) {
+          const played = playedSet();
+          if (!played.has(preKey)) {
+            markPlayed(preKey);
+            notify('قرب وقت ' + (NAMES[ev.key] || 'الصلاة'), 'فاضل ' + settings.pre + ' دقيقة على ' + (NAMES[ev.key] || 'الصلاة') + '.');
+          }
+        }
+      }
+
+      // دخول الوقت
+      if (ev.when > from && ev.when <= now) {
+        const played = playedSet();
+        if (played.has(key)) continue;
+        markPlayed(key);
+        notify('حان وقت ' + (NAMES[ev.key] || 'الصلاة'), 'الله أكبر. حان الآن وقت صلاة ' + (NAMES[ev.key] || 'الصلاة') + '.');
+        if (settings.on) {
+          const t = track(settings.pick);
+          playFile(t.file, 'adhan');
+          say('بيشتغل الآن ' + t.name + ' لصلاة ' + (NAMES[ev.key] || 'الصلاة') + '.');
+        }
+      }
+    }
+  }
+
+  /* ---- التهيئة ---- */
+  function init() {
+    if (!$('adhan-list')) return;
+
+    $('adhan-on').addEventListener('change', (e) => {
+      settings.on = e.target.checked;
+      saveSettings();
+      say(settings.on ? 'الأذان هشتغل تلقائيًا عند دخول الوقت.' : 'الأذان متوقف.');
+      if (!settings.on) stop();
+    });
+
+    $('adhan-pre').addEventListener('change', (e) => {
+      settings.pre = Number(e.target.value) || 0;
+      saveSettings();
+      say(settings.pre ? 'هيوصلك تنبيه قبل الوقت بـ ' + settings.pre + ' دقائق.' : 'التنبيه قبل الوقت متوقف.');
+    });
+
+    $('adhan-notify').addEventListener('click', askNotify);
+    $('adhan-stop').addEventListener('click', () => { stop(); say('تم إيقاف الصوت.'); });
+
+    // فتح الصوت بعد أول لمسة، عشان التشغيل التلقائي يشتغل بعد كده.
+    const unlock = () => {
+      const el = ensureAudio();
+      const was = el.src;
+      if (playing) return;
+      el.src = 'audio/adhan/azan1.mp3';
+      el.muted = true;
+      const p = el.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => { el.pause(); el.currentTime = 0; el.muted = false; if (!was) el.removeAttribute('src'); }).catch(() => { el.muted = false; });
+      } else { el.muted = false; }
+      document.removeEventListener('pointerdown', unlock, true);
+    };
+    document.addEventListener('pointerdown', unlock, true);
+
+    paint();
+    setInterval(check, 15000);
+    check();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+  }
+
+  window.RafiqAdhan = {check, stop, get settings() { return settings; }};
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
