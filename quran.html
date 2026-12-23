@@ -8,7 +8,7 @@
 
     <script>try{if(localStorage.getItem('rafeeq.theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
     <!-- إضافة خاصية defer تمنع تجميد المتصفح أثناء تحميل البيانات الضخمة -->
-    <script src="quran.js?v=2.5.2" defer></script>
+    <script src="quran.js?v=2.5.3" defer></script>
     <style>
         :root {
             --primary: #0A6C58;
@@ -588,6 +588,11 @@
         .fav-item span { font-family: 'Amiri Quran','Amiri',serif; font-size: 1rem; color: #24382F; line-height: 1.9; display: block; }
         .fav-empty { color: #6B8579; font-size: .85rem; text-align: center; padding: 14px; }
         .ayah-number { cursor: pointer; }
+        .fav-entry { width: 100%; display: flex; align-items: center; gap: 10px; border: 1px solid #E4EDE8; background: #fff; border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; cursor: pointer; font-family: inherit; color: #234C3E; }
+        .fav-entry i:first-child { color: #D4AF37; }
+        .fav-entry span { flex: 1; text-align: start; font-size: .87rem; font-weight: 800; }
+        .fav-entry b { background: #E7F2EC; color: #0A6C58; border-radius: 9px; padding: 2px 9px; font-size: .78rem; }
+        .fav-entry i:last-child { color: #9BB3A8; font-size: .78rem; }
 </style>
     <style>
         /* v1.8: متابعة القراءة، البحث الذكي، حجم الخط، الوضع الليلي */
@@ -701,11 +706,11 @@
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/all.min.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=2.5.2">
-    <link rel="stylesheet" href="assets/refinements-1.4.css?v=2.5.2">
-    <script defer src="js/pwa-1.9.js?v=2.5.2"></script>
-    <link rel="stylesheet" href="assets/app-2.0.css?v=2.5.2">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=2.5.2">
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=2.5.3">
+    <link rel="stylesheet" href="assets/refinements-1.4.css?v=2.5.3">
+    <script defer src="js/pwa-1.9.js?v=2.5.3"></script>
+    <link rel="stylesheet" href="assets/app-2.0.css?v=2.5.3">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=2.5.3">
 </head>
 <body class="page-quran">
 
@@ -765,6 +770,12 @@
             <span class="wird-bar" aria-hidden="true"><span id="wirdFill" style="width:0%"></span></span>
             <span class="wird-meta" id="wirdMeta"></span>
             <button type="button" class="wird-target" id="wirdTarget" onclick="event.stopPropagation();cycleWirdTarget()">الهدف: ٤ صفحات</button>
+        </button>
+        <button type="button" class="fav-entry" id="favEntry" onclick="openFavs()">
+            <i class="fas fa-star" aria-hidden="true"></i>
+            <span>الآيات المفضلة</span>
+            <b id="favCount">٠</b>
+            <i class="fas fa-chevron-left" aria-hidden="true"></i>
         </button>
         <div id="searchResults" class="search-results" hidden aria-live="polite"></div>
         <div id="surahGrid" class="surah-grid"></div>
@@ -904,15 +915,15 @@
 
 <nav aria-label="أقسام التطبيق" class="bottom-nav-fixed">
     <div class="nav-inner">
-        <a href="index.html?v=2.5.2" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
-        <a href="quran.html?v=2.5.2" class="nav-item-bottom active" aria-current="page"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
-        <a href="azkar.html?v=2.5.2" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
-        <a href="prayer.html?v=2.5.2" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
-        <a href="more.html?v=2.5.2" class="nav-item-bottom"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
+        <a href="index.html?v=2.5.3" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+        <a href="quran.html?v=2.5.3" class="nav-item-bottom active" aria-current="page"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+        <a href="azkar.html?v=2.5.3" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+        <a href="prayer.html?v=2.5.3" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
+        <a href="more.html?v=2.5.3" class="nav-item-bottom"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
     </div>
 </nav>
 
-<script src="js/reading-1.8.js?v=2.5.2"></script>
+<script src="js/reading-1.8.js?v=2.5.3"></script>
 <script>
     let fullQuranData = [];
     let currentMode = 'read'; 
@@ -2019,6 +2030,7 @@
         else list.push({ s: sheetState.s, a: sheetState.a, t: Date.now() });
         saveFavs(list);
         paintFavButton();
+        refreshFavCount();
         if (sheetState.mode === 'favs') openFavs();
     }
 
@@ -2087,6 +2099,13 @@
             body.appendChild(wrap);
         }
         document.getElementById('ayahSheet').hidden = false;
+        var counter = document.getElementById('favCount');
+        if (counter) counter.textContent = toArabicNum(favsList().length);
+    }
+
+    function refreshFavCount() {
+        var counter = document.getElementById('favCount');
+        if (counter) counter.textContent = toArabicNum(favsList().length);
     }
 
     document.addEventListener('keydown', function (e) {
@@ -2152,9 +2171,10 @@
     }
     loadWird();
     refreshWird();
+    refreshFavCount();
 
 </script>
-<script src="js/theme-2.0.js?v=2.5.2">
+<script src="js/theme-2.0.js?v=2.5.3">
 </script>
 </body>
 </html>
