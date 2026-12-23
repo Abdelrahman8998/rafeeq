@@ -1,6 +1,6 @@
 /* رفيق المسلم: عامل خدمة واحد يخزّن التطبيق مرة واحدة ويخدمه من المخزون.
    لا تكرار: كل ملف يتخزن بنسخة واحدة، والبحث يستخدم نفس النسخة. */
-const VERSION = '2.9.0';
+const VERSION = '2.9.1';
 const CACHE = 'rafeeq-' + VERSION;
 
 const CORE = [
@@ -13,6 +13,7 @@ const CORE = [
   './qibla.html',
   './tasbih.html',
   './names.html',
+  './duas.html',
   './more.html',
   './assets/shell-1.2.css',
   './assets/refinements-1.4.css',
