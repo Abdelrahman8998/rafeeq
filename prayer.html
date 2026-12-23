@@ -499,12 +499,23 @@
         .notif-master span { font-size: .92rem; font-weight: 850; color: #0A6C58; }
         .notif-sub { font-size: .82rem; font-weight: 850; color: var(--text-dark); margin: 14px 0 8px; }
         #notif-body.off { opacity: .45; }
+        .settings-launch { display: flex; align-items: center; gap: 12px; width: 100%; text-align: start; background: #fff; border: 1px solid #E4EDE8; border-radius: 18px; padding: 14px; margin-top: 16px; cursor: pointer; font-family: inherit; box-shadow: 0 3px 12px #163c290d; }
+        .sl-icon { width: 42px; height: 42px; border-radius: 13px; background: #E7F2EC; color: #0A6C58; display: grid; place-items: center; font-size: 1.02rem; flex: none; }
+        .sl-body { flex: 1; display: grid; gap: 3px; min-width: 0; }
+        .sl-body b { font-size: .9rem; font-weight: 850; color: var(--text-dark); }
+        .sl-body small { font-size: .76rem; color: var(--text-muted); font-weight: 600; }
+        .sl-arrow { color: #9BB3A8; font-size: .8rem; }
+        .sheet-backdrop { position: fixed; inset: 0; background: #0b1b1580; z-index: 1200; display: flex; align-items: flex-end; justify-content: center; }
+        .sheet { width: 100%; max-width: 560px; max-height: 86vh; overflow-y: auto; background: #fff; border-radius: 22px 22px 0 0; padding: 16px 16px calc(20px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 40px #00000030; }
+        .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+        .sheet-head h2 { font-size: .98rem; font-weight: 850; color: #0A6C58; display: flex; align-items: center; gap: 7px; }
+        .sheet-close { width: 36px; height: 36px; border-radius: 11px; border: 0; background: #F1F5F3; color: #41594F; cursor: pointer; }
 </style>
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/all.min.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=2.5.0">
-    <script defer src="js/pwa-1.9.js?v=2.5.0"></script>
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=2.5.1">
+    <script defer src="js/pwa-1.9.js?v=2.5.1"></script>
     <style>
         /* v1.9: بوصلة القبلة */
         .rose-n{top:9%;left:50%;color:#0a6c58}
@@ -514,8 +525,8 @@
         #city-search input{min-height:44px}
         #city-search .shell-button{min-height:44px}
     </style>
-    <link rel="stylesheet" href="assets/app-2.0.css?v=2.5.0">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=2.5.0">
+    <link rel="stylesheet" href="assets/app-2.0.css?v=2.5.1">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=2.5.1">
 </head>
 <body class="page-prayer">
 
@@ -573,8 +584,22 @@
         <!-- قائمة الصلوات -->
         <div class="prayers-list fade-up" id="prayers-list"></div>
 
-        <!-- الإشعارات -->
-        <section class="shell-card adhan-card" id="adhan-card" aria-labelledby="notif-title">
+        <!-- إعدادات الأذان -->
+        <button type="button" class="settings-launch" id="adhan-open" aria-haspopup="dialog" aria-controls="adhanSheet">
+            <span class="sl-icon"><i class="fas fa-bell" aria-hidden="true"></i></span>
+            <span class="sl-body">
+                <b>إعدادات الأذان والإشعارات</b>
+                <small id="adhan-summary">مفتوحة على اختيار صوت الأذان والتنبيهات</small>
+            </span>
+            <i class="fas fa-chevron-left sl-arrow" aria-hidden="true"></i>
+        </button>
+
+        <div class="sheet-backdrop" id="adhanSheet" hidden>
+            <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="notif-title">
+                <div class="sheet-head">
+                    <h2 id="notif-title"><i class="fas fa-bell" aria-hidden="true"></i> الإشعارات والأذان</h2>
+                    <button type="button" class="sheet-close" onclick="closeAdhanSheet()" aria-label="إغلاق"><i class="fas fa-xmark"></i></button>
+                </div>
             <div class="adhan-head">
                 <h2 id="notif-title"><i class="fas fa-bell" aria-hidden="true"></i> الإشعارات</h2>
             </div>
@@ -609,7 +634,9 @@
             </div>
             <button class="shell-button adhan-now" type="button" id="adhan-now" hidden>شغّل الأذان دلوقتي</button>
             <p class="adhan-status" id="adhan-status" role="status"></p>
-        </section>
+
+            </div>
+        </div>
         <p class="times-note" id="times-note"></p>
 
         <!-- بوصلة القبلة -->
@@ -619,17 +646,17 @@
 
     <nav aria-label="أقسام التطبيق" class="bottom-nav-fixed">
     <div class="nav-inner">
-        <a href="index.html?v=2.5.0" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
-        <a href="quran.html?v=2.5.0" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
-        <a href="azkar.html?v=2.5.0" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
-        <a href="prayer.html?v=2.5.0" class="nav-item-bottom active" aria-current="page"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
-        <a href="more.html?v=2.5.0" class="nav-item-bottom"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
+        <a href="index.html?v=2.5.1" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+        <a href="quran.html?v=2.5.1" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+        <a href="azkar.html?v=2.5.1" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+        <a href="prayer.html?v=2.5.1" class="nav-item-bottom active" aria-current="page"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
+        <a href="more.html?v=2.5.1" class="nav-item-bottom"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
     </div>
 </nav>
 
     <script defer src="js/prayer-calculator.js"></script>
     <script defer src="js/prayer-1.3.js"></script>
-    <script defer src="js/adhan-2.0.js?v=2.5.0"></script>
-<script src="js/theme-2.0.js?v=2.5.0"></script>
+    <script defer src="js/adhan-2.0.js?v=2.5.1"></script>
+<script src="js/theme-2.0.js?v=2.5.1"></script>
 </body>
 </html>

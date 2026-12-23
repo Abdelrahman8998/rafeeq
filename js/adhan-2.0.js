@@ -36,6 +36,24 @@
   let lastCheck = Date.now();
   const status = () => $('adhan-status');
 
+  function closeAdhanSheet() {
+    const el = $('adhanSheet');
+    if (el) el.hidden = true;
+  }
+  window.closeAdhanSheet = closeAdhanSheet;
+
+  function paintSummary() {
+    const el = $('adhan-summary');
+    if (!el) return;
+    if (settings.master === false) { el.textContent = 'كل الإشعارات متوقفة'; return; }
+    const parts = [];
+    if (settings.on) parts.push('الأذان: ' + track(settings.pick).name);
+    if (Number(settings.pre) > 0) parts.push('تنبيه قبل ' + settings.pre + ' دقائق');
+    if (settings.adhkar !== false) parts.push('أذكار بعد الصلاة');
+    if (settings.me !== false) parts.push('أذكار الصباح والمساء');
+    el.textContent = parts.length ? parts.join(' • ') : 'مفيش إشعار شغال — اضغط للاختيار';
+  }
+
   function say(text) {
     const el = status();
     if (el) el.textContent = text;
@@ -157,6 +175,7 @@
       list.append(row);
     }
 
+    paintSummary();
     const master = $('notif-master');
     if (master) master.checked = settings.master !== false;
     const body = $('notif-body');
@@ -334,6 +353,11 @@
       saveSettings();
       say(settings.pre ? 'هيوصلك تنبيه قبل الوقت بـ ' + settings.pre + ' دقائق.' : 'التنبيه قبل الوقت متوقف.');
     });
+
+    const opener = $('adhan-open');
+    if (opener) opener.addEventListener('click', () => { $('adhanSheet').hidden = false; paint(); });
+    const sheetEl = $('adhanSheet');
+    if (sheetEl) sheetEl.addEventListener('click', (e) => { if (e.target === sheetEl) closeAdhanSheet(); });
 
     $('adhan-notify').addEventListener('click', askNotify);
     $('adhan-adhkar').addEventListener('change', (e) => {
