@@ -17,7 +17,6 @@
 .page-azkar .dhikr-count b{background:#0A6C58;color:#FFFFFF}
 .page-azkar .dhikr-count[aria-disabled=true]{background:#F2F7F4;border-color:#C6D8CE}
 .page-azkar .bottom-nav-fixed{background:#FFFFFF;border-top-color:var(--sand)}
-.page-azkar .bottom-nav-fixed{background:#fffbf2;border-top-color:var(--sand)}
 
 .reader-reciter-trigger{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;min-width:0;border:1px solid #afcbbd;background:#f0f7f2;color:#164b3c;border-radius:11px;padding:6px 9px;font:800 .80rem Cairo,sans-serif;cursor:pointer;white-space:nowrap}
 .reader-reciter-trigger .fa-headphones{font-size:.83rem;color:#236651}
