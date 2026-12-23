@@ -289,25 +289,62 @@
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/all.min.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=1.7.1">
-    <link rel="stylesheet" href="assets/refinements-1.4.css?v=1.7.1">
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=1.8.0">
+    <link rel="stylesheet" href="assets/refinements-1.4.css?v=1.8.0">
     <script defer src="js/cleanup-1.2.js"></script>
+    <style>
+        /* v1.8: كل أذكار المسلم، الضغط على الكارت كله، حلقة التقدم */
+        .header-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+        .index-btn{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 11px;border:1px solid #dccdb1;border-radius:11px;background:#f7f1e6;color:#255443;font:800 .78rem Cairo,sans-serif;cursor:pointer;white-space:nowrap}
+        .index-btn:active{transform:scale(.96)}
+        .page-azkar .chapter-tabs{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:0 0 5px;margin-block-end:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+        .page-azkar .chapter-tabs::-webkit-scrollbar{display:none}
+        .page-azkar .chapter-tabs .tab-btn{flex:0 0 auto;min-height:34px;padding:0 12px;font-size:.79rem;border-radius:10px;background:#f7f1e6;border:1px solid #e0d2b8;color:#3c493f;white-space:nowrap;gap:5px}
+        .page-azkar .chapter-tabs .tab-btn i{font-size:.75rem}
+        .page-azkar .chapter-tabs .tab-btn.active{background:#255443;border-color:#255443;color:#fffdf6}
+        .chapter-heading{font:850 1rem Cairo,sans-serif;color:#255443;margin:18px 4px 2px;padding-inline-start:9px;border-inline-start:4px solid #d9cbb6;line-height:1.6}
+        .chapter-heading:first-child{margin-block-start:4px}
+        .zikr-ref{margin:8px 0 0;padding:8px 10px;border-radius:11px;background:#f0e7d4;border:1px solid #e4d5b8;color:#594827;font:600 .74rem Cairo,sans-serif;line-height:1.75;overflow-wrap:anywhere}
+        .zikr-ref b{font-weight:850;color:#3f3320}
+        .zikr-loading,.zikr-error{padding:26px 14px;text-align:center;font:700 .9rem Cairo,sans-serif;color:#5b7268}
+        .zikr-error button{margin-block-start:12px;min-height:40px;padding:0 16px;border:0;border-radius:11px;background:#255443;color:#fffdf6;font:800 .84rem Cairo,sans-serif;cursor:pointer}
+        .page-azkar .zikr-card{cursor:pointer}
+        .page-azkar .zikr-card.completed{pointer-events:auto;cursor:default}
+        .page-azkar .dhikr-count{background:transparent;border:0;padding:0;min-height:0;gap:7px}
+        .page-azkar .dhikr-count b{position:relative;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#2f6b52 calc(var(--p,100) * 1%), #dfe8dc 0);color:transparent;font-size:0;overflow:visible}
+        .page-azkar .dhikr-count b::after{content:attr(data-n);position:absolute;inset:3px;border-radius:50%;background:#255443;color:#fffaf1;display:grid;place-items:center;font:800 .78rem Cairo,sans-serif;line-height:1}
+        .page-azkar .dhikr-count[aria-disabled=true] b{background:conic-gradient(#b8c9b0 100%, #dfe8dc 0)}
+        .page-azkar .dhikr-count[aria-disabled=true] b::after{background:#5d7a68;color:#f2f7ef;font-size:.9rem}
+        .page-azkar .dhikr-count span{font:800 .76rem Cairo,sans-serif;color:#3d5b4f}
+        .page-azkar .zikr-card.completed .zikr-text{opacity:.7}
+        .chapter-sheet{inline-size:min(520px,calc(100vw - 20px));max-block-size:calc(100dvh - 40px);border:1px solid #dccdb1;background:#fffaf1;color:#202c26;padding:0;margin:auto;border-radius:20px;box-shadow:0 15px 55px #2b1f0c4d}
+        .chapter-sheet::backdrop{background:#20281f99}
+        .chapter-sheet-inner{display:flex;flex-direction:column;gap:10px;padding:14px;max-block-size:calc(100dvh - 40px)}
+        .chapter-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+        .chapter-sheet-head h2{margin:0;font:850 1.02rem Cairo,sans-serif;color:#255443}
+        .chapter-sheet-close{width:34px;height:34px;border:0;border-radius:11px;background:#f0e7d4;color:#3f4c43;font-size:1rem;cursor:pointer}
+        .chapter-sheet-search input{width:100%;min-height:42px;border:1px solid #d9cbb6;border-radius:12px;background:#fff;color:#243029;font:700 .88rem Cairo,sans-serif;padding:0 11px}
+        .chapter-sheet-list{overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px;min-height:0;flex:1 1 auto}
+        .chapter-sec{font:850 .8rem Cairo,sans-serif;color:#255443;margin-block-start:8px}
+        .chapter-item{display:block;width:100%;text-align:start;padding:9px 11px;border:1px solid #e6dac2;border-radius:11px;background:#fff;color:#2c3e35;font:700 .83rem Cairo,sans-serif;cursor:pointer;line-height:1.6}
+        .chapter-item span{color:#8a7a5d;font-weight:600;font-size:.74rem;margin-inline-start:4px}
+        .chapter-item:active{background:#f4ecdc}
+        @media (max-width:400px){
+            .page-azkar .chapter-tabs .tab-btn{min-height:32px;font-size:.76rem;padding:0 10px}
+            .chapter-heading{font-size:.94rem}
+        }
+    </style>
 </head>
 <body class="page-azkar">
 
 <div class="container">
     <header class="header-section" id="header">
-        <h1 class="adhkar-title"><i class="fas fa-hands-praying" aria-hidden="true"></i> الأذكار</h1>
-        <div class="tabs-container" role="group" aria-label="وقت الذكر">
-            <button class="tab-btn active" id="tab-morning" type="button" aria-pressed="true" onclick="switchTab('morning')">
-                <i class="fas fa-sun"></i> أذكار الصباح
-            </button>
-            <button class="tab-btn" id="tab-evening" type="button" aria-pressed="false" onclick="switchTab('evening')">
-                <i class="fas fa-moon"></i> أذكار المساء
-            </button>
+        <div class="header-top">
+            <h1 class="adhkar-title"><i class="fas fa-hands-praying" aria-hidden="true"></i> الأذكار</h1>
+            <button type="button" class="index-btn" onclick="openChapterIndex()" aria-label="فهرس أبواب الأذكار"><i class="fas fa-list-ul" aria-hidden="true"></i><span>فهرس</span></button>
         </div>
-        
-        <div class="progress-summary"><span>الإنجاز اليوم</span><output id="progressText"></output></div>
+        <div class="chapter-tabs" id="chapterTabs" role="tablist" aria-label="أبواب الأذكار"></div>
+        <div class="progress-summary"><span>الإنجاز</span><output id="progressText"></output></div>
         <progress id="adhkar-progress" max="1" value="0" aria-label="الأذكار المكتملة"></progress>
     </header>
 
@@ -316,13 +353,26 @@
     </div>
 </div>
 
+<dialog class="chapter-sheet" id="chapterSheet" aria-labelledby="chapterSheetTitle">
+    <div class="chapter-sheet-inner">
+        <header class="chapter-sheet-head">
+            <h2 id="chapterSheetTitle">فهرس أبواب الأذكار</h2>
+            <button type="button" class="chapter-sheet-close" onclick="closeChapterIndex()" aria-label="إغلاق الفهرس"><i class="fas fa-xmark"></i></button>
+        </header>
+        <div class="chapter-sheet-search">
+            <input type="text" id="chapterSearch" placeholder="ابحث عن باب أو ذكر" aria-label="ابحث في أبواب الأذكار" autocomplete="off" oninput="renderChapterList(this.value)">
+        </div>
+        <div class="chapter-sheet-list" id="chapterList"></div>
+    </div>
+</dialog>
+
 <div role="navigation" aria-label="أقسام التطبيق" class="bottom-nav-fixed">
     <div class="nav-inner">
-            <a href="index.html?v=1.7.1" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
-            <a href="quran.html?v=1.7.1" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
-            <a href="azkar.html?v=1.7.1" class="nav-item-bottom active" aria-current="page"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
-            <a href="prayer.html?v=1.7.1" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>مواقيت</span></a>
-            <a href="radio.html?v=1.7.1" class="nav-item-bottom"><i class="fas fa-radio" aria-hidden="true"></i><span>الراديو</span></a>
+            <a href="index.html?v=1.8.0" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+            <a href="quran.html?v=1.8.0" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+            <a href="azkar.html?v=1.8.0" class="nav-item-bottom active" aria-current="page"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+            <a href="prayer.html?v=1.8.0" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>مواقيت</span></a>
+            <a href="radio.html?v=1.8.0" class="nav-item-bottom"><i class="fas fa-radio" aria-hidden="true"></i><span>الراديو</span></a>
         </div>
 </div>
 
@@ -395,85 +445,322 @@
         { id: "e30", text: "سُبْحـانَ اللهِ وَبِحَمْـدِهِ.", count: 100, fadl: "حُطَّتْ خَطَايَاهُ وَإِنْ كَانَتْ مِثْلَ زَبَدِ الْبَحْرِ. لَمْ يَأْتِ أَحَدٌ يَوْمَ الْقِيَامَةِ بِأَفْضَلَ مِمَّا جَاءَ بِهِ إِلَّا أَحَدٌ قَالَ مِثْلَ مَا قَالَ أَوْ زَادَ عَلَيْهِ." }
     ];
 
-    let currentTab = 'morning';
-    let currentData = [];
+    const ADHKAR_INDEX = [{"id":1,"title":"النوم والاستيقاظ","chapters":[{"id":1,"title":"أذكار الاستيقاظ من النوم","n":4},{"id":29,"title":"أذكار النوم","n":15},{"id":30,"title":"الدعاء إذا تقلب ليلا","n":1},{"id":31,"title":"دعاء الفزع في النوم ومن بلي بالوحشة","n":1},{"id":32,"title":"ما يفعل من رأى الرؤيا أو الحلم","n":5}]},{"id":2,"title":"بعد الصلاة والوتر","chapters":[{"id":25,"title":"الأذكار بعد السلام من الصلاة","n":8},{"id":26,"title":"دعاء صلاة الاستخارة","n":1},{"id":33,"title":"دعاء قنوت الوتر","n":3},{"id":34,"title":"الذكر عقب السلام من الوتر","n":1}]},{"id":3,"title":"أثناء الصلاة","chapters":[{"id":16,"title":"دعاء الاستفتاح","n":6},{"id":17,"title":"دعاء الركوع","n":5},{"id":18,"title":"دعاء الرفع من الركوع","n":3},{"id":19,"title":"دعاء السجود","n":7},{"id":20,"title":"دعاء الجلسة بين السجدتين","n":2},{"id":21,"title":"دعاء سجود التلاوة","n":2},{"id":22,"title":"التشهد","n":1},{"id":23,"title":"الصلاة على النبي صلى الله عليه وسلم بعد التشهد","n":2},{"id":24,"title":"الدعاء بعد التشهد الأخير وقبل السلام","n":11}]},{"id":4,"title":"المسجد والأذان","chapters":[{"id":12,"title":"دعاء الذهاب إلى المسجد","n":4},{"id":13,"title":"دعاء دخول المسجد","n":2},{"id":14,"title":"دعاء الخروج من المسجد","n":1},{"id":15,"title":"أذكار الأذان","n":5}]},{"id":5,"title":"الوضوء والخلاء","chapters":[{"id":6,"title":"دعاء دخول الخلاء","n":1},{"id":7,"title":"دعاء الخروج من الخلاء","n":1},{"id":8,"title":"الذكر قبل الوضوء","n":1},{"id":9,"title":"الذكر بعد الفراغ من الوضوء","n":3}]},{"id":6,"title":"المنزل واللباس","chapters":[{"id":2,"title":"دعاء لبس الثوب","n":1},{"id":3,"title":"دعاء لبس الثوب الجديد","n":1},{"id":4,"title":"الدعاء لمن لبس ثوبا جديدا","n":2},{"id":5,"title":"ما يقول إذا وضع ثوبه","n":1},{"id":10,"title":"الذكر عند الخروج من المنزل","n":2},{"id":11,"title":"الذكر عند دخول المنزل","n":1}]},{"id":7,"title":"الطعام والشراب","chapters":[{"id":69,"title":"الدعاء عند إفطار الصائم","n":2},{"id":70,"title":"الدعاء قبل الطعام","n":2},{"id":71,"title":"الدعاء عند الفراغ من الطعام","n":2},{"id":72,"title":"دعاء الضيف لصاحب الطعام","n":1},{"id":73,"title":"الدعاء لمن سقاه أو إذا أراد ذلك","n":1},{"id":74,"title":"الدعاء إذا أفطر عند أهل بيت","n":1},{"id":75,"title":"دعاء الصائم إذا حضر الطعام ولم يفطر","n":1},{"id":76,"title":"ما يقول الصائم إذا سابه أحد","n":1},{"id":77,"title":"الدعاء عند رؤية باكورة الثمر","n":1},{"id":78,"title":"دعاء العطاس","n":1},{"id":79,"title":"ما يقال للكافر إذا عطس فحمد الله","n":1}]},{"id":8,"title":"السفر","chapters":[{"id":96,"title":"دعاء الركوب","n":1},{"id":97,"title":"دعاء السفر","n":1},{"id":98,"title":"دعاء دخول القرية أو البلدة","n":1},{"id":99,"title":"دعاء دخول السوق","n":1},{"id":100,"title":"الدعاء إذا تعس المركوب","n":1},{"id":101,"title":"دعاء المسافر للمقيم","n":1},{"id":102,"title":"دعاء المقيم للمسافر","n":2},{"id":103,"title":"التكبير والتسبيح في سير السفر","n":1},{"id":104,"title":"دعاء المسافر إذا أسحر","n":1},{"id":105,"title":"الدعاء إذا نزل منزلا في سفر أو غيره","n":1},{"id":106,"title":"ذكر الرجوع من السفر","n":1}]},{"id":9,"title":"الهم والضيق والدين","chapters":[{"id":35,"title":"دعاء الهم والحزن","n":2},{"id":36,"title":"دعاء الكرب","n":4},{"id":37,"title":"دعاء لقاء العدو وذي السلطان","n":3},{"id":38,"title":"دعاء من خاف ظلم السلطان","n":2},{"id":39,"title":"الدعاء على العدو","n":1},{"id":40,"title":"ما يقول من خاف قوما","n":1},{"id":41,"title":"دعاء من أصابه شك في الإيمان","n":4},{"id":42,"title":"دعاء قضاء الدين","n":2},{"id":43,"title":"دعاء الوسوسة في الصلاة والقراءة","n":1},{"id":44,"title":"دعاء من استصعب عليه أمر","n":1},{"id":45,"title":"ما يقول ويفعل من أذنب ذنبا","n":1},{"id":46,"title":"دعاء طرد الشيطان ووساوسه","n":3},{"id":47,"title":"الدعاء حينما يقع ما لا يرضاه أو غلب على أمره","n":1}]},{"id":10,"title":"الاستغفار والتسبيح","chapters":[{"id":130,"title":"الاستغفار والتوبة","n":6},{"id":131,"title":"فضل التسبيح والتحميد، والتهليل، والتكبير","n":12},{"id":132,"title":"كيف كان النبي صلى الله عليه وسلم يسبح؟","n":1}]},{"id":11,"title":"المرض والموت","chapters":[{"id":50,"title":"الدعاء للمريض في عيادته","n":2},{"id":51,"title":"فضل عيادة المريض","n":1},{"id":52,"title":"دعاء المريض الذي يئس من حياته","n":3},{"id":53,"title":"تلقين المحتضر","n":1},{"id":54,"title":"دعاء من أصيب بمصيبة","n":1},{"id":55,"title":"الدعاء عند إغماض الميت","n":1},{"id":56,"title":"الدعاء للميت في الصلاة عليه","n":4},{"id":57,"title":"الدعاء للفرط في الصلاة عليه","n":3},{"id":58,"title":"دعاء التعزية","n":2},{"id":59,"title":"الدعاء عند إدخال الميت القبر","n":1},{"id":60,"title":"الدعاء بعد دفن الميت","n":1},{"id":61,"title":"دعاء زيارة القبور","n":1}]},{"id":12,"title":"المطر والريح والهلال","chapters":[{"id":62,"title":"دعاء الريح","n":2},{"id":63,"title":"دعاء الرعد","n":1},{"id":64,"title":"من أدعية الاستسقاء","n":3},{"id":65,"title":"الدعاء إذا نزل المطر","n":1},{"id":66,"title":"الذكر بعد نزول المطر","n":1},{"id":67,"title":"من أدعية الاستصحاء","n":1},{"id":68,"title":"دعاء رؤية الهلال","n":1}]},{"id":13,"title":"المجالس والغضب","chapters":[{"id":83,"title":"دعاء الغضب","n":1},{"id":84,"title":"دعاء من رأى مبتلى","n":1},{"id":85,"title":"ما يقال في المجلس","n":1},{"id":86,"title":"كفارة المجلس","n":1},{"id":87,"title":"الدعاء لمن قال غفر الله لك","n":1},{"id":88,"title":"الدعاء لمن صنع إليك معروفا","n":1},{"id":89,"title":"ما يعصم الله به من الدجال","n":2},{"id":90,"title":"الدعاء لمن قال إني أحبك في الله","n":1},{"id":91,"title":"الدعاء لمن عرض عليك ماله","n":1},{"id":92,"title":"الدعاء لمن أقرض عند القضاء","n":1},{"id":93,"title":"دعاء الخوف من الشرك","n":1},{"id":94,"title":"الدعاء لمن قال بارك الله فيك","n":1},{"id":95,"title":"دعاء كراهية الطيرة","n":1}]},{"id":14,"title":"الزواج والمولود","chapters":[{"id":48,"title":"تهنئة المولود له وجوابه","n":1},{"id":49,"title":"ما يعوذ به الأولاد","n":1},{"id":80,"title":"الدعاء للمتزوج","n":1},{"id":81,"title":"دعاء المتزوج وشراء الدابة","n":1},{"id":82,"title":"الدعاء قبل إتيان الزوجة","n":1}]},{"id":15,"title":"الحج","chapters":[{"id":116,"title":"كيف يلبي المحرم في الحج أو العمرة","n":1},{"id":117,"title":"التكبير إذا أتى الركن الأسود","n":1},{"id":118,"title":"الدعاء بين الركن اليماني والحجر الأسود","n":1},{"id":119,"title":"دعاء الوقوف على الصفا والمروة","n":1},{"id":120,"title":"الدعاء يوم عرفة","n":1},{"id":121,"title":"الذكر عند المشعر الحرام","n":1},{"id":122,"title":"التكبير عند رمي الجمار مع كل حصاة","n":1}]},{"id":16,"title":"الصلاة على النبي والسلام","chapters":[{"id":108,"title":"فضل الصلاة على النبي صلى الله عليه وسلم","n":5},{"id":109,"title":"إفشاء السلام","n":3},{"id":110,"title":"كيف يرد السلام على الكافر إذا سلم","n":1},{"id":111,"title":"الدعاء عند صياح الديك ونهيق الحمار","n":1},{"id":112,"title":"الدعاء عند سماع نباح الكلاب بالليل","n":1},{"id":113,"title":"الدعاء لمن سببته","n":1},{"id":114,"title":"ما يقول المسلم إذا مدح المسلم","n":1},{"id":115,"title":"ما يقول المسلم إذا زكي","n":1}]},{"id":17,"title":"المناسبات والأمور السارة","chapters":[{"id":107,"title":"ما يقول من أتاه أمر يسره أو يكرهه","n":1},{"id":123,"title":"دعاء التعجب والأمر السار","n":2},{"id":124,"title":"ما يفعل من أتاه أمر يسره","n":1},{"id":125,"title":"ما يقول من أحس وجعا في جسده","n":1},{"id":126,"title":"دعاء من خشي أن يصيب شيئا بعينه","n":1},{"id":127,"title":"ما يقال عند الفزع","n":1},{"id":128,"title":"ما يقول عند الذبح أو النحر","n":1},{"id":129,"title":"ما يقول لرد كيد مردة الشياطين","n":1}]},{"id":18,"title":"آداب جامعة","chapters":[{"id":133,"title":"من أنواع الخير والآداب الجامعة","n":1}]}];
+
+    const DAY_KEY = () => new Date().toDateString();
+    const SECTION_CACHE = {};
+    let stateDay = DAY_KEY();
     let state = {};
+    let view = 'morning';
+    let currentItems = [];
+    let pendingChapter = 0;
 
     function toArabicNum(num) {
         const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-        return num.toString().split('').map(d => arabicDigits[d] || d).join('');
+        return String(num).split('').map(d => arabicDigits[d] || d).join('');
     }
 
-    let stateDay;
-    const dailyKey = () => new Date().toDateString();
-    const allAzkar = [...morningAzkar,...eveningAzkar];
-    function initialState() {
-        stateDay=dailyKey();
-        let saved;
-        try { saved=JSON.parse(localStorage.getItem('azkarProgress')); } catch {}
-        const next={};
-        for(const z of allAzkar) {
-            const n=saved?.date===stateDay?saved.states?.[z.id]:undefined;
-            next[z.id]=Number.isInteger(n)&&n>=0&&n<=z.count?n:z.count;
-        }
-        return next;
+    function loadState() {
+        stateDay = DAY_KEY();
+        let saved = null;
+        try { saved = JSON.parse(localStorage.getItem('azkarProgress')); } catch (e) {}
+        state = (saved && saved.date === stateDay && saved.states) ? saved.states : {};
     }
-    function switchTab(tab,scroll=true) {
-        currentTab=tab;
-        for(const key of ['morning','evening']) {
-            const button=document.getElementById('tab-'+key);
-            button.classList.toggle('active',tab===key);
-            button.setAttribute('aria-pressed',String(tab===key));
-        }
-        currentData=tab==='morning'?morningAzkar:eveningAzkar;
-        if(stateDay!==dailyKey()) state=initialState();
-        renderAzkar();
-        updateProgress();
-        if(scroll) window.scrollTo({top:0,behavior:'instant'});
+
+    function saveState() {
+        try { localStorage.setItem('azkarProgress', JSON.stringify({ date: stateDay, states: state })); } catch (e) {}
     }
-    function displayCounter(id) {
-        const entry=currentData.find(z=>z.id===id);
-        const n=state[id];
-        const button=document.getElementById('counter-'+id);
-        button.setAttribute('aria-disabled',String(n===0));
-        button.closest('article').classList.toggle('completed',n===0);
-        button.querySelector('b').textContent=n?toArabicNum(n):'✓';
-        button.querySelector('span').textContent=n?'اضغط بعد القراءة':'اكتمل الذكر';
-        button.setAttribute('aria-label',n?'سجّل تكرار الذكر؛ المتبقي '+toArabicNum(n)+' من '+toArabicNum(entry.count):'اكتمل الذكر');
+
+    function remaining(item) {
+        const n = state[item.id];
+        return (Number.isInteger(n) && n >= 0 && n <= item.count) ? n : item.count;
     }
-    function renderAzkar() {
-        const fragment=document.createDocumentFragment();
-        currentData.forEach((zikr,i) => {
-            const card=document.createElement('article');
-            card.className='zikr-card';
-            card.id='card-'+zikr.id;
-            card.setAttribute('aria-label','الذكر '+toArabicNum(i+1));
-            card.innerHTML=`<div class="zikr-text">${zikr.text}</div>
-              ${zikr.fadl?`<p class="zikr-fadl has-content">${zikr.fadl}</p>`:''}
-              <div class="dhikr-actions"><button class="dhikr-count" id="counter-${zikr.id}" type="button"><b></b><span></span></button></div>`;
-            card.querySelector('button').addEventListener('click',()=>decreaseCount(zikr.id));
-            fragment.appendChild(card);
+
+    function buildChips() {
+        const chips = [{ key: 'morning', label: 'الصباح', icon: 'fa-sun' }, { key: 'evening', label: 'المساء', icon: 'fa-moon' }]
+            .concat(ADHKAR_INDEX.map(sec => ({ key: 's' + sec.id, label: sec.title, icon: '' })));
+        const wrap = document.getElementById('chapterTabs');
+        const fragment = document.createDocumentFragment();
+        chips.forEach(chip => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'tab-btn' + (chip.key === view ? ' active' : '');
+            button.setAttribute('role', 'tab');
+            button.setAttribute('aria-selected', String(chip.key === view));
+            button.dataset.key = chip.key;
+            button.innerHTML = (chip.icon ? '<i class="fas ' + chip.icon + '"></i>' : '') + chip.label;
+            button.addEventListener('click', () => switchTab(chip.key, true));
+            fragment.appendChild(button);
         });
-        document.getElementById('zikrList').replaceChildren(fragment);
-        currentData.forEach(z=>displayCounter(z.id));
+        wrap.replaceChildren(fragment);
     }
-    function decreaseCount(id) {
-        if(stateDay!==dailyKey()) {state=initialState();switchTab(currentTab,false);}
-        if (!state[id]) return;
-        state[id]--;
-        try {localStorage.setItem('azkarProgress',JSON.stringify({date:stateDay,states:state}));} catch {}
-        displayCounter(id);
+
+    function markActiveChip() {
+        const wrap = document.getElementById('chapterTabs');
+        Array.prototype.forEach.call(wrap.children, button => {
+            const on = button.dataset.key === view;
+            button.classList.toggle('active', on);
+            button.setAttribute('aria-selected', String(on));
+            if (on && button.scrollIntoView) button.scrollIntoView({ block: 'nearest', inline: 'center' });
+        });
+    }
+
+    function loadSection(id) {
+        if (SECTION_CACHE[id]) return Promise.resolve(SECTION_CACHE[id]);
+        return fetch('data/adhkar/s-' + id + '.json?v=1.8.0', { cache: 'force-cache' })
+            .then(response => {
+                if (!response.ok) throw new Error('http ' + response.status);
+                return response.json();
+            })
+            .then(data => { SECTION_CACHE[id] = data; return data; });
+    }
+
+    function morningEveningGroups(key) {
+        const source = key === 'morning' ? morningAzkar : eveningAzkar;
+        return [{ id: 0, title: '', items: source.map(z => ({ id: z.id, text: z.text, count: z.count, fadl: z.fadl, html: true })) }];
+    }
+
+    function sectionGroups(section, data) {
+        return data.chapters.map(chapter => ({
+            id: chapter.id,
+            title: chapter.title,
+            items: chapter.items.map((item, index) => ({
+                id: 's' + section.id + '-' + chapter.id + '-' + index,
+                text: item.t,
+                count: item.c,
+                ref: item.r
+            }))
+        }));
+    }
+
+    function cardFor(item) {
+        const card = document.createElement('article');
+        card.className = 'zikr-card';
+        card.id = 'card-' + item.id;
+        card.dataset.id = item.id;
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+
+        const text = document.createElement('div');
+        text.className = 'zikr-text';
+        if (item.html) text.innerHTML = item.text;
+        else text.textContent = item.text;
+        card.appendChild(text);
+
+        if (item.fadl) {
+            const fadl = document.createElement('p');
+            fadl.className = 'zikr-fadl has-content';
+            fadl.textContent = item.fadl;
+            card.appendChild(fadl);
+        }
+        if (item.ref) {
+            const ref = document.createElement('p');
+            ref.className = 'zikr-ref';
+            const label = document.createElement('b');
+            label.textContent = 'المصدر: ';
+            ref.appendChild(label);
+            ref.appendChild(document.createTextNode(item.ref));
+            card.appendChild(ref);
+        }
+
+        const actions = document.createElement('div');
+        actions.className = 'dhikr-actions';
+        const badge = document.createElement('span');
+        badge.className = 'dhikr-count';
+        badge.id = 'counter-' + item.id;
+        badge.innerHTML = '<b></b><span></span>';
+        actions.appendChild(badge);
+        card.appendChild(actions);
+
+        card.addEventListener('click', () => countDhikr(item));
+        card.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); countDhikr(item); }
+        });
+        return card;
+    }
+
+    function updateCounter(item) {
+        const badge = document.getElementById('counter-' + item.id);
+        if (!badge) return;
+        const card = badge.closest('.zikr-card');
+        const n = remaining(item);
+        const percent = item.count ? Math.max(0, Math.min(100, Math.round(100 * n / item.count))) : (n ? 100 : 0);
+        const number = badge.querySelector('b');
+        const label = badge.querySelector('span');
+        number.setAttribute('data-n', n ? toArabicNum(n) : '✓');
+        number.style.setProperty('--p', String(percent));
+        label.textContent = n ? 'من ' + toArabicNum(item.count) : 'اكتمل';
+        badge.setAttribute('aria-disabled', String(n === 0));
+        if (card) {
+            card.classList.toggle('completed', n === 0);
+            card.setAttribute('aria-label', n
+                ? 'الذكر: باقي ' + toArabicNum(n) + ' من ' + toArabicNum(item.count) + '. اضغط في أي مكان لتسجيل مرة.'
+                : 'اكتمل هذا الذكر');
+        }
+    }
+
+    function countDhikr(item) {
+        if (stateDay !== DAY_KEY()) { loadState(); renderCurrent(); return; }
+        const n = remaining(item);
+        if (n <= 0) return;
+        state[item.id] = n - 1;
+        saveState();
+        updateCounter(item);
+        updateProgress();
+        if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
+        const badge = document.getElementById('counter-' + item.id);
+        const card = badge && badge.closest('.zikr-card');
+        if (card) {
+            card.classList.add('click-flash');
+            setTimeout(() => card.classList.remove('click-flash'), 170);
+        }
+    }
+
+    function render() {
+        const list = document.getElementById('zikrList');
+        const fragment = document.createDocumentFragment();
+        currentItems = [];
+        currentGroups.forEach(group => {
+            if (group.title) {
+                const heading = document.createElement('h2');
+                heading.className = 'chapter-heading';
+                heading.id = 'chapter-' + group.id;
+                heading.textContent = group.title;
+                fragment.appendChild(heading);
+            }
+            group.items.forEach(item => {
+                currentItems.push(item);
+                fragment.appendChild(cardFor(item));
+            });
+        });
+        list.replaceChildren(fragment);
+        currentItems.forEach(updateCounter);
         updateProgress();
     }
-    function updateProgress() {
-        const completed=currentData.filter(z=>state[z.id]===0).length;
-        const progress=document.getElementById('adhkar-progress');
-        progress.max=currentData.length||1;
-        progress.value=completed;
-        document.getElementById('progressText').textContent=toArabicNum(completed)+' من '+toArabicNum(currentData.length)+' مكتملة';
+
+    let currentGroups = [];
+
+    function renderCurrent() {
+        switchTab(view, false);
     }
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&stateDay!==dailyKey()) switchTab(currentTab,false);});
-    switchTab('morning',false);
+
+    function showSectionError(section) {
+        const list = document.getElementById('zikrList');
+        const box = document.createElement('div');
+        box.className = 'zikr-error';
+        box.textContent = 'تعذّر تحميل باب ' + section.title + '. محتاج نت أول مرة، وبعد كده هيفتح من غير نت.';
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.textContent = 'إعادة المحاولة';
+        retry.onclick = () => switchTab('s' + section.id, false);
+        box.appendChild(document.createElement('br'));
+        box.appendChild(retry);
+        list.replaceChildren(box);
+    }
+
+    function switchTab(key, scroll) {
+        view = key;
+        markActiveChip();
+        if (key === 'morning' || key === 'evening') {
+            currentGroups = morningEveningGroups(key);
+            render();
+            if (scroll) window.scrollTo({ top: 0 });
+            return;
+        }
+        const id = parseInt(key.slice(1), 10);
+        const section = ADHKAR_INDEX.find(sec => sec.id === id);
+        if (!section) return;
+        const list = document.getElementById('zikrList');
+        const loading = document.createElement('div');
+        loading.className = 'zikr-loading';
+        loading.textContent = 'نجهّز أذكار ' + section.title + '…';
+        list.replaceChildren(loading);
+        document.getElementById('progressText').textContent = '';
+        loadSection(id).then(data => {
+            if (view !== key) return;
+            currentGroups = sectionGroups(section, data);
+            render();
+            if (pendingChapter) {
+                const heading = document.getElementById('chapter-' + pendingChapter);
+                pendingChapter = 0;
+                if (heading) heading.scrollIntoView({ block: 'start' });
+            } else if (scroll) {
+                window.scrollTo({ top: 0 });
+            }
+        }).catch(() => {
+            if (view === key) showSectionError(section);
+        });
+    }
+
+    function updateProgress() {
+        const total = currentItems.length;
+        const completed = currentItems.filter(item => remaining(item) === 0).length;
+        const progress = document.getElementById('adhkar-progress');
+        progress.max = total || 1;
+        progress.value = completed;
+        document.getElementById('progressText').textContent = total
+            ? toArabicNum(completed) + ' من ' + toArabicNum(total) + ' مكتملة'
+            : '';
+    }
+
+    function openChapterIndex() {
+        renderChapterList('');
+        const sheet = document.getElementById('chapterSheet');
+        const search = document.getElementById('chapterSearch');
+        search.value = '';
+        if (typeof sheet.showModal === 'function') sheet.showModal();
+        else sheet.setAttribute('open', '');
+    }
+
+    function closeChapterIndex() {
+        const sheet = document.getElementById('chapterSheet');
+        if (typeof sheet.close === 'function') sheet.close();
+        else sheet.removeAttribute('open');
+    }
+
+    function renderChapterList(query) {
+        const list = document.getElementById('chapterList');
+        const q = String(query || '').trim();
+        const fragment = document.createDocumentFragment();
+        ADHKAR_INDEX.forEach(section => {
+            const chapters = section.chapters.filter(ch => !q || ch.title.indexOf(q) !== -1 || section.title.indexOf(q) !== -1);
+            if (!chapters.length) return;
+            const head = document.createElement('div');
+            head.className = 'chapter-sec';
+            head.textContent = section.title;
+            fragment.appendChild(head);
+            chapters.forEach(ch => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'chapter-item';
+                button.textContent = ch.title;
+                const count = document.createElement('span');
+                count.textContent = toArabicNum(ch.n) + ' ذكر';
+                button.appendChild(count);
+                button.onclick = () => {
+                    closeChapterIndex();
+                    pendingChapter = ch.id;
+                    switchTab('s' + section.id, false);
+                };
+                fragment.appendChild(button);
+            });
+        });
+        if (!fragment.childNodes.length) {
+            const empty = document.createElement('div');
+            empty.className = 'zikr-loading';
+            empty.textContent = 'مفيش باب بالاسم ده.';
+            fragment.appendChild(empty);
+        }
+        list.replaceChildren(fragment);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && stateDay !== DAY_KEY()) { loadState(); renderCurrent(); }
+    });
+
+    loadState();
+    buildChips();
+    switchTab('morning', false);
 </script>
 </body>
 </html>
