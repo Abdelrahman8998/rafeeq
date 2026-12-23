@@ -25,7 +25,7 @@
   const store = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} };
 
   const PRAYERS = ['fajr','dhuhr','asr','maghrib','isha'];
-  const settings = Object.assign({on:false, pick:'azan1', pre:0, notify:false, prayers:{}}, load(STORE, {}));
+  const settings = Object.assign({on:false, pick:'azan1', pre:0, notify:false, adhkar:true, prayers:{}}, load(STORE, {}));
   if (!settings.prayers || typeof settings.prayers !== 'object') settings.prayers = {};
   PRAYERS.forEach(k => { if (settings.prayers[k] === undefined) settings.prayers[k] = true; });
   if (!TRACKS.some(t => t.id === settings.pick)) settings.pick = 'azan1';
@@ -159,6 +159,8 @@
 
     const on = $('adhan-on');
     if (on) on.checked = !!settings.on;
+    const adh = $('adhan-adhkar');
+    if (adh) adh.checked = settings.adhkar !== false;
     const pre = $('adhan-pre');
     if (pre) pre.value = String(settings.pre);
     const notify = $('adhan-notify');
@@ -203,15 +205,26 @@
   /* في تطبيق الأندرويد: بنبعت المواقيت للجزء الأصلي عشان يشتغل حتى والتطبيق مقفول. */
   function syncNative() {
     const bridge = window.RafiqNative;
-    if (!bridge || typeof bridge.setAdhanPlan !== 'function') return;
+    if (!bridge) return;
     const times = window.RafiqTimes;
     if (!times || !Array.isArray(times.events)) return;
     const now = Date.now();
-    const plan = times.events
-      .filter(ev => Number.isFinite(ev.when) && ev.when > now - 60000)
-      .slice(0, 12)
-      .map(ev => ({at: Math.round(ev.when), prayer: ev.key, sound: settings.pick, pre: Number(settings.pre) || 0, on: !!settings.on && settings.prayers[ev.key] !== false}));
-    try { bridge.setAdhanPlan(JSON.stringify(plan)); } catch {}
+
+    if (typeof bridge.setAdhanPlan === 'function') {
+      const plan = times.events
+        .filter(ev => Number.isFinite(ev.when) && ev.when > now - 60000)
+        .slice(0, 12)
+        .map(ev => ({at: Math.round(ev.when), prayer: ev.key, sound: settings.pick, pre: Number(settings.pre) || 0,
+                     on: !!settings.on && settings.prayers[ev.key] !== false, adhkar: !!settings.adhkar}));
+      try { bridge.setAdhanPlan(JSON.stringify(plan)); } catch {}
+    }
+
+    // بيانات الويدجت: مواقيت النهارده وبكرة
+    if (typeof bridge.setPrayerDays === 'function' && Array.isArray(times.days)) {
+      try {
+        bridge.setPrayerDays(JSON.stringify({city: (times.place && times.place.name) || '', days: times.days}));
+      } catch {}
+    }
   }
 
   function check() {
@@ -236,6 +249,19 @@
           if (!played.has(preKey)) {
             markPlayed(preKey);
             notify('قرب وقت ' + (NAMES[ev.key] || 'الصلاة'), 'فاضل ' + settings.pre + ' دقيقة على ' + (NAMES[ev.key] || 'الصلاة') + '.');
+          }
+        }
+      }
+
+      // تذكير أذكار بعد الصلاة (١٠ دقايق)
+      if (settings.adhkar) {
+        const at = ev.when + 10 * 60000;
+        if (at > from && at <= now) {
+          const k = 'd|' + ev.key + '|' + stamp;
+          const played = playedSet();
+          if (!played.has(k)) {
+            markPlayed(k);
+            notify('أذكار بعد الصلاة', 'ما تنساش أذكار ما بعد صلاة ' + (NAMES[ev.key] || '') + '.');
           }
         }
       }
@@ -273,6 +299,11 @@
     });
 
     $('adhan-notify').addEventListener('click', askNotify);
+    $('adhan-adhkar').addEventListener('change', (e) => {
+      settings.adhkar = e.target.checked;
+      saveSettings();
+      say(settings.adhkar ? 'هنبّهك بأذكار بعد الصلاة.' : 'تذكير الأذكار اتوقف.');
+    });
     $('adhan-stop').addEventListener('click', () => { stop(); say('تم إيقاف الصوت.'); });
     $('adhan-now').addEventListener('click', () => {
       $('adhan-now').hidden = true;
