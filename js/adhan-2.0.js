@@ -43,6 +43,26 @@
   }
   window.closeAdhanSheet = closeAdhanSheet;
 
+  function openSettingsSheet() {
+    const el = document.getElementById('settingsSheet');
+    if (el) el.hidden = false;
+  }
+  function closeSettingsSheet() {
+    const el = document.getElementById('settingsSheet');
+    if (el) el.hidden = true;
+  }
+  window.openSettingsSheet = openSettingsSheet;
+  window.closeSettingsSheet = closeSettingsSheet;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    try {
+      const q = new URLSearchParams(location.search);
+      if (q.get('settings') === '1') openSettingsSheet();
+    } catch (e) {}
+    const ss = document.getElementById('settingsSheet');
+    if (ss) ss.addEventListener('click', (e) => { if (e.target === ss) closeSettingsSheet(); });
+  });
+
   function paintSummary() {
     const el = $('adhan-summary');
     if (!el) return;

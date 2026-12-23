@@ -526,7 +526,7 @@
         #city-search .shell-button{min-height:44px}
     </style>
     <link rel="stylesheet" href="assets/app-2.0.css?v=3.0.0">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=3.1.1">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=3.1.2">
 </head>
 <body class="page-prayer">
 <script src="js/boot-1.0.js?v=3.0.0"></script>
@@ -589,23 +589,19 @@
         <button type="button" class="settings-launch" id="adhan-open" aria-haspopup="dialog" aria-controls="adhanSheet">
             <span class="sl-icon"><i class="fas fa-bell" aria-hidden="true"></i></span>
             <span class="sl-body">
-                <b>إعدادات الأذان والإشعارات</b>
-                <small id="adhan-summary">مفتوحة على اختيار صوت الأذان والتنبيهات</small>
+                <b>إعدادات الأذان</b>
+                <small id="adhan-summary">صوت الأذان، الصلوات، والتنبيه قبل الأذان</small>
             </span>
             <i class="fas fa-chevron-left sl-arrow" aria-hidden="true"></i>
         </button>
 
         <div class="sheet-backdrop" id="adhanSheet" hidden>
-            <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="notif-title">
+            <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="adhan-title">
                 <div class="sheet-head">
-                    <h2 id="notif-title"><i class="fas fa-bell" aria-hidden="true"></i> الإشعارات والأذان</h2>
+                    <h2 id="adhan-title"><i class="fas fa-bell" aria-hidden="true"></i> إعدادات الأذان</h2>
                     <button type="button" class="sheet-close" onclick="closeAdhanSheet()" aria-label="إغلاق"><i class="fas fa-xmark"></i></button>
                 </div>
-            <p class="adhan-note">كل نوع إشعار ليه مفتاح لوحده، والمفتاح الكبير بيقفلهم كلهم مرة واحدة.</p>
 
-            <label class="notif-row notif-master"><input type="checkbox" id="notif-master"><span>كل الإشعارات</span></label>
-
-            <div id="notif-body">
                 <label class="notif-row"><input type="checkbox" id="adhan-on"><span>الأذان عند دخول الوقت</span></label>
                 <div class="adhan-prayers" id="adhan-prayers" role="group" aria-label="الصلوات اللي هيشتغل فيها الأذان"></div>
 
@@ -619,27 +615,44 @@
                     </select>
                 </div>
 
-                <label class="notif-row"><input type="checkbox" id="adhan-adhkar"><span>أذكار بعد الصلاة</span></label>
-                <label class="notif-row"><input type="checkbox" id="adhan-me"><span>أذكار الصباح والمساء</span></label>
-
-                <h3 class="notif-sub">تذكيرات اختيارية</h3>
-                <label class="notif-row"><input type="checkbox" id="notif-fasting"><span>صيام الاثنين والخميس</span></label>
-                <label class="notif-row"><input type="checkbox" id="notif-white"><span>الأيام البيض (١٣–١٥ هجري)</span></label>
-                <label class="notif-row"><input type="checkbox" id="notif-qiyam"><span>قيام الليل</span></label>
-
                 <h3 class="notif-sub">صوت الأذان</h3>
                 <div class="adhan-list" id="adhan-list"></div>
-            </div>
 
-            <div class="adhan-actions">
-                <button class="shell-button" type="button" id="adhan-notify">فعّل الإشعارات</button>
-                <button class="shell-button secondary" type="button" id="adhan-stop">إيقاف الصوت</button>
-            </div>
-            <button class="shell-button adhan-now" type="button" id="adhan-now" hidden>شغّل الأذان دلوقتي</button>
-            <p class="adhan-status" id="adhan-status" role="status"></p>
-
+                <div class="adhan-actions">
+                    <button class="shell-button secondary" type="button" id="adhan-stop">إيقاف الصوت</button>
+                </div>
+                <button class="shell-button adhan-now" type="button" id="adhan-now" hidden>شغّل الأذان دلوقتي</button>
+                <p class="adhan-status" id="adhan-status" role="status"></p>
             </div>
         </div>
+
+        <div class="sheet-backdrop" id="settingsSheet" hidden>
+            <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="app-settings-title">
+                <div class="sheet-head">
+                    <h2 id="app-settings-title"><i class="fas fa-sliders" aria-hidden="true"></i> إعدادات التطبيق</h2>
+                    <button type="button" class="sheet-close" onclick="closeSettingsSheet()" aria-label="إغلاق"><i class="fas fa-xmark"></i></button>
+                </div>
+                <p class="adhan-note">كل نوع إشعار ليه مفتاح لوحده، والمفتاح الكبير بيقفلهم كلهم مرة واحدة.</p>
+
+                <label class="notif-row notif-master"><input type="checkbox" id="notif-master"><span>كل الإشعارات</span></label>
+
+                <div id="notif-body">
+                    <h3 class="notif-sub">إشعارات الأذكار</h3>
+                    <label class="notif-row"><input type="checkbox" id="adhan-adhkar"><span>أذكار بعد الصلاة</span></label>
+                    <label class="notif-row"><input type="checkbox" id="adhan-me"><span>أذكار الصباح والمساء</span></label>
+
+                    <h3 class="notif-sub">تذكيرات اختيارية</h3>
+                    <label class="notif-row"><input type="checkbox" id="notif-fasting"><span>صيام الاثنين والخميس</span></label>
+                    <label class="notif-row"><input type="checkbox" id="notif-white"><span>الأيام البيض (١٣–١٥ هجري)</span></label>
+                    <label class="notif-row"><input type="checkbox" id="notif-qiyam"><span>قيام الليل</span></label>
+                </div>
+
+                <div class="adhan-actions">
+                    <button class="shell-button" type="button" id="adhan-notify">فعّل الإشعارات</button>
+                </div>
+            </div>
+        </div>
+
         <p class="times-note" id="times-note"></p>
 
         <!-- بوصلة القبلة -->
