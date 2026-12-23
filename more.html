@@ -8,118 +8,174 @@
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/all.min.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=2.9.7">
-    <link rel="stylesheet" href="assets/app-2.0.css?v=2.9.7">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=2.9.7">
-    <script defer src="js/pwa-1.9.js?v=2.9.7"></script>
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=3.0.0">
+    <link rel="stylesheet" href="assets/app-2.0.css?v=3.0.0">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=3.0.0">
+    <script defer src="js/pwa-1.9.js?v=3.0.0"></script>
     <style>
         *{box-sizing:border-box}
-        body{margin:0;font-family:Cairo,sans-serif;background:#f5f8f6;color:#1e332a;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
-        .page-head{background:linear-gradient(132deg,#095b4e 0%,#087762 100%);color:#fff;padding:calc(26px + env(safe-area-inset-top,0px)) 18px 24px;border-radius:0 0 26px 26px;box-shadow:0 10px 24px #0a6c5833;text-align:center}
-        .page-head h1{margin:0;font:850 1.35rem Cairo,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px}
-        .page-head p{margin:5px 0 0;font:600 .8rem Cairo,sans-serif;color:#d6ece2}
-        .page-wrap{max-width:720px;margin:0 auto;padding:16px 14px 24px}
-        .more-grid{display:grid;gap:12px}
-        .more-card{display:flex;align-items:center;gap:13px;padding:15px 16px;min-height:76px;border:1px solid #d8e6dc;border-radius:19px;background:linear-gradient(135deg,#ffffff,#f4faf6);color:#14483b;text-decoration:none;box-shadow:0 3px 12px #143c2810}
-        .more-card:active{transform:scale(.99)}
-        .more-icon{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:15px;background:#255443;color:#f5e6b8;font-size:1.2rem}
-        .more-body{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 auto}
-        .more-title{font:850 1.02rem Cairo,sans-serif;color:#123f34}
-        .more-desc{font:600 .78rem Cairo,sans-serif;color:#4a6357;line-height:1.6}
-        .more-arrow{color:#0a6c58;font-size:.9rem}
-        .settings-card{margin-block-start:18px;padding:6px 16px;border:1px solid #d8e6dc;border-radius:19px;background:#fff;box-shadow:0 3px 12px #143c2810}
-        .settings-card h2{margin:12px 0 4px;font:850 .95rem Cairo,sans-serif;color:#123f34}
-        .settings-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;border:0;border-top:1px solid #e8f0ea;background:transparent;color:#14483b;font:800 .92rem Cairo,sans-serif;cursor:pointer;padding:0}
-        .settings-label{display:flex;align-items:center;gap:9px}
+        body{margin:0;font-family:Cairo,sans-serif;background:#f5f8f6;color:#1e332a;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
+        .page-head{background:linear-gradient(132deg,#095b4e 0%,#087762 100%);color:#fff;padding:calc(24px + env(safe-area-inset-top,0px)) 18px 26px;border-radius:0 0 28px 28px;box-shadow:0 10px 24px #0a6c5833;text-align:center;position:relative}
+        .page-head h1{margin:0;font:850 1.32rem Cairo,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px}
+        .page-head p{margin:6px 0 0;font:600 .78rem Cairo,sans-serif;color:#d6ece2}
+        .theme-toggle{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-start:14px;width:40px;height:40px;border-radius:13px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);color:#fff;font-size:.92rem;display:grid;place-items:center;cursor:pointer}
+        .page-wrap{max-width:760px;margin:0 auto;padding:18px 14px 26px}
+        .group{margin-bottom:20px}
+        .group-head{display:flex;align-items:center;gap:10px;margin:0 4px 10px}
+        .group-head h2{margin:0;font:850 .82rem Cairo,sans-serif;color:#4f6f60;letter-spacing:.2px}
+        .group-head::after{content:"";flex:1;height:1px;background:#e0ebe4}
+        .group-body{display:flex;flex-direction:column;gap:9px;background:#fff;border:1px solid #e2ece6;border-radius:20px;padding:7px;box-shadow:0 4px 16px rgba(18,58,42,.05)}
+        .row{display:flex;align-items:center;gap:13px;padding:12px 12px;min-height:64px;border-radius:15px;background:transparent;border:0;width:100%;text-align:start;text-decoration:none;color:#123f34;font-family:Cairo,sans-serif;cursor:pointer;transition:background .15s ease}
+        .row + .row{border-top:1px solid #eef4f0}
+        .row:active{background:#f1f7f3}
+        .row-icon{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:1.02rem;color:#0a6c58;background:linear-gradient(145deg,#e8f4ee,#d8ebe1)}
+        .row-icon.gold{color:#8a6d1f;background:linear-gradient(145deg,#fbf2d8,#f3e6bf)}
+        .row-icon.blue{color:#1f5f80;background:linear-gradient(145deg,#e4f0f7,#d3e7f2)}
+        .row-body{display:flex;flex-direction:column;gap:3px;flex:1 1 auto;min-width:0}
+        .row-title{font:850 .95rem Cairo,sans-serif;color:#123f34}
+        .row-desc{font:600 .75rem/1.6 Cairo,sans-serif;color:#5d7a6d}
+        .row-chevron{flex:none;color:#9ab3a7;font-size:.82rem}
         .switch-track{position:relative;width:48px;height:28px;border-radius:999px;background:#d7e4dc;transition:background .18s ease;flex:none}
-        .switch-track.on{background:#255443}
+        .switch-track.on{background:#0a6c58}
         .switch-knob{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .18s ease;box-shadow:0 1px 3px #00000033}
         .switch-track.on .switch-knob{transform:translateX(20px)}
-        .more-note{margin:16px 2px 0;font:600 .76rem Cairo,sans-serif;color:#5d7a6d;text-align:center;line-height:1.8}
-        @media (min-width:760px){.more-grid{grid-template-columns:1fr 1fr}.more-card{min-height:92px}}
+        .more-note{margin:6px 4px 0;font:600 .74rem Cairo,sans-serif;color:#5d7a6d;text-align:center;line-height:1.9}
+        html[data-theme="dark"] body{background:#0E1512;color:#E7EFE9}
+        html[data-theme="dark"] .group-head h2{color:#8FA79C}
+        html[data-theme="dark"] .group-head::after{background:#24332b}
+        html[data-theme="dark"] .group-body{background:#141E19;border-color:#24332b;box-shadow:none}
+        html[data-theme="dark"] .row{color:#D6E9DE}
+        html[data-theme="dark"] .row + .row{border-top-color:#1e2b24}
+        html[data-theme="dark"] .row:active{background:#1a2620}
+        html[data-theme="dark"] .row-icon{color:#8ED0B4;background:linear-gradient(145deg,#1d2b24,#18241e)}
+        html[data-theme="dark"] .row-icon.gold{color:#e0c374;background:linear-gradient(145deg,#2a2418,#221d13)}
+        html[data-theme="dark"] .row-icon.blue{color:#8ec2df;background:linear-gradient(145deg,#16242e,#131f27)}
+        html[data-theme="dark"] .row-title{color:#D6E9DE}
+        html[data-theme="dark"] .row-desc{color:#8FA79C}
+        html[data-theme="dark"] .row-chevron{color:#5f7a6d}
+        html[data-theme="dark"] .switch-track{background:#24332b}
+        html[data-theme="dark"] .switch-track.on{background:#2f8f72}
+        html[data-theme="dark"] .more-note{color:#8FA79C}
     </style>
 </head>
 <body class="page-more">
-
-
+<script src="js/boot-1.0.js?v=3.0.0"></script>
 
 <header class="page-head">
-    <button type="button" class="theme-toggle" onclick="rafeeqToggleTheme()" aria-label="الوضع الليلي" aria-pressed="false"><i class="fas fa-moon"></i></button>
+    <button type="button" class="theme-toggle" onclick="rafeeqToggleTheme(); syncThemeRow();" aria-label="الوضع الليلي" aria-pressed="false" id="themeToggle"><i class="fas fa-moon"></i></button>
     <h1><i class="fas fa-ellipsis" aria-hidden="true"></i> المزيد</h1>
-    <p>أدوات إضافية</p>
+    <p>كل الأقسام والإعدادات</p>
 </header>
 
 <main class="page-wrap">
-    <div class="more-grid">
-        <a class="more-card" href="qibla.html?v=2.9.7">
-            <span class="more-icon"><i class="fas fa-compass" aria-hidden="true"></i></span>
-            <span class="more-body">
-                <span class="more-title">القبلة</span>
-                <span class="more-desc">بوصلة باتجاه الكعبة مع معايرة وقراءة دقة</span>
-            </span>
-            <i class="fas fa-arrow-left more-arrow" aria-hidden="true"></i>
-        </a>
-        <a class="more-card" href="tasbih.html?v=2.9.7">
-            <span class="more-icon"><i class="fas fa-circle-nodes" aria-hidden="true"></i></span>
-            <span class="more-body">
-                <span class="more-title">التسبيح</span>
-                <span class="more-desc">عدّاد بأهداف ٣٣ و١٠٠ و١٠٠٠ مع حفظ التقدم</span>
-            </span>
-            <i class="fas fa-arrow-left more-arrow" aria-hidden="true"></i>
-        </a>
-        <a class="more-card" href="duas.html?v=2.9.7">
-            <span class="more-icon"><i class="fas fa-hands-praying" aria-hidden="true"></i></span>
-            <span class="more-body">
-                <span class="more-title">أدعية</span>
-                <span class="more-desc">أدعية الاستيقاظ والنوم والأكل والسفر والكرب</span>
-            </span>
-            <i class="fas fa-arrow-left more-arrow" aria-hidden="true"></i>
-        </a>
-        <a class="more-card" href="names.html?v=2.9.7">
-            <span class="more-icon"><i class="fas fa-star-and-crescent" aria-hidden="true"></i></span>
-            <span class="more-body">
-                <span class="more-title">أسماء الله الحسنى</span>
-                <span class="more-desc">٩٩ اسمًا مع معنى كل اسم وبحث سريع</span>
-            </span>
-            <i class="fas fa-arrow-left more-arrow" aria-hidden="true"></i>
-        </a>
-        <a class="more-card" href="radio.html?v=2.9.7">
-            <span class="more-icon"><i class="fas fa-radio" aria-hidden="true"></i></span>
-            <span class="more-body">
-                <span class="more-title">الراديو</span>
-                <span class="more-desc">إذاعة القرآن الكريم من القاهرة</span>
-            </span>
-            <i class="fas fa-arrow-left more-arrow" aria-hidden="true"></i>
-        </a>
-    </div>
-    <section class="settings-card" aria-labelledby="settings-title">
-        <h2 id="settings-title">الإعدادات</h2>
-        <button type="button" class="settings-row" id="themeRow" onclick="rafeeqToggleTheme(); syncThemeRow();" aria-pressed="false">
-            <span class="settings-label"><i class="fas fa-circle-half-stroke" aria-hidden="true"></i> الوضع الليلي</span>
-            <span class="switch-track" id="themeSwitch" aria-hidden="true"><span class="switch-knob"></span></span>
-        </button>
+    <section class="group">
+        <div class="group-head"><h2>الذكر والقرآن</h2></div>
+        <div class="group-body">
+            <a class="row" href="names.html?v=3.0.0">
+                <span class="row-icon gold"><i class="fas fa-star-and-crescent" aria-hidden="true"></i></span>
+                <span class="row-body">
+                    <span class="row-title">أسماء الله الحسنى</span>
+                    <span class="row-desc">٩٩ اسمًا بالتشكيل مع معنى كل اسم</span>
+                </span>
+                <i class="fas fa-chevron-left row-chevron" aria-hidden="true"></i>
+            </a>
+            <a class="row" href="duas.html?v=3.0.0">
+                <span class="row-icon"><i class="fas fa-hands-praying" aria-hidden="true"></i></span>
+                <span class="row-body">
+                    <span class="row-title">أدعية</span>
+                    <span class="row-desc">أدعية اليوم والليلة والسفر والكرب</span>
+                </span>
+                <i class="fas fa-chevron-left row-chevron" aria-hidden="true"></i>
+            </a>
+            <a class="row" href="tasbih.html?v=3.0.0">
+                <span class="row-icon"><i class="fas fa-circle-nodes" aria-hidden="true"></i></span>
+                <span class="row-body">
+                    <span class="row-title">التسبيح</span>
+                    <span class="row-desc">عدّاد بأهداف ٣٣ و٩٩ و١٠٠٠ مع حفظ التقدم</span>
+                </span>
+                <i class="fas fa-chevron-left row-chevron" aria-hidden="true"></i>
+            </a>
+        </div>
     </section>
-    <p class="more-note">كل قسم بيفتح في شاشته لوحده.</p>
+
+    <section class="group">
+        <div class="group-head"><h2>الأدوات</h2></div>
+        <div class="group-body">
+            <a class="row" href="qibla.html?v=3.0.0">
+                <span class="row-icon blue"><i class="fas fa-compass" aria-hidden="true"></i></span>
+                <span class="row-body">
+                    <span class="row-title">القبلة</span>
+                    <span class="row-desc">بوصلة باتجاه الكعبة مع معايرة وقراءة دقة</span>
+                </span>
+                <i class="fas fa-chevron-left row-chevron" aria-hidden="true"></i>
+            </a>
+            <a class="row" href="radio.html?v=3.0.0">
+                <span class="row-icon blue"><i class="fas fa-radio" aria-hidden="true"></i></span>
+                <span class="row-body">
+                    <span class="row-title">الراديو</span>
+                    <span class="row-desc">إذاعة القرآن الكريم من القاهرة</span>
+                </span>
+                <i class="fas fa-chevron-left row-chevron" aria-hidden="true"></i>
+            </a>
+        </div>
+    </section>
+
+    <section class="group">
+        <div class="group-head"><h2>الإعدادات</h2></div>
+        <div class="group-body">
+            <button type="button" class="row" id="permRow" onclick="openPermissions()" hidden>
+                <span class="row-icon gold"><i class="fas fa-shield-halved" aria-hidden="true"></i></span>
+                <span class="row-body">
+                    <span class="row-title">أذونات التطبيق</span>
+                    <span class="row-desc">الإشعارات والمنبهات والبطارية والموقع</span>
+                </span>
+                <i class="fas fa-chevron-left row-chevron" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="row" id="themeRow" onclick="rafeeqToggleTheme(); syncThemeRow();" aria-pressed="false">
+                <span class="row-icon"><i class="fas fa-circle-half-stroke" aria-hidden="true"></i></span>
+                <span class="row-body">
+                    <span class="row-title">الوضع الليلي</span>
+                    <span class="row-desc">ألوان مريحة للعين في الإضاءة المنخفضة</span>
+                </span>
+                <span class="switch-track" id="themeSwitch" aria-hidden="true"><span class="switch-knob"></span></span>
+            </button>
+        </div>
+    </section>
+
+    <p class="more-note">رفيق المسلم • النسخة ٢.٩.٧</p>
 </main>
 
 <nav aria-label="أقسام التطبيق" class="bottom-nav-fixed">
     <div class="nav-inner">
-        <a href="index.html?v=2.9.7" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
-        <a href="quran.html?v=2.9.7" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
-        <a href="azkar.html?v=2.9.7" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
-        <a href="prayer.html?v=2.9.7" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
-        <a href="more.html?v=2.9.7" class="nav-item-bottom active" aria-current="page"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
+        <a href="index.html?v=3.0.0" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+        <a href="quran.html?v=3.0.0" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+        <a href="azkar.html?v=3.0.0" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+        <a href="prayer.html?v=3.0.0" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
+        <a href="more.html?v=3.0.0" class="nav-item-bottom active" aria-current="page"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
     </div>
 </nav>
 
-<script src="js/theme-2.0.js?v=2.9.7"></script>
+<script src="js/theme-2.0.js?v=3.0.0"></script>
 <script>
+    function openPermissions() {
+        try { if (window.RafiqNative && RafiqNative.openPermissions) RafiqNative.openPermissions(); } catch (e) {}
+    }
+    (function () {
+        try {
+            if (window.RafiqNative && RafiqNative.openPermissions) {
+                var r = document.getElementById('permRow');
+                if (r) r.hidden = false;
+            }
+        } catch (e) {}
+    })();
     function syncThemeRow() {
         var on = document.documentElement.getAttribute('data-theme') === 'dark';
         var t = document.getElementById('themeSwitch');
         var r = document.getElementById('themeRow');
+        var ic = document.querySelector('#themeToggle i');
         if (t) t.classList.toggle('on', on);
         if (r) r.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (ic) ic.className = on ? 'fas fa-sun' : 'fas fa-moon';
     }
     document.addEventListener('DOMContentLoaded', syncThemeRow);
     syncThemeRow();
