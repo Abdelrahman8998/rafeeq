@@ -8,7 +8,7 @@
 
     <script>try{if(localStorage.getItem('rafeeq.theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
     <!-- إضافة خاصية defer تمنع تجميد المتصفح أثناء تحميل البيانات الضخمة -->
-    <script src="quran.js?v=2.9.1" defer></script>
+    <script src="quran.js?v=2.9.2" defer></script>
     <style>
         :root {
             --primary: #0A6C58;
@@ -711,11 +711,11 @@
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/all.min.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=2.9.1">
-    <link rel="stylesheet" href="assets/refinements-1.4.css?v=2.9.1">
-    <script defer src="js/pwa-1.9.js?v=2.9.1"></script>
-    <link rel="stylesheet" href="assets/app-2.0.css?v=2.9.1">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=2.9.1">
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=2.9.2">
+    <link rel="stylesheet" href="assets/refinements-1.4.css?v=2.9.2">
+    <script defer src="js/pwa-1.9.js?v=2.9.2"></script>
+    <link rel="stylesheet" href="assets/app-2.0.css?v=2.9.2">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=2.9.2">
 </head>
 <body class="page-quran">
 
@@ -922,15 +922,15 @@
 
 <nav aria-label="أقسام التطبيق" class="bottom-nav-fixed">
     <div class="nav-inner">
-        <a href="index.html?v=2.9.1" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
-        <a href="quran.html?v=2.9.1" class="nav-item-bottom active" aria-current="page"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
-        <a href="azkar.html?v=2.9.1" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
-        <a href="prayer.html?v=2.9.1" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
-        <a href="more.html?v=2.9.1" class="nav-item-bottom"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
+        <a href="index.html?v=2.9.2" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+        <a href="quran.html?v=2.9.2" class="nav-item-bottom active" aria-current="page"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+        <a href="azkar.html?v=2.9.2" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+        <a href="prayer.html?v=2.9.2" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
+        <a href="more.html?v=2.9.2" class="nav-item-bottom"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
     </div>
 </nav>
 
-<script src="js/reading-1.8.js?v=2.9.1"></script>
+<script src="js/reading-1.8.js?v=2.9.2"></script>
 <script>
     let fullQuranData = [];
     let currentMode = 'read'; 
@@ -2004,13 +2004,19 @@
     }
     function ayahTextOf(s, a) {
         var surah = surahByNumber[s];
-        if (!surah) return '';
-        var found = surah.ayahs.filter(function (x) { return x.numberInSurah === a; })[0];
-        return found ? found.text : '';
+        if (surah && surah.ayahs) {
+            var found = surah.ayahs.filter(function (x) { return x.numberInSurah === a; })[0];
+            if (found && found.text) return found.text;
+        }
+        var el = document.querySelector('#ayahsContainer .playable-ayah[data-ayah="' + a + '"]');
+        return el ? el.textContent.replace(/\uFEFF/g, '').trim() : '';
     }
     function surahNameOf(s) {
         var surah = surahByNumber[s];
-        return surah ? surah.name.replace('سُورَةُ ', '') : '';
+        if (surah && surah.name) return surah.name.replace('سُورَةُ ', '').replace('سورة ', '').trim();
+        var card = document.querySelector('#surahGrid .surah-card[data-surah="' + s + '"] h2');
+        if (card) return card.textContent.replace('سُورَةُ ', '').replace('سورة ', '').trim();
+        return '';
     }
     function pageOf(s, a) {
         var surah = surahByNumber[s];
@@ -2066,26 +2072,31 @@
 
     function loadTafsir(s, a) {
         var body = document.getElementById('sheetTafsirBody');
+        var token = s + ':' + a;
+        loadTafsir.token = token;
         function show(text) {
+            if (loadTafsir.token !== token) return;
             body.innerHTML = '<h3>التفسير الميسر</h3><p>' + text + '</p>';
         }
         if (tafsirCache[s] && tafsirCache[s][a]) { show(tafsirCache[s][a]); return; }
         body.innerHTML = '<p class="loading">بنجيب التفسير…</p>';
-        fetch('https://api.alquran.cloud/v1/surah/' + s + '/ar.muyassar', { signal: AbortSignal.timeout(12000) })
-            .then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); })
-            .then(function (data) {
-                var map = {};
-                ((data.data && data.data.ayahs) || []).forEach(function (x) { map[x.numberInSurah] = x.text; });
-                tafsirCache[s] = map;
-                if (sheetState.s === s && sheetState.a === a && !document.getElementById('ayahSheet').hidden) {
+        var url = 'https://api.alquran.cloud/v1/surah/' + s + '/ar.muyassar';
+        function run(attempt) {
+            fetch(url)
+                .then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); })
+                .then(function (data) {
+                    var map = {};
+                    ((data.data && data.data.ayahs) || []).forEach(function (x) { map[x.numberInSurah] = x.text; });
+                    if (!Object.keys(map).length) throw new Error('empty');
+                    tafsirCache[s] = map;
                     show(map[a] || 'مفيش تفسير متاح للآية دي.');
-                }
-            })
-            .catch(function () {
-                if (sheetState.s === s && sheetState.a === a && !document.getElementById('ayahSheet').hidden) {
-                    body.innerHTML = '<p class="err">مش قادر أجيب التفسير دلوقتي. اتأكد من الإنترنت وجرب تاني.</p>';
-                }
-            });
+                })
+                .catch(function () {
+                    if (attempt < 1) { setTimeout(function () { run(attempt + 1); }, 800); return; }
+                    show('مش قادر أجيب التفسير دلوقتي. اتأكد من الإنترنت وجرب تاني.');
+                });
+        }
+        run(0);
     }
 
     function openFavs() {
@@ -2310,7 +2321,7 @@
     refreshFavCount();
 
 </script>
-<script src="js/theme-2.0.js?v=2.9.1">
+<script src="js/theme-2.0.js?v=2.9.2">
 </script>
 </body>
 </html>
