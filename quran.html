@@ -7,7 +7,7 @@
 
 
     <!-- إضافة خاصية defer تمنع تجميد المتصفح أثناء تحميل البيانات الضخمة -->
-    <script src="quran.js?v=1.9.1" defer></script>
+    <script src="quran.js?v=1.9.2" defer></script>
     <style>
         :root {
             --primary: #0A6C58;
@@ -666,9 +666,9 @@
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/all.min.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=1.9.1">
-    <link rel="stylesheet" href="assets/refinements-1.4.css?v=1.9.1">
-    <script defer src="js/pwa-1.9.js?v=1.9.1"></script>
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=1.9.2">
+    <link rel="stylesheet" href="assets/refinements-1.4.css?v=1.9.2">
+    <script defer src="js/pwa-1.9.js?v=1.9.2"></script>
 </head>
 <body class="page-quran">
 <script>try{if(localStorage.getItem('rafeeq:theme')==='dark')document.body.classList.add('dark-mode');}catch(e){}</script>
@@ -844,15 +844,15 @@
 
 <div role="navigation" aria-label="أقسام التطبيق" class="bottom-nav-fixed">
     <div class="nav-inner">
-            <a href="index.html?v=1.9.1" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
-            <a href="quran.html?v=1.9.1" class="nav-item-bottom active" aria-current="page"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
-            <a href="azkar.html?v=1.9.1" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
-            <a href="prayer.html?v=1.9.1" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>مواقيت</span></a>
-            <a href="radio.html?v=1.9.1" class="nav-item-bottom"><i class="fas fa-radio" aria-hidden="true"></i><span>الراديو</span></a>
+            <a href="index.html?v=1.9.2" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+            <a href="quran.html?v=1.9.2" class="nav-item-bottom active" aria-current="page"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+            <a href="azkar.html?v=1.9.2" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+            <a href="prayer.html?v=1.9.2" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>مواقيت</span></a>
+            <a href="radio.html?v=1.9.2" class="nav-item-bottom"><i class="fas fa-radio" aria-hidden="true"></i><span>الراديو</span></a>
         </div>
 </div>
 
-<script src="js/reading-1.8.js?v=1.9.1"></script>
+<script src="js/reading-1.8.js?v=1.9.2"></script>
 <script>
     let fullQuranData = [];
     let currentMode = 'read'; 
@@ -1405,6 +1405,7 @@
     let currentSurahNumber = 0;
     let ayahEls = [];
     let readTimer = null;
+    let lastNote = { ayah: 0, y: -1 };
 
     function surahTotalAyahs(number) {
         const surah = surahByNumber[number];
@@ -1505,7 +1506,10 @@
         const viewer = document.getElementById('quranViewer');
         if (!viewer || viewer.style.display !== 'block') return;
         const ayah = nearestAyahAtMiddle();
-        if (ayah >= 1) noteReadingAt(ayah);
+        if (ayah >= 1) {
+            noteReadingAt(ayah);
+            lastNote = { ayah: ayah, y: window.scrollY };
+        }
     }
 
     function scheduleReadingNote() {
@@ -1514,7 +1518,15 @@
     }
 
     window.addEventListener('scroll', scheduleReadingNote, { passive: true });
-    window.addEventListener('pagehide', noteReadingNow);
+    window.addEventListener('pagehide', function () {
+        if (!currentSurahNumber) return;
+        const viewer = document.getElementById('quranViewer');
+        if (!viewer || viewer.style.display !== 'block') return;
+        // وقت إغلاق الصفحة بيرجع التمرير لأولها، فمنسيب آخر قراءة صح بدل ما نسجل غلط
+        if (window.scrollY < 1 && lastNote.y > 0) return;
+        if (lastNote.ayah && Math.abs(window.scrollY - lastNote.y) <= 4) return;
+        noteReadingNow();
+    });
     document.addEventListener('visibilitychange', () => { if (document.hidden) noteReadingNow(); });
 
     function openSurahAt(number, ayah) {
