@@ -1,6 +1,6 @@
 /* رفيق المسلم: عامل خدمة واحد يخزّن التطبيق مرة واحدة ويخدمه من المخزون.
    لا تكرار: كل ملف يتخزن بنسخة واحدة، والبحث يستخدم نفس النسخة. */
-const VERSION = '2.2.0';
+const VERSION = '2.2.1';
 const CACHE = 'rafeeq-' + VERSION;
 
 const CORE = [
@@ -36,6 +36,7 @@ const CORE = [
   './js/theme-2.0.js',
   './js/tasbih-2.0.js',
   './js/adhan-2.0.js',
+  './js/home-prayer-1.0.js',
   './audio/adhan/azan1.mp3',
   './audio/adhan/azan2.mp3',
   './audio/adhan/azan3.mp3',

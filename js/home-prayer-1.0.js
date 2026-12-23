@@ -1,0 +1,68 @@
+/* رفيق المسلم — بطاقة الصلاة القادمة في الرئيسية */
+(() => {
+  'use strict';
+  const names = {fajr:'الفجر', dhuhr:'الظهر', asr:'العصر', maghrib:'المغرب', isha:'العشاء'};
+  const keys = Object.keys(names);
+  const fallback = {name:'القاهرة، مصر', latitude:30.0444, longitude:31.2357, timezone:'Africa/Cairo'};
+  const load = (key) => { try { return JSON.parse(localStorage.getItem('rafiq.' + key)); } catch { return null; } };
+  const cityOK = (c) => c && typeof c.name === 'string' && Number.isFinite(c.latitude) && Number.isFinite(c.longitude) && Math.abs(c.latitude) <= 90 && Math.abs(c.longitude) <= 180 && typeof c.timezone === 'string';
+  const ar = (n) => Number(n).toLocaleString('ar-EG');
+
+  function autoMethod(zone) {
+    return ({'Africa/Cairo':'Egyptian','Asia/Riyadh':'UmmAlQura','Asia/Dubai':'Dubai','Asia/Kuwait':'Kuwait','Asia/Qatar':'Qatar','Asia/Karachi':'Karachi','Asia/Singapore':'Singapore','Europe/Istanbul':'Turkey'})[zone] || (/^America\/(New_York|Chicago|Denver|Los_Angeles|Toronto|Vancouver|Edmonton|Phoenix|Detroit)$/.test(zone) ? 'NorthAmerica' : 'MuslimWorldLeague');
+  }
+
+  function init() {
+    const card = document.getElementById('nextPrayerCard');
+    if (!card || !window.PrayerCalculator) return;
+
+    const city = cityOK(load('city')) ? load('city') : fallback;
+    const savedMethod = load('method');
+    const madhab = load('asr') === 'hanafi' ? 'hanafi' : 'shafi';
+    const timeFmt = new Intl.DateTimeFormat('ar-EG', {timeZone:city.timezone, hour:'numeric', minute:'2-digit', hour12:true});
+    const dayFmt = new Intl.DateTimeFormat('en-GB', {timeZone:city.timezone, year:'numeric', month:'2-digit', day:'2-digit'});
+    const method = (savedMethod && window.PrayerCalculator.CalculationMethod[savedMethod]) ? savedMethod : autoMethod(city.timezone);
+    const params = window.PrayerCalculator.CalculationMethod[method]();
+    params.madhab = madhab === 'hanafi' ? window.PrayerCalculator.Madhab.Hanafi : window.PrayerCalculator.Madhab.Shafi;
+    const coords = new window.PrayerCalculator.Coordinates(city.latitude, city.longitude);
+
+    let events = [], stamp = '';
+    const nameEl = document.getElementById('npName');
+    const timeEl = document.getElementById('npTime');
+    const leftEl = document.getElementById('npLeft');
+
+    function build(now) {
+      const day = Object.fromEntries(dayFmt.formatToParts(now).map(({type,value}) => [type, value]));
+      const id = [day.year, day.month, day.day, city.latitude, city.longitude, method, madhab].join('|');
+      if (id === stamp) return;
+      stamp = id;
+      const calc = (delta) => {
+        const civil = new Date(+day.year, +day.month - 1, +day.day + delta, 12);
+        const actual = new window.PrayerCalculator.PrayerTimes(coords, civil, params);
+        return keys.map(key => ({key, when:Number(actual[key])}));
+      };
+      events = [...calc(-1), ...calc(0), ...calc(1)].filter(x => Number.isFinite(x.when)).sort((a,b) => a.when - b.when);
+    }
+
+    function update() {
+      const now = new Date();
+      build(now);
+      const next = events.find(x => x.when > +now);
+      if (!next) { nameEl.textContent = 'غير متاحة'; timeEl.textContent = '––'; leftEl.textContent = ''; return; }
+      const tomorrow = dayFmt.format(next.when) !== dayFmt.format(now);
+      nameEl.textContent = names[next.key] + (tomorrow ? ' (بكرة)' : '');
+      timeEl.textContent = timeFmt.format(next.when);
+      const total = Math.max(0, Math.ceil((next.when - now) / 1000));
+      const h = Math.floor(total / 3600), m = Math.floor(total / 60) % 60, s = total % 60;
+      leftEl.textContent = h > 0 ? ('باقي ' + ar(h) + 'س ' + ar(m) + 'د') : ('باقي ' + ar(m) + 'د ' + ar(s) + 'ث');
+      card.setAttribute('aria-label', 'الصلاة القادمة: ' + names[next.key] + ' الساعة ' + timeFmt.format(next.when));
+    }
+
+    update();
+    setInterval(update, 1000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

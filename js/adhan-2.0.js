@@ -48,8 +48,14 @@
 
   function ensureAudio() {
     if (!audio) {
-      audio = new Audio();
-      audio.preload = 'none';
+      audio = document.getElementById('adhan-audio') || document.createElement('audio');
+      if (!audio.parentNode) {
+        audio.id = 'adhan-audio';
+        audio.hidden = true;
+        audio.setAttribute('playsinline', '');
+        audio.preload = 'none';
+        document.body.append(audio);
+      }
       audio.addEventListener('ended', () => { playing = null; paint(); });
       audio.addEventListener('error', () => {
         playing = null;
@@ -125,7 +131,7 @@
     const notify = $('adhan-notify');
     if (notify) {
       const granted = typeof Notification !== 'undefined' && Notification.permission === 'granted';
-      notify.textContent = granted ? 'الإشعارات مفعّلة' : 'فعّل إشعارات المواقيت';
+      notify.textContent = granted ? 'الإشعارات مفعّلة' : 'فعّل الإشعارات';
       notify.disabled = granted;
       notify.classList.toggle('is-on', granted);
     }
