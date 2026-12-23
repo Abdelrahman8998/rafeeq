@@ -434,21 +434,21 @@
       if (!settings.master) stop();
     });
 
-    $('adhan-me').addEventListener('change', (e) => {
+    bind($('adhan-me'), 'change', (e) => {
       settings.me = e.target.checked;
       saveSettings();
       say(settings.me ? 'هنبّهك بأذكار الصباح والمساء.' : 'تذكير أذكار الصباح والمساء اتوقف.');
     });
 
-    $('notif-fasting').addEventListener('change', (e) => {
+    bind($('notif-fasting'), 'change', (e) => {
       settings.fasting = e.target.checked; saveSettings(); paint();
       say(settings.fasting ? 'هنبّهك بصيام الاثنين والخميس.' : 'تذكير صيام الاثنين والخميس اتوقف.');
     });
-    $('notif-white').addEventListener('change', (e) => {
+    bind($('notif-white'), 'change', (e) => {
       settings.white = e.target.checked; saveSettings(); paint();
       say(settings.white ? 'هنبّهك بالأيام البيض.' : 'تذكير الأيام البيض اتوقف.');
     });
-    $('notif-qiyam').addEventListener('change', (e) => {
+    bind($('notif-qiyam'), 'change', (e) => {
       settings.qiyam = e.target.checked; saveSettings(); paint();
       say(settings.qiyam ? 'هنبّهك بقيام الليل.' : 'تذكير قيام الليل اتوقف.');
     });
@@ -473,13 +473,13 @@
     if (sheetEl) sheetEl.addEventListener('click', (e) => { if (e.target === sheetEl) closeAdhanSheet(); });
 
     bind($('adhan-notify'), 'click', askNotify);
-    $('adhan-adhkar').addEventListener('change', (e) => {
+    bind($('adhan-adhkar'), 'change', (e) => {
       settings.adhkar = e.target.checked;
       saveSettings();
       say(settings.adhkar ? 'هنبّهك بأذكار بعد الصلاة.' : 'تذكير الأذكار اتوقف.');
     });
-    $('adhan-stop').addEventListener('click', () => { stop(); say('تم إيقاف الصوت.'); });
-    $('adhan-now').addEventListener('click', () => {
+    bind($('adhan-stop'), 'click', () => { stop(); say('تم إيقاف الصوت.'); });
+    bind($('adhan-now'), 'click', () => {
       $('adhan-now').hidden = true;
       playFile(track(settings.pick).file, 'adhan');
     });
