@@ -8,7 +8,7 @@
 
     <script>try{if(localStorage.getItem('rafeeq.theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
     <!-- إضافة خاصية defer تمنع تجميد المتصفح أثناء تحميل البيانات الضخمة -->
-    <script src="quran.js?v=2.7.0" defer></script>
+    <script src="quran.js?v=2.8.0" defer></script>
     <style>
         :root {
             --primary: #0A6C58;
@@ -593,6 +593,11 @@
         .fav-entry span { flex: 1; text-align: start; font-size: .87rem; font-weight: 800; }
         .fav-entry b { background: #E7F2EC; color: #0A6C58; border-radius: 9px; padding: 2px 9px; font-size: .78rem; }
         .fav-entry i:last-child { color: #9BB3A8; font-size: .78rem; }
+        .share-preview { margin-bottom: 12px; }
+        .share-preview img { width: 100%; border-radius: 16px; display: block; border: 1px solid #E4EDE8; }
+        .share-preview .share-actions { display: flex; gap: 8px; margin-top: 8px; }
+        .share-preview .share-actions button { flex: 1; min-height: 42px; border-radius: 12px; border: 1px solid #D7E3DC; background: #fff; color: #234C3E; font: 800 .82rem Cairo, sans-serif; cursor: pointer; }
+        .share-preview .share-actions button.primary { background: #0A6C58; border-color: #0A6C58; color: #fff; }
 </style>
     <style>
         /* v1.8: متابعة القراءة، البحث الذكي، حجم الخط، الوضع الليلي */
@@ -706,11 +711,11 @@
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/all.min.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=2.7.0">
-    <link rel="stylesheet" href="assets/refinements-1.4.css?v=2.7.0">
-    <script defer src="js/pwa-1.9.js?v=2.7.0"></script>
-    <link rel="stylesheet" href="assets/app-2.0.css?v=2.7.0">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=2.7.0">
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=2.8.0">
+    <link rel="stylesheet" href="assets/refinements-1.4.css?v=2.8.0">
+    <script defer src="js/pwa-1.9.js?v=2.8.0"></script>
+    <link rel="stylesheet" href="assets/app-2.0.css?v=2.8.0">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=2.8.0">
 </head>
 <body class="page-quran">
 
@@ -907,23 +912,25 @@
         <p class="sheet-ayah" id="sheetAyah"></p>
         <div class="sheet-actions">
             <button type="button" id="sheetFavBtn" onclick="sheetToggleFav()"><i class="fas fa-star" aria-hidden="true"></i> مفضلة</button>
+            <button type="button" onclick="shareAyahImage()"><i class="fas fa-image" aria-hidden="true"></i> صورة</button>
             <button type="button" onclick="sheetPlay()"><i class="fas fa-play" aria-hidden="true"></i> تشغيل</button>
         </div>
+        <div class="share-preview" id="sharePreview" hidden></div>
         <div class="sheet-tafsir" id="sheetTafsirBody"></div>
     </div>
 </div>
 
 <nav aria-label="أقسام التطبيق" class="bottom-nav-fixed">
     <div class="nav-inner">
-        <a href="index.html?v=2.7.0" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
-        <a href="quran.html?v=2.7.0" class="nav-item-bottom active" aria-current="page"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
-        <a href="azkar.html?v=2.7.0" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
-        <a href="prayer.html?v=2.7.0" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
-        <a href="more.html?v=2.7.0" class="nav-item-bottom"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
+        <a href="index.html?v=2.8.0" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+        <a href="quran.html?v=2.8.0" class="nav-item-bottom active" aria-current="page"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+        <a href="azkar.html?v=2.8.0" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+        <a href="prayer.html?v=2.8.0" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
+        <a href="more.html?v=2.8.0" class="nav-item-bottom"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
     </div>
 </nav>
 
-<script src="js/reading-1.8.js?v=2.7.0"></script>
+<script src="js/reading-1.8.js?v=2.8.0"></script>
 <script>
     let fullQuranData = [];
     let currentMode = 'read'; 
@@ -2130,6 +2137,105 @@
         if (e.target === this) closeSheet();
     });
 
+
+    /* ================= مشاركة الآية كصورة ================= */
+    function wrapCanvasText(ctx, text, cx, y, maxWidth, lineHeight) {
+        const words = String(text).replace(/^\uFEFF/, '').split(/\s+/).filter(Boolean);
+        let line = '';
+        let top = y;
+        for (let i = 0; i < words.length; i++) {
+            const test = line ? line + ' ' + words[i] : words[i];
+            if (ctx.measureText(test).width > maxWidth && line) {
+                ctx.fillText(line, cx, top);
+                line = words[i];
+                top += lineHeight;
+            } else {
+                line = test;
+            }
+        }
+        if (line) ctx.fillText(line, cx, top);
+        return top;
+    }
+
+    async function buildAyahImage(s, a) {
+        const text = ayahTextOf(s, a);
+        const W = 1080, H = 1350;
+        const canvas = document.createElement('canvas');
+        canvas.width = W; canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, '#0A6C58');
+        grad.addColorStop(1, '#118C74');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = 'rgba(255,255,255,.22)';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(56, 56, W - 112, H - 112);
+
+        ctx.textAlign = 'center';
+        ctx.direction = 'rtl';
+        ctx.fillStyle = '#CFE9DD';
+        ctx.font = '600 40px Cairo, sans-serif';
+        ctx.fillText('سورة ' + surahNameOf(s) + ' • آية ' + toArabicNum(a), W / 2, 190);
+
+        try { await document.fonts.load('700 60px "Amiri Quran"'); } catch (e) {}
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 60px "Amiri Quran", "Amiri", serif';
+        wrapCanvasText(ctx, text, W / 2, 360, W - 220, 96);
+
+        ctx.fillStyle = 'rgba(255,255,255,.8)';
+        ctx.font = '600 34px Cairo, sans-serif';
+        ctx.fillText('رفيق المسلم', W / 2, H - 130);
+
+        return await new Promise(function (resolve) { canvas.toBlob(resolve, 'image/png'); });
+    }
+
+    async function shareAyahImage() {
+        const box = document.getElementById('sharePreview');
+        box.hidden = false;
+        box.innerHTML = '<p class="loading">بنجهّز الصورة…</p>';
+        let blob;
+        try { blob = await buildAyahImage(sheetState.s, sheetState.a); }
+        catch (e) { box.innerHTML = '<p class="err">تعذّر تجهيز الصورة.</p>'; return; }
+        const url = URL.createObjectURL(blob);
+        box.innerHTML = '';
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = 'صورة الآية';
+        const actions = document.createElement('div');
+        actions.className = 'share-actions';
+
+        const save = document.createElement('button');
+        save.type = 'button';
+        save.className = 'primary';
+        save.innerHTML = '<i class="fas fa-download"></i> حفظ الصورة';
+        save.onclick = function () {
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'ayah-' + sheetState.s + '-' + sheetState.a + '.png';
+            link.click();
+        };
+
+        const share = document.createElement('button');
+        share.type = 'button';
+        share.innerHTML = '<i class="fas fa-share-nodes"></i> مشاركة';
+        share.onclick = function () {
+            const file = new File([blob], 'ayah.png', { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                navigator.share({ files: [file], title: 'آية من القرآن الكريم' }).catch(function () {});
+            } else {
+                save.click();
+            }
+        };
+
+        actions.appendChild(save);
+        actions.appendChild(share);
+        box.appendChild(img);
+        box.appendChild(actions);
+    }
+
     /* ================= الورد اليومي ================= */
     var WIRD_KEY = 'rafeeq:wird';
     var WIRD_TARGETS = [2, 4, 6, 8, 10, 20];
@@ -2189,7 +2295,7 @@
     refreshFavCount();
 
 </script>
-<script src="js/theme-2.0.js?v=2.7.0">
+<script src="js/theme-2.0.js?v=2.8.0">
 </script>
 </body>
 </html>
