@@ -12,7 +12,7 @@
 .shell-card p{margin-block:6px;font-size:.85rem;line-height:1.7}
 .shell-card summary{cursor:pointer;color:var(--primary,#0a6c58);font-weight:700}
 .shell-card a{color:var(--primary,#0a6c58)}
-.shell-button{border:0;padding:8px 12px;border-radius:10px;background:#0a6c58;color:white;font:700 .82rem Cairo,sans-serif;min-height:40px;cursor:pointer}
+.shell-button{border:0;padding:8px 12px;border-radius:10px;background:#0a6c58;color:white;font:700 .82rem Cairo,sans-serif;min-height:44px;cursor:pointer}
 .shell-button.secondary,#city-results button{background:#e8f2ee;color:#075747}
 .shell-button:disabled{opacity:.65;cursor:default}
 .install-card{margin-block-end:18px}.install-card details{margin-block-start:8px;font-size:.85rem}
