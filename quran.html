@@ -8,7 +8,7 @@
 
     <script>try{if(localStorage.getItem('rafeeq.theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
     <!-- إضافة خاصية defer تمنع تجميد المتصفح أثناء تحميل البيانات الضخمة -->
-    <script src="quran.js?v=2.3.0" defer></script>
+    <script src="quran.js?v=2.4.0" defer></script>
     <style>
         :root {
             --primary: #0A6C58;
@@ -560,7 +560,35 @@
 
             .full-audio-player { width: 95%; padding: 10px 15px; border-radius: 20px; }
         }
-    </style>
+    
+        /* ---- ورد يومي ---- */
+        .wird-card { width: 100%; text-align: start; border: 1px solid #DBE7DE; background: #F4FAF6; border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; display: grid; gap: 7px; cursor: pointer; font-family: inherit; }
+        .wird-head { display: flex; align-items: center; gap: 7px; font-size: .85rem; font-weight: 800; color: #0A6C58; }
+        .wird-bar { height: 8px; border-radius: 6px; background: #DCEBE2; overflow: hidden; display: block; }
+        .wird-bar > span { display: block; height: 100%; background: linear-gradient(90deg,#0A6C58,#118C74); border-radius: 6px; transition: width .3s; }
+        .wird-meta { font-size: .76rem; color: #5A7268; font-weight: 600; }
+        .wird-target { font-size: .74rem; color: #0A6C58; font-weight: 800; background: #E7F2EC; border: 0; border-radius: 9px; padding: 5px 9px; cursor: pointer; justify-self: start; }
+        /* ---- ورقة الآية ---- */
+        .sheet-backdrop { position: fixed; inset: 0; background: #0b1b1580; z-index: 1200; display: flex; align-items: flex-end; justify-content: center; }
+        .sheet { width: 100%; max-width: 560px; max-height: 82vh; overflow-y: auto; background: #fff; border-radius: 22px 22px 0 0; padding: 16px 16px calc(20px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 40px #00000030; }
+        .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+        .sheet-head h2 { font-size: .98rem; font-weight: 850; color: #0A6C58; }
+        .sheet-close { width: 36px; height: 36px; border-radius: 11px; border: 0; background: #F1F5F3; color: #41594F; cursor: pointer; }
+        .sheet-ayah { font-family: 'Amiri Quran', 'Amiri', serif; font-size: 1.35rem; line-height: 2.1; color: #1B3B31; background: #F7FBF8; border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
+        .sheet-actions { display: flex; gap: 8px; margin-bottom: 12px; }
+        .sheet-actions button { flex: 1; min-height: 42px; border-radius: 12px; border: 1px solid #D7E3DC; background: #fff; color: #234C3E; font: 800 .82rem Cairo, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+        .sheet-actions button.on { background: #0A6C58; border-color: #0A6C58; color: #fff; }
+        .sheet-tafsir { font-size: .9rem; line-height: 2; color: #24382F; }
+        .sheet-tafsir h3 { font-size: .82rem; color: #0A6C58; margin-bottom: 6px; font-weight: 850; }
+        .sheet-tafsir .loading { color: #6B8579; font-size: .84rem; }
+        .sheet-tafsir .err { color: #B4534B; font-size: .84rem; }
+        .fav-list { display: grid; gap: 8px; }
+        .fav-item { text-align: start; border: 1px solid #E4EDE8; background: #fff; border-radius: 13px; padding: 10px 12px; cursor: pointer; font-family: inherit; }
+        .fav-item b { display: block; font-size: .8rem; color: #0A6C58; margin-bottom: 3px; }
+        .fav-item span { font-family: 'Amiri Quran','Amiri',serif; font-size: 1rem; color: #24382F; line-height: 1.9; display: block; }
+        .fav-empty { color: #6B8579; font-size: .85rem; text-align: center; padding: 14px; }
+        .ayah-number { cursor: pointer; }
+</style>
     <style>
         /* v1.8: متابعة القراءة، البحث الذكي، حجم الخط، الوضع الليلي */
         .search-row{display:flex;align-items:stretch;gap:8px;max-width:520px;margin:0 auto 12px}
@@ -673,11 +701,11 @@
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/all.min.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=2.3.0">
-    <link rel="stylesheet" href="assets/refinements-1.4.css?v=2.3.0">
-    <script defer src="js/pwa-1.9.js?v=2.3.0"></script>
-    <link rel="stylesheet" href="assets/app-2.0.css?v=2.3.0">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=2.3.0">
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=2.4.0">
+    <link rel="stylesheet" href="assets/refinements-1.4.css?v=2.4.0">
+    <script defer src="js/pwa-1.9.js?v=2.4.0"></script>
+    <link rel="stylesheet" href="assets/app-2.0.css?v=2.4.0">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=2.4.0">
 </head>
 <body class="page-quran">
 
@@ -732,6 +760,12 @@
             </span>
             <i class="fas fa-arrow-left continue-arrow" aria-hidden="true"></i>
         </button>
+        <button type="button" id="wirdCard" class="wird-card" hidden onclick="resumeReading()">
+            <span class="wird-head"><i class="fas fa-seedling" aria-hidden="true"></i> وردك النهارده</span>
+            <span class="wird-bar" aria-hidden="true"><span id="wirdFill" style="width:0%"></span></span>
+            <span class="wird-meta" id="wirdMeta"></span>
+            <button type="button" class="wird-target" id="wirdTarget" onclick="event.stopPropagation();cycleWirdTarget()">الهدف: ٤ صفحات</button>
+        </button>
         <div id="searchResults" class="search-results" hidden aria-live="polite"></div>
         <div id="surahGrid" class="surah-grid"></div>
 
@@ -755,6 +789,7 @@
                             <button type="button" class="font-btn" onclick="changeFontSize(-0.1)" aria-label="تصغير الخط" title="تصغير الخط"><i class="fas fa-minus"></i></button>
                             <span class="font-value" id="fontValue">١٠٠٪</span>
                             <button type="button" class="font-btn" onclick="changeFontSize(0.1)" aria-label="تكبير الخط" title="تكبير الخط"><i class="fas fa-plus"></i></button>
+                            <button type="button" class="font-btn" onclick="openFavs()" aria-label="الآيات المفضلة" title="المفضلة"><i class="fas fa-star"></i></button>
                         </div>
                         
                     </div>
@@ -852,17 +887,32 @@
     </div>
 </dialog>
 
+<div class="sheet-backdrop" id="ayahSheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <div class="sheet-head">
+            <h2 id="sheetTitle">الآية</h2>
+            <button type="button" class="sheet-close" onclick="closeSheet()" aria-label="إغلاق"><i class="fas fa-xmark"></i></button>
+        </div>
+        <p class="sheet-ayah" id="sheetAyah"></p>
+        <div class="sheet-actions">
+            <button type="button" id="sheetFavBtn" onclick="sheetToggleFav()"><i class="fas fa-star" aria-hidden="true"></i> مفضلة</button>
+            <button type="button" onclick="sheetPlay()"><i class="fas fa-play" aria-hidden="true"></i> تشغيل</button>
+        </div>
+        <div class="sheet-tafsir" id="sheetTafsirBody"></div>
+    </div>
+</div>
+
 <nav aria-label="أقسام التطبيق" class="bottom-nav-fixed">
     <div class="nav-inner">
-        <a href="index.html?v=2.3.0" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
-        <a href="quran.html?v=2.3.0" class="nav-item-bottom active" aria-current="page"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
-        <a href="azkar.html?v=2.3.0" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
-        <a href="prayer.html?v=2.3.0" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
-        <a href="more.html?v=2.3.0" class="nav-item-bottom"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
+        <a href="index.html?v=2.4.0" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+        <a href="quran.html?v=2.4.0" class="nav-item-bottom active" aria-current="page"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+        <a href="azkar.html?v=2.4.0" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+        <a href="prayer.html?v=2.4.0" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
+        <a href="more.html?v=2.4.0" class="nav-item-bottom"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
     </div>
 </nav>
 
-<script src="js/reading-1.8.js?v=2.3.0"></script>
+<script src="js/reading-1.8.js?v=2.4.0"></script>
 <script>
     let fullQuranData = [];
     let currentMode = 'read'; 
@@ -1104,7 +1154,7 @@
                 }
             }
             
-            html += `<span class="playable-ayah" id="ayah-${ayah.number}" data-ayah="${ayah.numberInSurah}" onclick="playAyah(${ayah.number})">${ayahText}</span> <span class="ayah-number" data-ayah="${ayah.numberInSurah}">﴿${toArabicNum(ayah.numberInSurah)}﴾</span> `;
+            html += `<span class="playable-ayah" id="ayah-${ayah.number}" data-ayah="${ayah.numberInSurah}" onclick="playAyah(${ayah.number})">${ayahText}</span> <span class="ayah-number" data-ayah="${ayah.numberInSurah}" role="button" tabindex="0" onclick="event.stopPropagation();openAyahSheet(' + surahNum + ',${ayah.numberInSurah})" title="تفسير الآية وحفظها">﴿${toArabicNum(ayah.numberInSurah)}﴾</span> `;
         }
         
         ayahsDiv.innerHTML = html;
@@ -1461,6 +1511,7 @@
         const n = parseInt(numberInSurah, 10);
         if (!(n >= 1)) return;
         window.RafeeqReading.set(currentSurahNumber, n);
+        try { rafeeqWirdNote(currentSurahNumber, n); } catch (e) {}
         updateSurahCardMark(currentSurahNumber);
         refreshContinueCard();
     }
@@ -1906,6 +1957,203 @@
         setTimeout(loadQuran, 100); 
     });
 </script>
-<script src="js/theme-2.0.js?v=2.3.0"></script>
+<script src="js/theme-2.0.js?v=2.4.0">
+    /* ================= ورقة الآية: تفسير ومفضلة ================= */
+    var sheetState = { s: 0, a: 0, mode: 'ayah' };
+    var tafsirCache = {};
+
+    function favsList() {
+        try { return JSON.parse(localStorage.getItem('rafeeq:favs')) || []; } catch (e) { return []; }
+    }
+    function saveFavs(list) {
+        try { localStorage.setItem('rafeeq:favs', JSON.stringify(list.slice(-400))); } catch (e) {}
+    }
+    function isFav(s, a) {
+        return favsList().some(function (x) { return x.s === s && x.a === a; });
+    }
+    function ayahTextOf(s, a) {
+        var surah = surahByNumber[s];
+        if (!surah) return '';
+        var found = surah.ayahs.filter(function (x) { return x.numberInSurah === a; })[0];
+        return found ? found.text : '';
+    }
+    function surahNameOf(s) {
+        var surah = surahByNumber[s];
+        return surah ? surah.name.replace('سُورَةُ ', '') : '';
+    }
+    function pageOf(s, a) {
+        var surah = surahByNumber[s];
+        if (!surah) return 0;
+        var found = surah.ayahs.filter(function (x) { return x.numberInSurah === a; })[0];
+        return found ? Number(found.page) || 0 : 0;
+    }
+
+    function openAyahSheet(s, a) {
+        sheetState = { s: s, a: a, mode: 'ayah' };
+        document.getElementById('sheetTitle').textContent = 'سورة ' + surahNameOf(s) + ' • آية ' + toArabicNum(a);
+        document.getElementById('sheetAyah').textContent = ayahTextOf(s, a);
+        document.getElementById('sheetAyah').hidden = false;
+        document.querySelector('#ayahSheet .sheet-actions').hidden = false;
+        paintFavButton();
+        document.getElementById('sheetTafsirBody').innerHTML = '<p class="loading">اضغط «مفضلة» لحفظ الآية، أو استنى التفسير…</p>';
+        document.getElementById('ayahSheet').hidden = false;
+        loadTafsir(s, a);
+    }
+
+    function closeSheet() {
+        document.getElementById('ayahSheet').hidden = true;
+    }
+
+    function paintFavButton() {
+        var btn = document.getElementById('sheetFavBtn');
+        var on = isFav(sheetState.s, sheetState.a);
+        btn.classList.toggle('on', on);
+        btn.innerHTML = '<i class="fas fa-star" aria-hidden="true"></i> ' + (on ? 'محفوظة' : 'مفضلة');
+    }
+
+    function sheetToggleFav() {
+        var list = favsList();
+        var idx = -1;
+        for (var i = 0; i < list.length; i++) {
+            if (list[i].s === sheetState.s && list[i].a === sheetState.a) { idx = i; break; }
+        }
+        if (idx >= 0) list.splice(idx, 1);
+        else list.push({ s: sheetState.s, a: sheetState.a, t: Date.now() });
+        saveFavs(list);
+        paintFavButton();
+        if (sheetState.mode === 'favs') openFavs();
+    }
+
+    function sheetPlay() {
+        var surah = surahByNumber[sheetState.s];
+        if (!surah) return;
+        var ayah = surah.ayahs.filter(function (x) { return x.numberInSurah === sheetState.a; })[0];
+        if (ayah) playAyah(ayah.number);
+        closeSheet();
+    }
+
+    function loadTafsir(s, a) {
+        var body = document.getElementById('sheetTafsirBody');
+        function show(text) {
+            body.innerHTML = '<h3>التفسير الميسر</h3><p>' + text + '</p>';
+        }
+        if (tafsirCache[s] && tafsirCache[s][a]) { show(tafsirCache[s][a]); return; }
+        body.innerHTML = '<p class="loading">بنجيب التفسير…</p>';
+        fetch('https://api.alquran.cloud/v1/surah/' + s + '/ar.muyassar', { signal: AbortSignal.timeout(12000) })
+            .then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); })
+            .then(function (data) {
+                var map = {};
+                ((data.data && data.data.ayahs) || []).forEach(function (x) { map[x.numberInSurah] = x.text; });
+                tafsirCache[s] = map;
+                if (sheetState.s === s && sheetState.a === a && !document.getElementById('ayahSheet').hidden) {
+                    show(map[a] || 'مفيش تفسير متاح للآية دي.');
+                }
+            })
+            .catch(function () {
+                if (sheetState.s === s && sheetState.a === a && !document.getElementById('ayahSheet').hidden) {
+                    body.innerHTML = '<p class="err">مش قادر أجيب التفسير دلوقتي. اتأكد من الإنترنت وجرب تاني.</p>';
+                }
+            });
+    }
+
+    function openFavs() {
+        sheetState.mode = 'favs';
+        var list = favsList();
+        document.getElementById('sheetTitle').textContent = 'الآيات المفضلة';
+        document.getElementById('sheetAyah').hidden = true;
+        document.querySelector('#ayahSheet .sheet-actions').hidden = true;
+        var body = document.getElementById('sheetTafsirBody');
+        body.replaceChildren();
+        if (!list.length) {
+            body.innerHTML = '<p class="fav-empty">لسه مفيش آيات محفوظة. دوس على رقم أي آية واختار «مفضلة».</p>';
+        } else {
+            var wrap = document.createElement('div');
+            wrap.className = 'fav-list';
+            list.slice().reverse().forEach(function (item) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'fav-item';
+                var head = document.createElement('b');
+                head.textContent = 'سورة ' + surahNameOf(item.s) + ' • آية ' + toArabicNum(item.a);
+                var txt = document.createElement('span');
+                txt.textContent = ayahTextOf(item.s, item.a).slice(0, 140);
+                btn.appendChild(head);
+                btn.appendChild(txt);
+                btn.onclick = function () {
+                    closeSheet();
+                    var surah = surahByNumber[item.s];
+                    if (surah) openSurah(surah, item.a);
+                };
+                wrap.appendChild(btn);
+            });
+            body.appendChild(wrap);
+        }
+        document.getElementById('ayahSheet').hidden = false;
+    }
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !document.getElementById('ayahSheet').hidden) closeSheet();
+    });
+    document.getElementById('ayahSheet').addEventListener('click', function (e) {
+        if (e.target === this) closeSheet();
+    });
+
+    /* ================= الورد اليومي ================= */
+    var WIRD_KEY = 'rafeeq:wird';
+    var WIRD_TARGETS = [2, 4, 6, 8, 10, 20];
+    var wirdState = null;
+
+    function todayKey() {
+        var d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function loadWird() {
+        var raw = null;
+        try { raw = JSON.parse(localStorage.getItem(WIRD_KEY)); } catch (e) {}
+        var today = todayKey();
+        if (!raw || raw.day !== today) {
+            raw = { day: today, target: (raw && raw.target) || 4, startPage: 0, curPage: 0 };
+            try { localStorage.setItem(WIRD_KEY, JSON.stringify(raw)); } catch (e) {}
+        }
+        wirdState = raw;
+        return raw;
+    }
+    function saveWird() {
+        try { localStorage.setItem(WIRD_KEY, JSON.stringify(wirdState)); } catch (e) {}
+    }
+    function rafeeqWirdNote(s, a) {
+        var page = pageOf(s, a);
+        if (!page) return;
+        var st = loadWird();
+        if (!st.startPage) st.startPage = page;
+        st.curPage = page;
+        saveWird();
+        refreshWird();
+    }
+    function refreshWird() {
+        var card = document.getElementById('wirdCard');
+        if (!card) return;
+        var st = loadWird();
+        var done = st.startPage && st.curPage ? Math.max(0, st.curPage - st.startPage + 1) : 0;
+        var target = st.target || 4;
+        var pct = Math.min(100, Math.round((done / target) * 100));
+        card.hidden = false;
+        document.getElementById('wirdFill').style.width = pct + '%';
+        var meta = document.getElementById('wirdMeta');
+        if (done >= target) meta.textContent = 'خلصت ورد النهارده، تقبّل الله ✓ (' + toArabicNum(done) + ' صفحات)';
+        else if (!done) meta.textContent = 'لسه ما بدأتش النهارده. افتح أي سورة واقرأ.';
+        else meta.textContent = 'قرأت ' + toArabicNum(done) + ' من ' + toArabicNum(target) + ' صفحات';
+        document.getElementById('wirdTarget').textContent = 'الهدف: ' + toArabicNum(target) + ' صفحات';
+    }
+    function cycleWirdTarget() {
+        var st = loadWird();
+        var i = WIRD_TARGETS.indexOf(st.target);
+        st.target = WIRD_TARGETS[(i + 1) % WIRD_TARGETS.length];
+        saveWird();
+        refreshWird();
+    }
+    loadWird();
+    refreshWird();
+</script>
 </body>
 </html>
