@@ -17,3 +17,6 @@ html[data-theme="dark"] .theme-toggle{background:#1B2621;border-color:#2c3d34;co
 .nav-item span,.nav-item-bottom span{font-size:.62rem!important;font-weight:700;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .nav-item i,.nav-item-bottom i{font-size:1.12rem!important}
 @media (max-width:400px){.nav-item span,.nav-item-bottom span{font-size:.58rem!important}.nav-item i,.nav-item-bottom i{font-size:1.05rem!important}}
+
+/* مساحة أسفل المحتوى حتى لا يختفي آخر سطر خلف الشريط السفلي */
+.main-content{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
