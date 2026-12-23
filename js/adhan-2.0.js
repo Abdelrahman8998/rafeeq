@@ -9,16 +9,13 @@
   const STORE = 'rafiq.adhan';
   const PLAYED = 'rafiq.adhan.played';
   const TRACKS = [
-    {id:'azan1', name:'الشيخ علي ملا — الفجر، الحرم المكي', dur:'٤:٠٢', file:'audio/adhan/azan1.mp3'},
-    {id:'azan2', name:'الشيخ يونس خوجة — الظهر، الحرم المكي', dur:'٣:١٣', file:'audio/adhan/azan2.mp3'},
-    {id:'azan3', name:'الشيخ يونس خوجة — العصر، الحرم المكي', dur:'٤:٢٣', file:'audio/adhan/azan3.mp3'},
-    {id:'azan4', name:'الشيخ نايف — العشاء، الحرم المكي', dur:'٣:٤٣', file:'audio/adhan/azan4.mp3'},
-    {id:'azan5', name:'الشيخ الدغيري — العصر، الحرم المكي', dur:'٢:٤٥', file:'audio/adhan/azan5.mp3'},
-    {id:'azan6', name:'الشيخ الصريحي — العصر، المسجد النبوي', dur:'٣:٢٩', file:'audio/adhan/azan6.mp3'},
-    {id:'azan7', name:'الشيخ الصريحي — الفجر، المسجد النبوي', dur:'٦:٠٥', file:'audio/adhan/azan7.mp3'},
-    {id:'azan8', name:'الشيخ سنبل — الفجر، المسجد النبوي', dur:'٥:٠٣', file:'audio/adhan/azan8.mp3'},
-    {id:'azan9', name:'الشيخ بصنوي — العصر', dur:'٣:١٨', file:'audio/adhan/azan9.mp3'},
-    {id:'azan10', name:'الشيخ سعيد — الظهر', dur:'٤:٠٠', file:'audio/adhan/azan10.mp3'}
+    {id:'minshawi', name:'الشيخ محمد صديق المنشاوي', dur:'٣:١٠', file:'audio/adhan/adhan-minshawi.mp3'},
+    {id:'ismail', name:'الشيخ مصطفى إسماعيل', dur:'٦:٠٠', file:'audio/adhan/adhan-ismail.mp3'},
+    {id:'basit', name:'الشيخ عبد الباسط عبد الصمد', dur:'٦:٠٠', file:'audio/adhan/adhan-basit.mp3'},
+    {id:'toubar', name:'الشيخ نصر الدين طوبار', dur:'٤:٤٧', file:'audio/adhan/adhan-toubar.mp3'},
+    {id:'naqshabandy', name:'الشيخ سيد النقشبندي', dur:'٢:٤٩', file:'audio/adhan/adhan-naqshabandy.mp3'},
+    {id:'mulla', name:'الشيخ علي أحمد ملا — الحرم المكي', dur:'٤:٠٢', file:'audio/adhan/adhan-mulla.mp3'},
+    {id:'afasy', name:'الشيخ مشاري راشد العفاسي', dur:'٥:٠٥', file:'audio/adhan/adhan-afasy.mp3'}
   ];
   const NAMES = {fajr:'الفجر', dhuhr:'الظهر', asr:'العصر', maghrib:'المغرب', isha:'العشاء'};
 
@@ -29,10 +26,10 @@
   const store = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} };
 
   const PRAYERS = ['fajr','dhuhr','asr','maghrib','isha'];
-  const settings = Object.assign({master:true, on:false, pick:'azan1', pre:0, notify:false, adhkar:true, me:true, fasting:false, white:false, qiyam:false, prayers:{}}, load(STORE, {}));
+  const settings = Object.assign({master:true, on:false, pick:'minshawi', pre:0, notify:false, adhkar:true, me:true, fasting:false, white:false, qiyam:false, prayers:{}}, load(STORE, {}));
   if (!settings.prayers || typeof settings.prayers !== 'object') settings.prayers = {};
   PRAYERS.forEach(k => { if (settings.prayers[k] === undefined) settings.prayers[k] = true; });
-  if (!TRACKS.some(t => t.id === settings.pick)) settings.pick = 'azan1';
+  if (!TRACKS.some(t => t.id === settings.pick)) settings.pick = 'minshawi';
   if (![0,5,10,15].includes(Number(settings.pre))) settings.pre = 0;
 
   let audio = null;
@@ -465,7 +462,7 @@
       const el = ensureAudio();
       const was = el.src;
       if (playing) return;
-      el.src = 'audio/adhan/azan1.mp3';
+      el.src = 'audio/adhan/adhan-minshawi.mp3';
       el.muted = true;
       const p = el.play();
       if (p && typeof p.then === 'function') {
