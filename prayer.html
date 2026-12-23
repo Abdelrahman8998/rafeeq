@@ -485,12 +485,16 @@
         .adhan-actions .shell-button { flex: 1; margin: 0; min-height: 44px; }
         .adhan-status { font-size: .76rem; color: var(--text-muted); line-height: 1.65; margin-top: 8px; }
         .adhan-status:empty { display: none; }
+        .adhan-now { width: 100%; margin-top: 8px; min-height: 44px; }
+        .adhan-prayers { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+        .adhan-chip { padding: 8px 12px; border-radius: 11px; border: 1px solid #D7E3DC; background: #fff; color: #41594F; font: 700 .82rem Cairo, sans-serif; cursor: pointer; min-height: 38px; }
+        .adhan-chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
 </style>
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/all.min.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=2.2.1">
-    <script defer src="js/pwa-1.9.js?v=2.2.1"></script>
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=2.2.2">
+    <script defer src="js/pwa-1.9.js?v=2.2.2"></script>
     <style>
         /* v1.9: بوصلة القبلة */
         .rose-n{top:9%;left:50%;color:#0a6c58}
@@ -500,8 +504,8 @@
         #city-search input{min-height:44px}
         #city-search .shell-button{min-height:44px}
     </style>
-    <link rel="stylesheet" href="assets/app-2.0.css?v=2.2.1">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=2.2.1">
+    <link rel="stylesheet" href="assets/app-2.0.css?v=2.2.2">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=2.2.2">
 </head>
 <body class="page-prayer">
 
@@ -566,6 +570,7 @@
             </div>
             <p class="adhan-note">اختار الأذان اللي يعجبك، واسمع أي واحد قبل ما تختاره. الأذان بيشتغل والتطبيق مفتوح.</p>
             <label class="adhan-toggle"><input type="checkbox" id="adhan-on"><span>شغّل الأذان تلقائيًا عند دخول الوقت</span></label>
+            <div class="adhan-prayers" id="adhan-prayers" role="group" aria-label="الصلوات اللي هيشتغل فيها الأذان"></div>
             <div class="adhan-list" id="adhan-list"></div>
             <div class="adhan-row">
                 <label for="adhan-pre">تنبيه قبل الأذان</label>
@@ -580,6 +585,7 @@
                 <button class="shell-button" type="button" id="adhan-notify">فعّل الإشعارات</button>
                 <button class="shell-button secondary" type="button" id="adhan-stop">إيقاف الصوت</button>
             </div>
+            <button class="shell-button adhan-now" type="button" id="adhan-now" hidden>شغّل الأذان دلوقتي</button>
             <p class="adhan-status" id="adhan-status" role="status"></p>
         </section>
         <p class="times-note" id="times-note"></p>
@@ -591,17 +597,17 @@
 
     <nav aria-label="أقسام التطبيق" class="bottom-nav-fixed">
     <div class="nav-inner">
-        <a href="index.html?v=2.2.1" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
-        <a href="quran.html?v=2.2.1" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
-        <a href="azkar.html?v=2.2.1" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
-        <a href="prayer.html?v=2.2.1" class="nav-item-bottom active" aria-current="page"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
-        <a href="more.html?v=2.2.1" class="nav-item-bottom"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
+        <a href="index.html?v=2.2.2" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+        <a href="quran.html?v=2.2.2" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+        <a href="azkar.html?v=2.2.2" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+        <a href="prayer.html?v=2.2.2" class="nav-item-bottom active" aria-current="page"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
+        <a href="more.html?v=2.2.2" class="nav-item-bottom"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
     </div>
 </nav>
 
     <script defer src="js/prayer-calculator.js"></script>
     <script defer src="js/prayer-1.3.js"></script>
-    <script defer src="js/adhan-2.0.js?v=2.2.1"></script>
-<script src="js/theme-2.0.js?v=2.2.1"></script>
+    <script defer src="js/adhan-2.0.js?v=2.2.2"></script>
+<script src="js/theme-2.0.js?v=2.2.2"></script>
 </body>
 </html>

@@ -24,7 +24,10 @@
   };
   const store = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} };
 
-  const settings = Object.assign({on:false, pick:'azan1', pre:0, notify:false}, load(STORE, {}));
+  const PRAYERS = ['fajr','dhuhr','asr','maghrib','isha'];
+  const settings = Object.assign({on:false, pick:'azan1', pre:0, notify:false, prayers:{}}, load(STORE, {}));
+  if (!settings.prayers || typeof settings.prayers !== 'object') settings.prayers = {};
+  PRAYERS.forEach(k => { if (settings.prayers[k] === undefined) settings.prayers[k] = true; });
   if (!TRACKS.some(t => t.id === settings.pick)) settings.pick = 'azan1';
   if (![0,5,10,15].includes(Number(settings.pre))) settings.pre = 0;
 
@@ -40,6 +43,7 @@
 
   function saveSettings() {
     store(STORE, settings);
+    try { if (typeof syncNative === 'function') syncNative(); } catch {}
   }
 
   function track(id) {
@@ -77,7 +81,13 @@
       started.catch(() => {
         playing = null;
         paint();
-        say('المتصفح منع التشغيل التلقائي. اضغط «اسمع» مرة عشان يسمح بالصوت بعد كده.');
+        if (mode === 'adhan') {
+          const now = $('adhan-now');
+          if (now) now.hidden = false;
+          say('المتصفح منع التشغيل التلقائي. اضغط الزرار ده عشان تسمع الأذان.');
+        } else {
+          say('المتصفح منع التشغيل التلقائي. اضغط «اسمع» مرة عشان يسمح بالصوت بعد كده.');
+        }
       });
     }
   }
@@ -89,7 +99,30 @@
   }
 
   /* ---- الرسم ---- */
+  function paintPrayers() {
+    const box = $('adhan-prayers');
+    if (!box) return;
+    box.replaceChildren();
+    for (const key of PRAYERS) {
+      const on = settings.prayers[key] !== false;
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'adhan-chip';
+      chip.dataset.prayer = key;
+      chip.setAttribute('aria-pressed', String(on));
+      chip.textContent = NAMES[key];
+      chip.addEventListener('click', () => {
+        settings.prayers[key] = settings.prayers[key] === false;
+        saveSettings();
+        paint();
+        say(settings.prayers[key] ? ('الأذان هيشتغل في ' + NAMES[key] + '.') : ('الأذان اتوقف في ' + NAMES[key] + '.'));
+      });
+      box.append(chip);
+    }
+  }
+
   function paint() {
+    paintPrayers();
     const list = $('adhan-list');
     if (!list) return;
     list.replaceChildren();
@@ -167,7 +200,22 @@
     store(PLAYED, [...set].slice(-40));
   }
 
+  /* في تطبيق الأندرويد: بنبعت المواقيت للجزء الأصلي عشان يشتغل حتى والتطبيق مقفول. */
+  function syncNative() {
+    const bridge = window.RafiqNative;
+    if (!bridge || typeof bridge.setAdhanPlan !== 'function') return;
+    const times = window.RafiqTimes;
+    if (!times || !Array.isArray(times.events)) return;
+    const now = Date.now();
+    const plan = times.events
+      .filter(ev => Number.isFinite(ev.when) && ev.when > now - 60000)
+      .slice(0, 12)
+      .map(ev => ({at: Math.round(ev.when), prayer: ev.key, sound: settings.pick, pre: Number(settings.pre) || 0, on: !!settings.on && settings.prayers[ev.key] !== false}));
+    try { bridge.setAdhanPlan(JSON.stringify(plan)); } catch {}
+  }
+
   function check() {
+    syncNative();
     const times = window.RafiqTimes;
     const now = Date.now();
     const from = lastCheck - 1000;
@@ -198,7 +246,7 @@
         if (played.has(key)) continue;
         markPlayed(key);
         notify('حان وقت ' + (NAMES[ev.key] || 'الصلاة'), 'الله أكبر. حان الآن وقت صلاة ' + (NAMES[ev.key] || 'الصلاة') + '.');
-        if (settings.on) {
+        if (settings.on && settings.prayers[ev.key] !== false) {
           const t = track(settings.pick);
           playFile(t.file, 'adhan');
           say('بيشتغل الآن ' + t.name + ' لصلاة ' + (NAMES[ev.key] || 'الصلاة') + '.');
@@ -226,6 +274,10 @@
 
     $('adhan-notify').addEventListener('click', askNotify);
     $('adhan-stop').addEventListener('click', () => { stop(); say('تم إيقاف الصوت.'); });
+    $('adhan-now').addEventListener('click', () => {
+      $('adhan-now').hidden = true;
+      playFile(track(settings.pick).file, 'adhan');
+    });
 
     // فتح الصوت بعد أول لمسة، عشان التشغيل التلقائي يشتغل بعد كده.
     const unlock = () => {

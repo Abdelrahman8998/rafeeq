@@ -148,3 +148,5 @@ html[data-theme="dark"] .adhan-note,
 html[data-theme="dark"] .adhan-status,
 html[data-theme="dark"] .adhan-dur{color:#9CB0A6!important}
 html[data-theme="dark"] .adhan-head h2{color:#8ED0B4!important}
+html[data-theme="dark"] .adhan-chip{background:#151E19!important;border-color:#25332C!important;color:#CFE3D8!important}
+html[data-theme="dark"] .adhan-chip[aria-pressed="true"]{background:#2C6B55!important;border-color:#2C6B55!important;color:#F2FBF6!important}
