@@ -150,3 +150,28 @@ html[data-theme="dark"] .adhan-dur{color:#9CB0A6!important}
 html[data-theme="dark"] .adhan-head h2{color:#8ED0B4!important}
 html[data-theme="dark"] .adhan-chip{background:#151E19!important;border-color:#25332C!important;color:#CFE3D8!important}
 html[data-theme="dark"] .adhan-chip[aria-pressed="true"]{background:#2C6B55!important;border-color:#2C6B55!important;color:#F2FBF6!important}
+
+/* ==== إصلاحات الوضع الليلي: مفيش عناصر بيضاء ==== */
+html[data-theme="dark"] .nav-item.active,
+html[data-theme="dark"] .nav-item-bottom.active{background:#1d2b24!important;color:#8ED0B4!important;border-color:#24332b!important}
+html[data-theme="dark"] .mode-btn,
+html[data-theme="dark"] .mode-btn.active{background:#1d2b24!important;color:#8ED0B4!important;border-color:#24332b!important}
+html[data-theme="dark"] .wird-card,
+html[data-theme="dark"] .wird-target,
+html[data-theme="dark"] .fav-entry,
+html[data-theme="dark"] .countdown-container,
+html[data-theme="dark"] .count-chip,
+html[data-theme="dark"] .settings-launch,
+html[data-theme="dark"] .sl-icon,
+html[data-theme="dark"] .shell-button,
+html[data-theme="dark"] .shell-button.secondary{background:#141E19!important;border-color:#24332b!important;color:#D6E9DE!important}
+html[data-theme="dark"] select,
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea{background:#141E19!important;border-color:#24332b!important;color:#E7EFE9!important}
+html[data-theme="dark"] option{background:#141E19;color:#E7EFE9}
+html[data-theme="dark"] b,
+html[data-theme="dark"] strong{color:#D6E9DE}
+html[data-theme="dark"] .home-shortcut-grid a,
+html[data-theme="dark"] .shortcut,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .panel{background:#141E19!important;border-color:#24332b!important;color:#D6E9DE!important}
