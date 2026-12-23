@@ -29,7 +29,7 @@
   const store = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} };
 
   const PRAYERS = ['fajr','dhuhr','asr','maghrib','isha'];
-  const settings = Object.assign({master:true, on:false, pick:'azan1', pre:0, notify:false, adhkar:true, me:true, prayers:{}}, load(STORE, {}));
+  const settings = Object.assign({master:true, on:false, pick:'azan1', pre:0, notify:false, adhkar:true, me:true, fasting:false, white:false, qiyam:false, prayers:{}}, load(STORE, {}));
   if (!settings.prayers || typeof settings.prayers !== 'object') settings.prayers = {};
   PRAYERS.forEach(k => { if (settings.prayers[k] === undefined) settings.prayers[k] = true; });
   if (!TRACKS.some(t => t.id === settings.pick)) settings.pick = 'azan1';
@@ -186,6 +186,12 @@
     if (body) body.classList.toggle('off', settings.master === false);
     const me = $('adhan-me');
     if (me) me.checked = settings.me !== false;
+    const fasting = $('notif-fasting');
+    if (fasting) fasting.checked = !!settings.fasting;
+    const white = $('notif-white');
+    if (white) white.checked = !!settings.white;
+    const qiyam = $('notif-qiyam');
+    if (qiyam) qiyam.checked = !!settings.qiyam;
     const on = $('adhan-on');
     if (on) on.checked = !!settings.on;
     const adh = $('adhan-adhkar');
@@ -250,12 +256,57 @@
       try { bridge.setAdhanPlan(JSON.stringify(plan)); } catch {}
     }
 
+    if (typeof bridge.setReminders === 'function') {
+      try { bridge.setReminders(JSON.stringify(buildReminders())); } catch {}
+    }
+
     // بيانات الويدجت: مواقيت النهارده وبكرة
     if (typeof bridge.setPrayerDays === 'function' && Array.isArray(times.days)) {
       try {
         bridge.setPrayerDays(JSON.stringify({city: (times.place && times.place.name) || '', days: times.days}));
       } catch {}
     }
+  }
+
+  function hijriDay(date) {
+    try {
+      const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric' }).formatToParts(date);
+      const day = parts.filter(p => p.type === 'day')[0];
+      return day ? Number(day.value) : 0;
+    } catch (e) { return 0; }
+  }
+
+  function buildReminders() {
+    if (settings.master === false) return [];
+    const out = [];
+    const now = Date.now();
+    const weekdays = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    for (let i = 0; i < 8; i++) {
+      const base = new Date();
+      base.setHours(20, 0, 0, 0);
+      base.setDate(base.getDate() + i);
+      if (+base > now && (settings.fasting || settings.white)) {
+        const next = new Date(base.getTime() + 24 * 3600 * 1000);
+        if (settings.fasting && (next.getDay() === 1 || next.getDay() === 4)) {
+          out.push({ at: +base, kind: 'fasting', title: 'صيام بكرة',
+                     body: 'بكرة ' + weekdays[next.getDay()] + '، ناوي تصوم؟' });
+        }
+        const hd = hijriDay(next);
+        if (settings.white && (hd === 13 || hd === 14 || hd === 15)) {
+          out.push({ at: +base, kind: 'white', title: 'الأيام البيض',
+                     body: 'بكرة ' + hd + ' من الشهر الهجري، من الأيام البيض.' });
+        }
+      }
+      if (settings.qiyam) {
+        const night = new Date();
+        night.setHours(22, 0, 0, 0);
+        night.setDate(night.getDate() + i);
+        if (+night > now) {
+          out.push({ at: +night, kind: 'qiyam', title: 'قيام الليل', body: 'قوم صلّي ركعتين قبل ما تنام.' });
+        }
+      }
+    }
+    return out;
   }
 
   function check() {
@@ -265,6 +316,14 @@
     const now = Date.now();
     const from = lastCheck - 1000;
     lastCheck = now;
+    const reminders = buildReminders();
+    for (const r of reminders) {
+      if (r.at > from && r.at <= now) {
+        const k = 'r|' + r.kind + '|' + r.at;
+        const played = playedSet();
+        if (!played.has(k)) { markPlayed(k); notify(r.title, r.body); }
+      }
+    }
     if (!times || !Array.isArray(times.events) || !times.events.length) return;
 
     for (const ev of times.events) {
@@ -343,6 +402,19 @@
       settings.me = e.target.checked;
       saveSettings();
       say(settings.me ? 'هنبّهك بأذكار الصباح والمساء.' : 'تذكير أذكار الصباح والمساء اتوقف.');
+    });
+
+    $('notif-fasting').addEventListener('change', (e) => {
+      settings.fasting = e.target.checked; saveSettings(); paint();
+      say(settings.fasting ? 'هنبّهك بصيام الاثنين والخميس.' : 'تذكير صيام الاثنين والخميس اتوقف.');
+    });
+    $('notif-white').addEventListener('change', (e) => {
+      settings.white = e.target.checked; saveSettings(); paint();
+      say(settings.white ? 'هنبّهك بالأيام البيض.' : 'تذكير الأيام البيض اتوقف.');
+    });
+    $('notif-qiyam').addEventListener('change', (e) => {
+      settings.qiyam = e.target.checked; saveSettings(); paint();
+      say(settings.qiyam ? 'هنبّهك بقيام الليل.' : 'تذكير قيام الليل اتوقف.');
     });
 
     $('adhan-on').addEventListener('change', (e) => {
