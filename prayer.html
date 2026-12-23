@@ -463,8 +463,43 @@
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/all.min.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=1.8.4">
-    <script defer src="js/cleanup-1.2.js"></script>
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=1.9.0">
+    <script defer src="js/pwa-1.9.js?v=1.9.0"></script>
+    <style>
+        /* v1.9: بوصلة القبلة */
+        .qibla-card{margin-block:14px 18px}
+        .qibla-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+        .qibla-head h2{display:flex;align-items:center;gap:7px}
+        .qibla-head h2 i{color:#0a6c58}
+        .qibla-acc{font:800 .72rem Cairo,sans-serif;padding:4px 9px;border-radius:9px;border:1px solid}
+        .qibla-acc.good{background:#e7f4ec;border-color:#b7d9c4;color:#1a6b4d}
+        .qibla-acc.mid{background:#fdf5e2;border-color:#e8d9ac;color:#8a6a1f}
+        .qibla-acc.bad{background:#fdeceb;border-color:#f0c4c1;color:#a2352f}
+        .qibla-dial{position:relative;width:min(260px,72vw);aspect-ratio:1;margin:14px auto 6px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#ffffff,#f2f7f3 70%);border:1px solid #d7e6dd;box-shadow:inset 0 0 0 8px #f7fbf8,0 6px 18px #163c2914;--heading:0deg;transition:background .3s ease}
+        .qibla-rose{position:absolute;inset:0;transform:rotate(var(--heading));transition:transform .18s ease-out}
+        .qibla-rose span{position:absolute;font:800 .82rem Cairo,sans-serif;color:#5d7a6d;transform:translate(-50%,-50%)}
+        .rose-n{top:9%;left:50%;color:#0a6c58}
+        .rose-s{bottom:9%;left:50%;top:auto;transform:translate(-50%,50%)}
+        .rose-e{top:50%;right:7%;left:auto;transform:translate(50%,-50%)}
+        .rose-w{top:50%;left:7%;transform:translate(-50%,-50%)}
+        .qibla-rose::before{content:'';position:absolute;inset:12%;border-radius:50%;border:1px dashed #cfe0d6}
+        .qibla-rose::after{content:'';position:absolute;top:4%;left:50%;width:2px;height:8%;background:#0a6c58;transform:translateX(-50%);border-radius:2px}
+        .qibla-mark{position:absolute;top:0;left:50%;width:0;height:100%;transform:rotate(var(--qibla,136deg));transform-origin:50% 50%}
+        .qibla-mark i{position:absolute;top:11%;left:50%;transform:translate(-50%,-50%) rotate(calc(var(--qibla,136deg) * -1));color:#b8860b;font-size:1.15rem;filter:drop-shadow(0 2px 3px #00000020)}
+        .qibla-center{position:absolute;inset:32%;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid #e0ece5;box-shadow:0 2px 8px #163c2910;font:850 1.32rem Cairo,sans-serif;color:#0a6c58}
+        .qibla-dial.aligned .qibla-center{background:#e7f4ec;border-color:#9fcdb3;color:#0d6b4f}
+        .qibla-dial.aligned{box-shadow:inset 0 0 0 8px #eef8f1,0 6px 18px #163c2914}
+        .qibla-bearing{margin:6px 0 0;text-align:center;font:700 .84rem Cairo,sans-serif;color:#2f4f43;line-height:1.7}
+        .qibla-hint{margin:6px 0 0;text-align:center;font:600 .78rem Cairo,sans-serif;color:#5d7a6d;line-height:1.75;min-height:2.6em}
+        .qibla-actions{display:flex;gap:8px;justify-content:center;margin-block-start:10px;flex-wrap:wrap}
+        .qibla-actions .shell-button{min-width:132px}
+        .calib-wrap{margin-block-start:12px;text-align:center}
+        .calib-text{font:700 .8rem Cairo,sans-serif;color:#2f4f43;margin:0 0 6px}
+        #calibProgress{width:100%;height:10px;border-radius:6px;overflow:hidden;border:0;background:#e8f0ea}
+        #calibProgress::-webkit-progress-bar{background:#e8f0ea}
+        #calibProgress::-webkit-progress-value{background:#0a6c58}
+        #calibProgress::-moz-progress-bar{background:#0a6c58}
+    </style>
 </head>
 <body class="page-prayer">
 
@@ -522,19 +557,48 @@
         <div class="prayers-list fade-up" id="prayers-list"></div>
         <p class="times-note" id="times-note"></p>
 
+        <!-- بوصلة القبلة -->
+        <section class="shell-card qibla-card fade-up" id="qibla-card" aria-labelledby="qibla-title">
+            <div class="qibla-head">
+                <h2 id="qibla-title"><i class="fas fa-compass" aria-hidden="true"></i> اتجاه القبلة</h2>
+                <span class="qibla-acc" id="qiblaAcc" hidden></span>
+            </div>
+            <div class="qibla-dial" id="qiblaDial">
+                <div class="qibla-rose" aria-hidden="true">
+                    <span class="rose-n">ش</span>
+                    <span class="rose-e">ق</span>
+                    <span class="rose-s">ج</span>
+                    <span class="rose-w">غ</span>
+                    <div class="qibla-mark" id="qiblaNeedle"><i class="fas fa-kaaba" aria-hidden="true"></i></div>
+                </div>
+                <div class="qibla-center" id="qiblaDegrees">—</div>
+            </div>
+            <p class="qibla-bearing" id="qiblaBearing"></p>
+            <p class="qibla-hint" id="qiblaHint">اضغط «تشغيل البوصلة» عشان السهم يتحرك مع الموبايل.</p>
+            <div class="qibla-actions">
+                <button class="shell-button" type="button" id="qiblaStart">تشغيل البوصلة</button>
+                <button class="shell-button secondary" type="button" id="qiblaCalibrate">معايرة</button>
+            </div>
+            <div class="calib-wrap" id="calibWrap" hidden>
+                <p class="calib-text">حرّك الموبايل على شكل رقم ٨ في الهوا ٣ مرات…</p>
+                <progress id="calibProgress" max="100" value="0"></progress>
+            </div>
+        </section>
+
     </div>
 
     <div role="navigation" aria-label="أقسام التطبيق" class="bottom-nav-fixed">
         <div class="nav-inner">
-            <a href="index.html?v=1.8.4" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
-            <a href="quran.html?v=1.8.4" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
-            <a href="azkar.html?v=1.8.4" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
-            <a href="prayer.html?v=1.8.4" class="nav-item-bottom active" aria-current="page"><i class="fas fa-clock" aria-hidden="true"></i><span>مواقيت</span></a>
-            <a href="radio.html?v=1.8.4" class="nav-item-bottom"><i class="fas fa-radio" aria-hidden="true"></i><span>الراديو</span></a>
+            <a href="index.html?v=1.9.0" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+            <a href="quran.html?v=1.9.0" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+            <a href="azkar.html?v=1.9.0" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+            <a href="prayer.html?v=1.9.0" class="nav-item-bottom active" aria-current="page"><i class="fas fa-clock" aria-hidden="true"></i><span>مواقيت</span></a>
+            <a href="radio.html?v=1.9.0" class="nav-item-bottom"><i class="fas fa-radio" aria-hidden="true"></i><span>الراديو</span></a>
         </div>
     </div>
 
     <script defer src="js/prayer-calculator.js"></script>
     <script defer src="js/prayer-1.3.js"></script>
+    <script defer src="js/qibla-1.9.js?v=1.9.0"></script>
 </body>
 </html>

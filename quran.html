@@ -7,7 +7,7 @@
 
 
     <!-- إضافة خاصية defer تمنع تجميد المتصفح أثناء تحميل البيانات الضخمة -->
-    <script src="quran.js?v=1.8.4" defer></script>
+    <script src="quran.js?v=1.9.0" defer></script>
     <style>
         :root {
             --primary: #0A6C58;
@@ -666,9 +666,9 @@
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/all.min.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=1.8.4">
-    <link rel="stylesheet" href="assets/refinements-1.4.css?v=1.8.4">
-    <script defer src="js/cleanup-1.2.js"></script>
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=1.9.0">
+    <link rel="stylesheet" href="assets/refinements-1.4.css?v=1.9.0">
+    <script defer src="js/pwa-1.9.js?v=1.9.0"></script>
 </head>
 <body class="page-quran">
 <script>try{if(localStorage.getItem('rafeeq:theme')==='dark')document.body.classList.add('dark-mode');}catch(e){}</script>
@@ -844,15 +844,15 @@
 
 <div role="navigation" aria-label="أقسام التطبيق" class="bottom-nav-fixed">
     <div class="nav-inner">
-            <a href="index.html?v=1.8.4" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
-            <a href="quran.html?v=1.8.4" class="nav-item-bottom active" aria-current="page"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
-            <a href="azkar.html?v=1.8.4" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
-            <a href="prayer.html?v=1.8.4" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>مواقيت</span></a>
-            <a href="radio.html?v=1.8.4" class="nav-item-bottom"><i class="fas fa-radio" aria-hidden="true"></i><span>الراديو</span></a>
+            <a href="index.html?v=1.9.0" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+            <a href="quran.html?v=1.9.0" class="nav-item-bottom active" aria-current="page"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+            <a href="azkar.html?v=1.9.0" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+            <a href="prayer.html?v=1.9.0" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>مواقيت</span></a>
+            <a href="radio.html?v=1.9.0" class="nav-item-bottom"><i class="fas fa-radio" aria-hidden="true"></i><span>الراديو</span></a>
         </div>
 </div>
 
-<script src="js/reading-1.8.js?v=1.8.4"></script>
+<script src="js/reading-1.8.js?v=1.9.0"></script>
 <script>
     let fullQuranData = [];
     let currentMode = 'read'; 
@@ -1475,11 +1475,20 @@
     }
 
     function nearestAyahAtMiddle() {
-        if (!ayahEls.length) return 0;
         const viewer = document.getElementById('quranViewer');
         if (!viewer) return 0;
+        // الآية اللي تحت نص الشاشة بالظبط
+        const point = document.elementFromPoint(window.innerWidth / 2, window.innerHeight * 0.5);
+        if (point && point.closest) {
+            const hit = point.closest('[data-ayah]');
+            if (hit && hit.dataset.ayah) {
+                const n = parseInt(hit.dataset.ayah, 10);
+                if (n >= 1) return n;
+            }
+        }
+        if (!ayahEls.length) return 0;
         const base = viewer.getBoundingClientRect().top + window.scrollY;
-        const target = window.scrollY + window.innerHeight * 0.45 - base;
+        const target = window.scrollY + window.innerHeight * 0.5 - base;
         let lo = 0, hi = ayahEls.length - 1, best = 0;
         while (lo <= hi) {
             const mid = (lo + hi) >> 1;

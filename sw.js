@@ -1,15 +1,107 @@
-// One-time removal of the former offline worker. No registration, interception or caching here.
-self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', (event) => event.waitUntil((async () => {
-  const own = (await caches.keys()).filter(name => name.startsWith('rafiq-al-muslim-shell-'));
-  await Promise.all(own.map(name => caches.delete(name)));
-  await self.registration.unregister();
-  const oldTabs = await self.clients.matchAll({type:'window'});
-  await Promise.allSettled(oldTabs.map(tab => {
-    const url = new URL(tab.url);
-    if (!url.href.startsWith(self.registration.scope)) return;
-    // Force old tabs through the network once, without keeping a stale reload loop.
-    url.searchParams.set('v','1.8.4');
-    return tab.navigate(url.href);
-  }));
-})()));
+/* رفيق المسلم: عامل خدمة واحد يخزّن التطبيق مرة واحدة ويخدمه من المخزون.
+   لا تكرار: كل ملف يتخزن بنسخة واحدة، والبحث يستخدم نفس النسخة. */
+const VERSION = '1.9.0';
+const CACHE = 'rafeeq-' + VERSION;
+
+const CORE = [
+  './',
+  './index.html',
+  './quran.html',
+  './azkar.html',
+  './prayer.html',
+  './radio.html',
+  './assets/shell-1.2.css',
+  './assets/refinements-1.4.css',
+  './assets/fa/css/all.min.css',
+  './assets/fa/webfonts/fa-solid-900.woff2',
+  './assets/fa/webfonts/fa-regular-400.woff2',
+  './assets/fa/webfonts/fa-brands-400.woff2',
+  './assets/fonts/cairo-arabic.woff2',
+  './assets/fonts/cairo-latin.woff2',
+  './assets/fonts/amiri-quran-arabic.woff2',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-maskable-512.png',
+  './icons/apple-touch-icon.png',
+  './js/pwa-1.9.js',
+  './js/reading-1.8.js',
+  './js/prayer-calculator.js',
+  './js/prayer-1.3.js',
+  './js/qibla-1.9.js',
+  './quran.js',
+  './data/adhkar/index.json',
+  './data/adhkar/s-1.json',
+  './data/adhkar/s-2.json',
+  './data/adhkar/s-3.json',
+  './data/adhkar/s-4.json',
+  './data/adhkar/s-5.json',
+  './data/adhkar/s-6.json',
+  './data/adhkar/s-7.json',
+  './data/adhkar/s-8.json',
+  './data/adhkar/s-9.json',
+  './data/adhkar/s-10.json',
+  './data/adhkar/s-11.json',
+  './data/adhkar/s-12.json',
+  './data/adhkar/s-13.json',
+  './data/adhkar/s-14.json',
+  './data/adhkar/s-15.json',
+  './data/adhkar/s-16.json',
+  './data/adhkar/s-17.json',
+  './data/adhkar/s-18.json'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    // كل ملف لوحده: لو واحد فشل ما يوقفش الباقي.
+    await Promise.all(CORE.map((url) => cache.add(new Request(url, { cache: 'reload' })).catch(() => {})));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(names.filter((name) => name !== CACHE).map((name) => caches.delete(name)));
+    await self.clients.claim();
+  })());
+});
+
+function cacheKey(request) {
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return null;
+  const isPage = url.pathname.endsWith('/') || url.pathname.endsWith('.html');
+  if (isPage) {
+    url.search = '';
+  } else {
+    url.searchParams.delete('v');
+  }
+  url.hash = '';
+  return url.href;
+}
+
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const key = cacheKey(request);
+  if (!key) return; // الخدمات الخارجية (التلاوات والبث والبحث عن المدن) تفضل على الشبكة.
+
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const cached = await cache.match(key);
+    if (cached) return cached;
+    try {
+      const response = await fetch(request);
+      if (response && response.ok && response.type === 'basic') {
+        cache.put(key, response.clone());
+      }
+      return response;
+    } catch (error) {
+      if (request.mode === 'navigate') {
+        const home = await cache.match(new URL('./index.html', self.location).href);
+        if (home) return home;
+      }
+      return new Response('', { status: 504, statusText: 'offline' });
+    }
+  })());
+});
