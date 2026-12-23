@@ -1,0 +1,113 @@
+/* v2.0: الوضع الليلي لكل صفحات التطبيق */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg-color:#0E1512; --card-bg:#151E19; --text-dark:#E7EFE9; --text-muted:#9CB0A6;
+  --border-color:#25332C; --primary-light:#1C3A31; --bg:#0E1512; --white:#151E19;
+  background:#0E1512; color:#E7EFE9;
+}
+html[data-theme="dark"] body{background:#0E1512!important;color:#E7EFE9!important}
+html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] p,html[data-theme="dark"] span,html[data-theme="dark"] label,html[data-theme="dark"] small{color:inherit}
+
+/* الأسطح البيضاء */
+html[data-theme="dark"] .modern-card,
+html[data-theme="dark"] .main-card,
+html[data-theme="dark"] .player-card,
+html[data-theme="dark"] .zikr-card,
+html[data-theme="dark"] .shell-card,
+html[data-theme="dark"] .chapter-sheet,
+html[data-theme="dark"] .chapter-sheet-inner,
+html[data-theme="dark"] .home-shortcut-grid a,
+html[data-theme="dark"] .continue-card,
+html[data-theme="dark"] .date-badge,
+html[data-theme="dark"] .tab-btn,
+html[data-theme="dark"] .index-btn,
+html[data-theme="dark"] .chapter-item,
+html[data-theme="dark"] .prayer-item,
+html[data-theme="dark"] .city-panel,
+html[data-theme="dark"] .qibla-card{
+  background:#151E19!important;border-color:#25332C!important;color:#E7EFE9!important;box-shadow:none!important
+}
+html[data-theme="dark"] .verse-text,
+html[data-theme="dark"] .salawat-text,
+html[data-theme="dark"] .zikr-text,
+html[data-theme="dark"] .station-title{color:#E7EFE9!important}
+html[data-theme="dark"] .verse-ref,
+html[data-theme="dark"] .zikr-ref,
+html[data-theme="dark"] .continue-meta,
+html[data-theme="dark"] .status-text,
+html[data-theme="dark"] .times-note,
+html[data-theme="dark"] .location-text-wrapper{color:#9CB0A6!important}
+html[data-theme="dark"] .card-title,
+html[data-theme="dark"] .card-header,
+html[data-theme="dark"] .salawat-card .card-title{color:#BFE4D3!important}
+html[data-theme="dark"] .salawat-box{background:#1B2621!important;border-color:#2c3d34!important}
+html[data-theme="dark"] .zikr-fadl{background:#1B2621!important;border-color:#2c3d34!important;color:#CFE3D8!important}
+html[data-theme="dark"] .zikr-fadl *{color:#CFE3D8!important}
+html[data-theme="dark"] .count-badge{background:#1C3A31!important;border-color:#2b4a3f!important;color:#BFE4D3!important}
+html[data-theme="dark"] .copy-btn{background:#1B2621!important;border-color:#2c3d34!important;color:#9CB0A6!important}
+
+/* الحقول */
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .search-box input,
+html[data-theme="dark"] .chapter-sheet-search input{background:#1B2621!important;border-color:#2c3d34!important;color:#E7EFE9!important}
+html[data-theme="dark"] input::placeholder{color:#8FA79C!important}
+html[data-theme="dark"] .search-box i{color:#9fd0b9!important}
+
+/* شريط التنقل */
+html[data-theme="dark"] .bottom-nav,
+html[data-theme="dark"] .bottom-nav-fixed{background:rgba(13,19,16,.97)!important;border-color:#1f2b25!important;box-shadow:0 -6px 24px #00000059!important}
+html[data-theme="dark"] .nav-item,
+html[data-theme="dark"] .nav-item-bottom{color:#9CB0A6!important}
+html[data-theme="dark"] .nav-item.active,
+html[data-theme="dark"] .nav-item-bottom.active{color:#8ED0B4!important}
+
+/* صفحة الأذكار */
+html[data-theme="dark"] .header-section{background:linear-gradient(132deg,#07332b,#0a5344)!important;box-shadow:0 10px 25px #00000040!important}
+html[data-theme="dark"] .tab-btn.active{background:#255443!important;border-color:#2f6b52!important;color:#FFFDF6!important}
+html[data-theme="dark"] .chapter-sec{color:#8ED0B4!important}
+html[data-theme="dark"] .chapter-item span{color:#B9A87F!important}
+html[data-theme="dark"] .chapter-sheet-head,
+html[data-theme="dark"] .chapter-sheet{background:#121A16!important}
+html[data-theme="dark"] .chapter-sheet-close{background:#1F2B25!important;color:#DCE8E1!important}
+html[data-theme="dark"] .progress-wrapper,
+html[data-theme="dark"] .progress-bar{background:#1B2621!important}
+html[data-theme="dark"] .progress-text{color:#CFE3D8!important}
+
+/* صفحة المواقيت */
+html[data-theme="dark"] .luxury-bar{background:linear-gradient(132deg,#07332b,#0a5344)!important}
+html[data-theme="dark"] .prayer-time{color:#BFE4D3!important}
+html[data-theme="dark"] .prayer-name-group,
+html[data-theme="dark"] .next-prayer-name{color:#E7EFE9!important}
+html[data-theme="dark"] .next-prayer-label,
+html[data-theme="dark"] .countdown-label{color:#9CB0A6!important}
+html[data-theme="dark"] .countdown{color:#DCC078!important}
+html[data-theme="dark"] .prayer-focus{background:#1B2621!important;border-color:#2c3d34!important}
+
+/* الراديو */
+html[data-theme="dark"] .luxury-header{background:linear-gradient(132deg,#07332b,#0a5344)!important}
+html[data-theme="dark"] .station-icon{background:#1C3A31!important;border-color:#2b4a3f!important}
+html[data-theme="dark"] .play-btn{box-shadow:0 10px 26px #00000059!important}
+
+/* التسبيح */
+html[data-theme="dark"] .tasbih-page{background:#0E1512!important;color:#E7EFE9!important}
+html[data-theme="dark"] .tasbih-targets button{background:#1B2621!important;border-color:#2c3d34!important;color:#DCE8E1!important}
+html[data-theme="dark"] .tasbih-targets button.active{background:#255443!important;border-color:#2f6b52!important;color:#FFFDF6!important}
+html[data-theme="dark"] .tasbih-tap{background:conic-gradient(#3f8f6c calc(var(--p,0) * 1%), #1F2B25 0)!important}
+html[data-theme="dark"] .tasbih-tap::after{background:radial-gradient(circle at 50% 40%,#18211C,#121A16)!important;border-color:#26332c!important;box-shadow:none!important}
+html[data-theme="dark"] .tasbih-count{color:#8ED0B4!important}
+html[data-theme="dark"] .tasbih-sub,
+html[data-theme="dark"] .tasbih-note{color:#CFE3D8!important}
+html[data-theme="dark"] .tasbih-foot,
+html[data-theme="dark"] .tasbih-foot button{color:#DCE8E1!important}
+html[data-theme="dark"] .tasbih-foot button{background:#1B2621!important;border-color:#2c3d34!important}
+
+/* القبلة */
+html[data-theme="dark"] .qibla-dial{background:radial-gradient(circle at 50% 45%,#1B2621,#121A16 70%)!important;border-color:#26332c!important;box-shadow:inset 0 0 0 8px #131C17,0 6px 18px #00000059!important}
+html[data-theme="dark"] .qibla-rose span{color:#9CB0A6!important}
+html[data-theme="dark"] .qibla-rose::before{border-color:#2b4a3f!important}
+html[data-theme="dark"] .qibla-center{background:#151E19!important;border-color:#2b4a3f!important;color:#8ED0B4!important}
+html[data-theme="dark"] .qibla-bearing{color:#DCE8E1!important}
+html[data-theme="dark"] .qibla-hint{color:#9CB0A6!important}
+html[data-theme="dark"] .calib-text{color:#CFE3D8!important}

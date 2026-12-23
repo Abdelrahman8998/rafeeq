@@ -6,6 +6,7 @@
     <title>رفيق المسلم</title>
 
 
+    <script>try{if(localStorage.getItem('rafeeq.theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
     <style>
         :root {
             --primary: #0A6C58;
@@ -366,41 +367,18 @@
         .continue-meta{font-size:.76rem;font-weight:600;color:#4a6357}
         .continue-arrow{color:#0a6c58;font-size:.9rem}
         /* v1.9: التسبيح */
-        .tasbih-card{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:13px 15px;margin-block-end:13px;border:1px solid #d8e6dc;border-radius:19px;background:linear-gradient(135deg,#f4faf6,#eef6ef);color:#14483b;font-family:Cairo,sans-serif;cursor:pointer;box-shadow:0 3px 12px #143c2810}
-        .tasbih-card:active{transform:scale(.99)}
-        .tasbih-icon{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:13px;background:#255443;color:#f5e6b8;font-size:1rem}
-        .tasbih-body{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
-        .tasbih-label{font-size:.71rem;font-weight:800;color:#0a6c58}
-        .tasbih-title{font-size:1rem;font-weight:850;color:#123f34}
-        .tasbih-meta{font-size:.76rem;font-weight:600;color:#4a6357}
-        .tasbih-arrow{color:#0a6c58;font-size:.9rem}
-        .tasbih-screen{inline-size:100%;max-inline-size:520px;max-block-size:100dvh;block-size:100dvh;border:0;background:#f7faf6;color:#1e332a;padding:0;margin:auto}
-        .tasbih-screen::backdrop{background:#0d1f18cc}
-        .tasbih-inner{display:flex;flex-direction:column;align-items:center;gap:14px;block-size:100%;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(22px + env(safe-area-inset-bottom,0px))}
-        .tasbih-head{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px}
-        .tasbih-head h2{margin:0;font:850 1.1rem Cairo,sans-serif;color:#124e3e}
-        .tasbih-close{width:44px;height:44px;border:0;border-radius:13px;background:#e9f1ec;color:#1f3f35;font-size:1.15rem;cursor:pointer;display:grid;place-items:center}
-        .tasbih-targets{display:flex;gap:8px}
-        .tasbih-targets button{min-height:44px;padding:0 16px;border:1px solid #cfe0d6;border-radius:11px;background:#fff;color:#2f4f43;font:800 .85rem Cairo,sans-serif;cursor:pointer}
-        .tasbih-targets button.active{background:#255443;border-color:#255443;color:#fffdf6}
-        .tasbih-tap{position:relative;width:min(290px,78vw);aspect-ratio:1;border:0;border-radius:50%;background:conic-gradient(#2f6b52 calc(var(--p,0) * 1%), #e2ebe3 0);display:grid;place-items:center;cursor:pointer;transition:transform .12s ease;margin-block:auto}
-        .tasbih-tap:active{transform:scale(.97)}
-        .tasbih-tap::after{content:'';position:absolute;inset:11px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#ffffff,#f1f7f2);border:1px solid #dbe8e0;box-shadow:inset 0 3px 12px #163c290f}
-        .tasbih-count{position:relative;z-index:1;font:900 3.6rem Cairo,sans-serif;color:#0d5f4a;line-height:1}
-        .tasbih-sub{position:relative;z-index:1;font:800 .84rem Cairo,sans-serif;color:#3f6155;margin-block-start:4px}
-        .tasbih-stack{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
-        .tasbih-foot{display:flex;align-items:center;gap:12px;margin-block-start:auto;font:700 .82rem Cairo,sans-serif;color:#3d5b4f}
-        .tasbih-foot button{min-height:44px;padding:0 18px;border:1px solid #d3e2d8;border-radius:12px;background:#fff;color:#255443;font:800 .82rem Cairo,sans-serif;cursor:pointer}
-        .tasbih-note{font:700 .82rem Cairo,sans-serif;color:#2f4f45;text-align:center;line-height:1.7;margin:0}
     </style>
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/all.min.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=1.9.4">
-    <script defer src="js/pwa-1.9.js?v=1.9.4"></script>
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=2.0.0">
+    <script defer src="js/pwa-1.9.js?v=2.0.0"></script>
+    <link rel="stylesheet" href="assets/app-2.0.css?v=2.0.0">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=2.0.0">
 </head>
 <body class="page-home">
 
+<button type="button" class="theme-toggle" onclick="rafeeqToggleTheme()" aria-label="الوضع الليلي" aria-pressed="false"><i class="fas fa-moon"></i></button>
 <div id="mainContainer">
     <!-- الهيدر الاحترافي -->
     <header class="app-header">
@@ -418,7 +396,7 @@
 
     <!-- المحتوى -->
     <main class="main-content">
-        <a href="quran.html?v=1.9.4" id="continueCard" class="continue-card" hidden>
+        <a href="quran.html?v=2.0.0" id="continueCard" class="continue-card" hidden>
             <span class="continue-icon"><i class="fas fa-bookmark"></i></span>
             <span class="continue-body">
                 <span class="continue-label">كمّل قراءة</span>
@@ -458,64 +436,34 @@
             </div>
         </div>
         <!-- التسبيح -->
-        <button type="button" class="tasbih-card" id="tasbihCard" onclick="openTasbih()">
-            <span class="tasbih-icon"><i class="fas fa-circle-nodes" aria-hidden="true"></i></span>
-            <span class="tasbih-body">
-                <span class="tasbih-label">التسبيح</span>
-                <span class="tasbih-title">عدّاد التسبيح</span>
-                <span class="tasbih-meta" id="tasbihCardMeta">٠ من ٣٣</span>
-            </span>
-            <i class="fas fa-arrow-left tasbih-arrow" aria-hidden="true"></i>
-        </button>
+        
 
         <section class="home-shortcuts" aria-labelledby="shortcuts-title">
             <h2 id="shortcuts-title">عباداتك اليومية</h2>
             <div class="home-shortcut-grid">
-                <a href="quran.html?v=1.9.4"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
-                <a href="prayer.html?v=1.9.4"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
-                <a href="azkar.html?v=1.9.4"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+                <a href="quran.html?v=2.0.0"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+                <a href="prayer.html?v=2.0.0"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
+                <a href="azkar.html?v=2.0.0"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+                <a href="radio.html?v=2.0.0"><i class="fas fa-radio" aria-hidden="true"></i><span>الراديو</span></a>
             </div>
         </section>
     </main>
 </div>
 
-<dialog class="tasbih-screen" id="tasbihDialog" aria-labelledby="tasbihTitle">
-    <div class="tasbih-inner">
-        <header class="tasbih-head">
-            <h2 id="tasbihTitle">التسبيح</h2>
-            <button type="button" class="tasbih-close" onclick="closeTasbih()" aria-label="إغلاق"><i class="fas fa-xmark"></i></button>
-        </header>
-        <div class="tasbih-targets" role="group" aria-label="عدد التسبيح في الجولة">
-            <button type="button" data-target="33">٣٣</button>
-            <button type="button" data-target="100">١٠٠</button>
-            <button type="button" data-target="1000">١٠٠٠</button>
-        </div>
-        <button type="button" class="tasbih-tap" id="tasbihTap" aria-label="اضغط للتسبيح">
-            <span class="tasbih-stack">
-                <span class="tasbih-count" id="tasbihCount">٠</span>
-                <span class="tasbih-sub" id="tasbihSub">من ٣٣</span>
-            </span>
-        </button>
-        <p class="tasbih-note">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
-        <div class="tasbih-foot">
-            <span id="tasbihRounds">الجولات: ٠</span>
-            <button type="button" id="tasbihReset">تصفير</button>
-        </div>
-    </div>
-</dialog>
+
 
 <!-- شريط التنقل السفلي -->
 <nav aria-label="أقسام التطبيق" class="bottom-nav" id="bottomNavBar">
     <div class="nav-container">
-            <a href="index.html?v=1.9.4" class="nav-item active" aria-current="page"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
-            <a href="quran.html?v=1.9.4" class="nav-item"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
-            <a href="azkar.html?v=1.9.4" class="nav-item"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
-            <a href="prayer.html?v=1.9.4" class="nav-item"><i class="fas fa-clock" aria-hidden="true"></i><span>مواقيت</span></a>
-            <a href="radio.html?v=1.9.4" class="nav-item"><i class="fas fa-radio" aria-hidden="true"></i><span>الراديو</span></a>
-        </div>
+        <a href="index.html?v=2.0.0" class="nav-item active" aria-current="page><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+        <a href="quran.html?v=2.0.0" class="nav-item"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+        <a href="azkar.html?v=2.0.0" class="nav-item"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+        <a href="prayer.html?v=2.0.0" class="nav-item"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
+        <a href="more.html?v=2.0.0" class="nav-item"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
+    </div>
 </nav>
 
-<script src="js/reading-1.8.js?v=1.9.4"></script>
+<script src="js/reading-1.8.js?v=2.0.0"></script>
 <script>
     const versesLibrary = [
         { text: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", ref: "البقرة · 201" },
@@ -597,92 +545,18 @@
         if (!last) { card.hidden = true; return; }
         document.getElementById('continueTitle').textContent = 'سورة ' + window.RafeeqReading.name(last.s);
         document.getElementById('continueMeta').textContent = 'وقفت عند الآية ' + toArabicNum(last.a) + ' — تابع من حيث توقفت';
-        card.href = 'quran.html?v=1.9.4&surah=' + last.s + '&ayah=' + last.a;
+        card.href = 'quran.html?v=2.0.0&surah=' + last.s + '&ayah=' + last.a;
         card.hidden = false;
     }
 
     initVerse();
     initDates();
     initContinueCard();
-    /* ===== v1.9: عدّاد التسبيح ===== */
-    const TASBIH_KEY = 'rafeeq.tasbih';
-    const tasbih = { count: 0, target: 33, rounds: 0 };
-
-    function tasbihLoad() {
-        let saved = null;
-        try { saved = JSON.parse(localStorage.getItem(TASBIH_KEY)); } catch (e) {}
-        if (saved && Number.isInteger(saved.count) && saved.count >= 0) tasbih.count = saved.count;
-        if (saved && [33, 100, 1000].indexOf(saved.target) !== -1) tasbih.target = saved.target;
-        if (saved && Number.isInteger(saved.rounds) && saved.rounds >= 0) tasbih.rounds = saved.rounds;
-    }
-
-    function tasbihSave() {
-        try { localStorage.setItem(TASBIH_KEY, JSON.stringify(tasbih)); } catch (e) {}
-    }
-
-    function tasbihPaint() {
-        const tap = document.getElementById('tasbihTap');
-        const percent = tasbih.target ? Math.min(100, Math.round(100 * tasbih.count / tasbih.target)) : 0;
-        tap.style.setProperty('--p', String(percent));
-        document.getElementById('tasbihCount').textContent = toArabicNum(tasbih.count);
-        document.getElementById('tasbihSub').textContent = 'من ' + toArabicNum(tasbih.target);
-        document.getElementById('tasbihRounds').textContent = 'الجولات: ' + toArabicNum(tasbih.rounds);
-        document.getElementById('tasbihCardMeta').textContent = toArabicNum(tasbih.count) + ' من ' + toArabicNum(tasbih.target) + (tasbih.rounds ? ' • ' + toArabicNum(tasbih.rounds) + ' جولة' : '');
-        Array.prototype.forEach.call(document.querySelectorAll('.tasbih-targets button'), function (button) {
-            button.classList.toggle('active', Number(button.dataset.target) === tasbih.target);
-        });
-    }
-
-    function tasbihTap() {
-        tasbih.count += 1;
-        if (tasbih.count >= tasbih.target) {
-            tasbih.rounds += 1;
-            tasbih.count = 0;
-            if (navigator.vibrate) { try { navigator.vibrate([45, 60, 45]); } catch (e) {} }
-        } else if (navigator.vibrate) {
-            try { navigator.vibrate(14); } catch (e) {}
-        }
-        tasbihSave();
-        tasbihPaint();
-    }
-
-    function openTasbih() {
-        tasbihLoad();
-        tasbihPaint();
-        const dialog = document.getElementById('tasbihDialog');
-        if (typeof dialog.showModal === 'function') dialog.showModal();
-        else dialog.setAttribute('open', '');
-    }
-
-    function closeTasbih() {
-        const dialog = document.getElementById('tasbihDialog');
-        if (typeof dialog.close === 'function') dialog.close();
-        else dialog.removeAttribute('open');
-    }
-
-    function initTasbih() {
-        tasbihLoad();
-        tasbihPaint();
-        document.getElementById('tasbihTap').addEventListener('click', tasbihTap);
-        document.getElementById('tasbihReset').addEventListener('click', function () {
-            tasbih.count = 0;
-            tasbihSave();
-            tasbihPaint();
-        });
-        Array.prototype.forEach.call(document.querySelectorAll('.tasbih-targets button'), function (button) {
-            button.addEventListener('click', function () {
-                tasbih.target = Number(button.dataset.target);
-                if (tasbih.count > tasbih.target) tasbih.count = 0;
-                tasbihSave();
-                tasbihPaint();
-            });
-        });
-    }
-
-    initTasbih();
+    
 
     window.addEventListener('pageshow', initContinueCard);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) initContinueCard(); });
 </script>
+<script src="js/theme-2.0.js?v=2.0.0"></script>
 </body>
 </html>

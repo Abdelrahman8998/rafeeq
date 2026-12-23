@@ -1,6 +1,6 @@
 /* رفيق المسلم: عامل خدمة واحد يخزّن التطبيق مرة واحدة ويخدمه من المخزون.
    لا تكرار: كل ملف يتخزن بنسخة واحدة، والبحث يستخدم نفس النسخة. */
-const VERSION = '1.9.4';
+const VERSION = '2.0.0';
 const CACHE = 'rafeeq-' + VERSION;
 
 const CORE = [
@@ -10,8 +10,13 @@ const CORE = [
   './azkar.html',
   './prayer.html',
   './radio.html',
+  './qibla.html',
+  './tasbih.html',
+  './more.html',
   './assets/shell-1.2.css',
   './assets/refinements-1.4.css',
+  './assets/app-2.0.css',
+  './assets/dark-2.0.css',
   './assets/fa/css/all.min.css',
   './assets/fa/webfonts/fa-solid-900.woff2',
   './assets/fa/webfonts/fa-regular-400.woff2',
@@ -28,6 +33,8 @@ const CORE = [
   './js/prayer-calculator.js',
   './js/prayer-1.3.js',
   './js/qibla-1.9.js',
+  './js/theme-2.0.js',
+  './js/tasbih-2.0.js',
   './quran.js',
   './data/adhkar/index.json',
   './data/adhkar/s-1.json',
