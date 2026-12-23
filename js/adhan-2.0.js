@@ -9,12 +9,16 @@
   const STORE = 'rafiq.adhan';
   const PLAYED = 'rafiq.adhan.played';
   const TRACKS = [
-    {id:'azan1', name:'أذان ١', dur:'٢:١٣', file:'audio/adhan/azan1.mp3'},
-    {id:'azan2', name:'أذان ٢', dur:'٣:١٦', file:'audio/adhan/azan2.mp3'},
-    {id:'azan3', name:'أذان ٣', dur:'٣:٢٧', file:'audio/adhan/azan3.mp3'},
-    {id:'azan4', name:'أذان ٤', dur:'١:٥٩', file:'audio/adhan/azan4.mp3'},
-    {id:'azan5', name:'أذان ٥', dur:'٢:٥٣', file:'audio/adhan/azan5.mp3'},
-    {id:'azan6', name:'أذان ٦', dur:'٤:٤٢', file:'audio/adhan/azan6.mp3'}
+    {id:'azan1', name:'الشيخ علي ملا — الفجر، الحرم المكي', dur:'٤:٠٢', file:'audio/adhan/azan1.mp3'},
+    {id:'azan2', name:'الشيخ يونس خوجة — الظهر، الحرم المكي', dur:'٣:١٣', file:'audio/adhan/azan2.mp3'},
+    {id:'azan3', name:'الشيخ يونس خوجة — العصر، الحرم المكي', dur:'٤:٢٣', file:'audio/adhan/azan3.mp3'},
+    {id:'azan4', name:'الشيخ نايف — العشاء، الحرم المكي', dur:'٣:٤٣', file:'audio/adhan/azan4.mp3'},
+    {id:'azan5', name:'الشيخ الدغيري — العصر، الحرم المكي', dur:'٢:٤٥', file:'audio/adhan/azan5.mp3'},
+    {id:'azan6', name:'الشيخ الصريحي — العصر، المسجد النبوي', dur:'٣:٢٩', file:'audio/adhan/azan6.mp3'},
+    {id:'azan7', name:'الشيخ الصريحي — الفجر، المسجد النبوي', dur:'٦:٠٥', file:'audio/adhan/azan7.mp3'},
+    {id:'azan8', name:'الشيخ سنبل — الفجر، المسجد النبوي', dur:'٥:٠٣', file:'audio/adhan/azan8.mp3'},
+    {id:'azan9', name:'الشيخ بصنوي — العصر', dur:'٣:١٨', file:'audio/adhan/azan9.mp3'},
+    {id:'azan10', name:'الشيخ سعيد — الظهر', dur:'٤:٠٠', file:'audio/adhan/azan10.mp3'}
   ];
   const NAMES = {fajr:'الفجر', dhuhr:'الظهر', asr:'العصر', maghrib:'المغرب', isha:'العشاء'};
 
