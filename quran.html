@@ -7,7 +7,7 @@
 
 
     <!-- إضافة خاصية defer تمنع تجميد المتصفح أثناء تحميل البيانات الضخمة -->
-    <script src="quran.js?v=1.8.1" defer></script>
+    <script src="quran.js?v=1.8.2" defer></script>
     <style>
         :root {
             --primary: #0A6C58;
@@ -574,6 +574,7 @@
         .continue-meta{font-size:.77rem;font-weight:600;color:#4a6357}
         .continue-arrow{color:#0a6c58;font-size:.9rem}
         .read-mark{color:#0a6c58;font-weight:800;white-space:nowrap}
+        .read-mark[hidden]{display:none}
         .read-mark i{font-size:.66rem;margin-inline-end:2px}
         .search-results{display:flex;flex-direction:column;gap:9px;margin-block-end:18px}
         .search-results[hidden]{display:none}
@@ -665,8 +666,8 @@
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/all.min.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=1.8.1">
-    <link rel="stylesheet" href="assets/refinements-1.4.css?v=1.8.1">
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=1.8.2">
+    <link rel="stylesheet" href="assets/refinements-1.4.css?v=1.8.2">
     <script defer src="js/cleanup-1.2.js"></script>
 </head>
 <body class="page-quran">
@@ -843,15 +844,15 @@
 
 <div role="navigation" aria-label="أقسام التطبيق" class="bottom-nav-fixed">
     <div class="nav-inner">
-            <a href="index.html?v=1.8.1" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
-            <a href="quran.html?v=1.8.1" class="nav-item-bottom active" aria-current="page"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
-            <a href="azkar.html?v=1.8.1" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
-            <a href="prayer.html?v=1.8.1" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>مواقيت</span></a>
-            <a href="radio.html?v=1.8.1" class="nav-item-bottom"><i class="fas fa-radio" aria-hidden="true"></i><span>الراديو</span></a>
+            <a href="index.html?v=1.8.2" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+            <a href="quran.html?v=1.8.2" class="nav-item-bottom active" aria-current="page"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+            <a href="azkar.html?v=1.8.2" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+            <a href="prayer.html?v=1.8.2" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>مواقيت</span></a>
+            <a href="radio.html?v=1.8.2" class="nav-item-bottom"><i class="fas fa-radio" aria-hidden="true"></i><span>الراديو</span></a>
         </div>
 </div>
 
-<script src="js/reading-1.8.js?v=1.8.1"></script>
+<script src="js/reading-1.8.js?v=1.8.2"></script>
 <script>
     let fullQuranData = [];
     let currentMode = 'read'; 
@@ -1005,12 +1006,13 @@
             card.className = 'surah-card fade-up';
             card.style.animationDelay = `${Math.min(index * 0.03, 0.4)}s`; 
             card.onclick = () => openSurah(surah);
+            card.dataset.surah = String(surah.number);
             const mark = (window.RafeeqReading && window.RafeeqReading.forSurah(surah.number)) || 0;
             card.innerHTML = `
                 <div class="surah-info">
                     <h2>سورة ${surah.name.replace('سُورَةُ ', '')}</h2>
                     <div class="surah-meta">
-                        <span>${type}</span> • <span>${ayahCount} آية</span>${mark ? ` • <span class="read-mark"><i class="fas fa-bookmark"></i> وقفت عند ${toArabicNum(mark)}</span>` : ''}
+                        <span>${type}</span> • <span>${ayahCount} آية</span><span class="read-mark"${mark ? '' : ' hidden'}><span class="sep"> • </span><i class="fas fa-bookmark"></i> وقفت عند <span class="read-num">${mark ? toArabicNum(mark) : ''}</span></span>
                     </div>
                 </div>
                 <div class="surah-number">${toArabicNum(surah.number)}</div>
@@ -1166,6 +1168,7 @@
         document.getElementById('quranViewer').style.display = 'none';
         document.getElementById('surahGrid').style.display = 'grid';
         updateResumeBanner(false);
+        updateSurahCardMark(currentSurahNumber);
         refreshContinueCard();
         window.scrollTo(0, savedScrollPosition);
     }
@@ -1408,6 +1411,17 @@
         return surah ? surah.ayahs.length : 0;
     }
 
+    function updateSurahCardMark(surahNumber) {
+        const card = document.querySelector('#surahGrid .surah-card[data-surah="' + surahNumber + '"]');
+        if (!card) return;
+        const badge = card.querySelector('.read-mark');
+        if (!badge) return;
+        const mark = window.RafeeqReading ? window.RafeeqReading.forSurah(surahNumber) : 0;
+        const num = badge.querySelector('.read-num');
+        if (num) num.textContent = mark ? toArabicNum(mark) : '';
+        badge.hidden = !mark;
+    }
+
     function refreshContinueCard() {
         const card = document.getElementById('continueCard');
         if (!card) return;
@@ -1456,6 +1470,7 @@
         const n = parseInt(numberInSurah, 10);
         if (!(n >= 1)) return;
         window.RafeeqReading.set(currentSurahNumber, n);
+        updateSurahCardMark(currentSurahNumber);
         refreshContinueCard();
     }
 
