@@ -122,3 +122,17 @@ html[data-theme="dark"] .more-arrow{color:#8ED0B4!important}
 html[data-theme="dark"] .settings-row{border-color:#25332C!important}
 html[data-theme="dark"] .switch-track{background:#2c3d34!important}
 html[data-theme="dark"] .switch-track.on{background:#2f6b52!important}
+
+/* الأذكار: توافق الوضع الليلي مع لوحة الموقع الخضراء */
+html[data-theme="dark"] .page-azkar .adhkar-title,
+html[data-theme="dark"] .page-azkar .adhkar-title i{color:#E7EFE9!important}
+html[data-theme="dark"] .page-azkar .progress-summary{color:#B7C9BF!important}
+html[data-theme="dark"] .page-azkar .tabs-container{background:#0F2A23!important;border-color:#1F3B32!important}
+html[data-theme="dark"] .page-azkar .tab-btn{background:#151E19!important;border-color:#25332C!important;color:#DCE8E1!important}
+html[data-theme="dark"] .page-azkar #adhkar-progress,
+html[data-theme="dark"] .page-azkar #adhkar-progress::-webkit-progress-bar{background:#1B2621!important;border-color:#1B2621!important}
+html[data-theme="dark"] .page-azkar #adhkar-progress::-webkit-progress-value{background:#4FB08F!important}
+html[data-theme="dark"] .page-azkar #adhkar-progress::-moz-progress-bar{background:#4FB08F!important}
+html[data-theme="dark"] .page-azkar .zikr-card.completed{background:#17251F!important;border-color:#2C4438!important}
+html[data-theme="dark"] .page-azkar .dhikr-count{background:#17251F!important;border-color:#2C4438!important;color:#CFE3D8!important}
+html[data-theme="dark"] .page-azkar .dhikr-count b{background:#4FB08F!important;color:#08201A!important}
