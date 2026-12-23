@@ -111,3 +111,14 @@ html[data-theme="dark"] .qibla-center{background:#151E19!important;border-color:
 html[data-theme="dark"] .qibla-bearing{color:#DCE8E1!important}
 html[data-theme="dark"] .qibla-hint{color:#9CB0A6!important}
 html[data-theme="dark"] .calib-text{color:#CFE3D8!important}
+
+/* صفحة المزيد والإعدادات */
+html[data-theme="dark"] .more-card,
+html[data-theme="dark"] .settings-card{background:linear-gradient(135deg,#151E19,#121A16)!important;border-color:#25332C!important;color:#E7EFE9!important}
+html[data-theme="dark"] .more-title{color:#BFE4D3!important}
+html[data-theme="dark"] .more-desc,
+html[data-theme="dark"] .more-note{color:#9CB0A6!important}
+html[data-theme="dark"] .more-arrow{color:#8ED0B4!important}
+html[data-theme="dark"] .settings-row{border-color:#25332C!important}
+html[data-theme="dark"] .switch-track{background:#2c3d34!important}
+html[data-theme="dark"] .switch-track.on{background:#2f6b52!important}

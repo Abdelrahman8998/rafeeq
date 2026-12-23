@@ -8,10 +8,10 @@
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/all.min.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=2.0.0">
-    <link rel="stylesheet" href="assets/app-2.0.css?v=2.0.0">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=2.0.0">
-    <script defer src="js/pwa-1.9.js?v=2.0.0"></script>
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=2.0.1">
+    <link rel="stylesheet" href="assets/app-2.0.css?v=2.0.1">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=2.0.1">
+    <script defer src="js/pwa-1.9.js?v=2.0.1"></script>
     <style>
         *{box-sizing:border-box}
         body{margin:0;font-family:Cairo,sans-serif;background:#f5f8f6;color:#1e332a;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
@@ -27,6 +27,14 @@
         .more-title{font:850 1.02rem Cairo,sans-serif;color:#123f34}
         .more-desc{font:600 .78rem Cairo,sans-serif;color:#4a6357;line-height:1.6}
         .more-arrow{color:#0a6c58;font-size:.9rem}
+        .settings-card{margin-block-start:18px;padding:6px 16px;border:1px solid #d8e6dc;border-radius:19px;background:#fff;box-shadow:0 3px 12px #143c2810}
+        .settings-card h2{margin:12px 0 4px;font:850 .95rem Cairo,sans-serif;color:#123f34}
+        .settings-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;border:0;border-top:1px solid #e8f0ea;background:transparent;color:#14483b;font:800 .92rem Cairo,sans-serif;cursor:pointer;padding:0}
+        .settings-label{display:flex;align-items:center;gap:9px}
+        .switch-track{position:relative;width:48px;height:28px;border-radius:999px;background:#d7e4dc;transition:background .18s ease;flex:none}
+        .switch-track.on{background:#255443}
+        .switch-knob{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .18s ease;box-shadow:0 1px 3px #00000033}
+        .switch-track.on .switch-knob{transform:translateX(20px)}
         .more-note{margin:16px 2px 0;font:600 .76rem Cairo,sans-serif;color:#5d7a6d;text-align:center;line-height:1.8}
         @media (min-width:760px){.more-grid{grid-template-columns:1fr 1fr}.more-card{min-height:92px}}
     </style>
@@ -42,7 +50,7 @@
 
 <main class="page-wrap">
     <div class="more-grid">
-        <a class="more-card" href="qibla.html?v=2.0.0">
+        <a class="more-card" href="qibla.html?v=2.0.1">
             <span class="more-icon"><i class="fas fa-compass" aria-hidden="true"></i></span>
             <span class="more-body">
                 <span class="more-title">القبلة</span>
@@ -50,7 +58,7 @@
             </span>
             <i class="fas fa-arrow-left more-arrow" aria-hidden="true"></i>
         </a>
-        <a class="more-card" href="tasbih.html?v=2.0.0">
+        <a class="more-card" href="tasbih.html?v=2.0.1">
             <span class="more-icon"><i class="fas fa-circle-nodes" aria-hidden="true"></i></span>
             <span class="more-body">
                 <span class="more-title">التسبيح</span>
@@ -58,7 +66,7 @@
             </span>
             <i class="fas fa-arrow-left more-arrow" aria-hidden="true"></i>
         </a>
-        <a class="more-card" href="radio.html?v=2.0.0">
+        <a class="more-card" href="radio.html?v=2.0.1">
             <span class="more-icon"><i class="fas fa-radio" aria-hidden="true"></i></span>
             <span class="more-body">
                 <span class="more-title">الراديو</span>
@@ -67,19 +75,37 @@
             <i class="fas fa-arrow-left more-arrow" aria-hidden="true"></i>
         </a>
     </div>
+    <section class="settings-card" aria-labelledby="settings-title">
+        <h2 id="settings-title">الإعدادات</h2>
+        <button type="button" class="settings-row" id="themeRow" onclick="rafeeqToggleTheme(); syncThemeRow();" aria-pressed="false">
+            <span class="settings-label"><i class="fas fa-circle-half-stroke" aria-hidden="true"></i> الوضع الليلي</span>
+            <span class="switch-track" id="themeSwitch" aria-hidden="true"><span class="switch-knob"></span></span>
+        </button>
+    </section>
     <p class="more-note">كل قسم بيفتح في شاشته لوحده.</p>
 </main>
 
 <nav aria-label="أقسام التطبيق" class="bottom-nav-fixed">
     <div class="nav-inner">
-        <a href="index.html?v=2.0.0" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
-        <a href="quran.html?v=2.0.0" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
-        <a href="azkar.html?v=2.0.0" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
-        <a href="prayer.html?v=2.0.0" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
-        <a href="more.html?v=2.0.0" class="nav-item-bottom active" aria-current="page"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
+        <a href="index.html?v=2.0.1" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+        <a href="quran.html?v=2.0.1" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+        <a href="azkar.html?v=2.0.1" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+        <a href="prayer.html?v=2.0.1" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
+        <a href="more.html?v=2.0.1" class="nav-item-bottom active" aria-current="page"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
     </div>
 </nav>
 
-<script src="js/theme-2.0.js?v=2.0.0"></script>
+<script src="js/theme-2.0.js?v=2.0.1"></script>
+<script>
+    function syncThemeRow() {
+        var on = document.documentElement.getAttribute('data-theme') === 'dark';
+        var t = document.getElementById('themeSwitch');
+        var r = document.getElementById('themeRow');
+        if (t) t.classList.toggle('on', on);
+        if (r) r.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    document.addEventListener('DOMContentLoaded', syncThemeRow);
+    syncThemeRow();
+</script>
 </body>
 </html>
