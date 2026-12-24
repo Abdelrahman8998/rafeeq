@@ -9,13 +9,11 @@
   const STORE = 'rafiq.adhan';
   const PLAYED = 'rafiq.adhan.played';
   const TRACKS = [
-    {id:'minshawi', name:'الشيخ محمد صديق المنشاوي', dur:'٣:١٠', file:'audio/adhan/adhan-minshawi.mp3'},
-    {id:'ismail', name:'الشيخ مصطفى إسماعيل', dur:'٦:٠٠', file:'audio/adhan/adhan-ismail.mp3'},
-    {id:'basit', name:'الشيخ عبد الباسط عبد الصمد', dur:'٦:٠٠', file:'audio/adhan/adhan-basit.mp3'},
-    {id:'toubar', name:'الشيخ نصر الدين طوبار', dur:'٤:٤٧', file:'audio/adhan/adhan-toubar.mp3'},
-    {id:'naqshabandy', name:'الشيخ سيد النقشبندي', dur:'٢:٤٩', file:'audio/adhan/adhan-naqshabandy.mp3'},
-    {id:'mulla', name:'الشيخ علي أحمد ملا — الحرم المكي', dur:'٤:٠٢', file:'audio/adhan/adhan-mulla.mp3'},
-    {id:'afasy', name:'الشيخ مشاري راشد العفاسي', dur:'٥:٠٥', file:'audio/adhan/adhan-afasy.mp3'}
+    {id:'minshawi', name:'الشيخ محمد صديق المنشاوي', dur:'٣:٠٩', file:'audio/adhan/adhan-minshawi.mp3'},
+    {id:'ismail', name:'الشيخ مصطفى إسماعيل', dur:'٦:٥٤', file:'audio/adhan/adhan-ismail.mp3'},
+    {id:'toubar', name:'الشيخ نصر الدين طوبار', dur:'٤:٤٥', file:'audio/adhan/adhan-toubar.mp3'},
+    {id:'naqshabandy', name:'الشيخ سيد النقشبندي', dur:'٢:٤٤', file:'audio/adhan/adhan-naqshabandy.mp3'},
+    {id:'afasy', name:'الشيخ مشاري راشد العفاسي', dur:'٥:٠٠', file:'audio/adhan/adhan-afasy.mp3'}
   ];
   const NAMES = {fajr:'الفجر', dhuhr:'الظهر', asr:'العصر', maghrib:'المغرب', isha:'العشاء'};
 
