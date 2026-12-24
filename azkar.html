@@ -296,38 +296,38 @@
     <style>
         /* v1.8: كل أذكار المسلم، الضغط على الكارت كله، حلقة التقدم */
         .header-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-block-end:12px}
-        .index-btn{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 11px;border:1px solid #dbe7de;border-radius:11px;background:#eef5f0;color:#0a6c58;font:800 .78rem Cairo,sans-serif;cursor:pointer;white-space:nowrap}
+        .index-btn{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 11px;border:1px solid #dbe7de;border-radius:11px;background:#eef5f0;color:#0a6c58;font-weight:800;font-size:.78rem;font-family:Cairo,sans-serif;cursor:pointer;white-space:nowrap}
         .index-btn:active{transform:scale(.96)}
         .page-azkar .chapter-tabs{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:2px 0 6px;margin-block-end:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
         .page-azkar .chapter-tabs::-webkit-scrollbar{display:none}
         .page-azkar .chapter-tabs .tab-btn{flex:0 0 auto;min-height:44px;padding:0 12px;font-size:.79rem;border-radius:10px;background:#eef5f0;border:1px solid #dbe7de;color:#3c493f;white-space:nowrap;gap:5px}
         .page-azkar .chapter-tabs .tab-btn i{font-size:.75rem}
         .page-azkar .chapter-tabs .tab-btn.active{background:#0a6c58;border-color:#0a6c58;color:#fffdf6}
-        .chapter-heading{font:850 1rem Cairo,sans-serif;color:#0a6c58;margin:18px 4px 2px;padding-inline-start:9px;border-inline-start:4px solid #dbe7de;line-height:1.6;scroll-margin-top:158px}
+        .chapter-heading{font-weight:850;font-size:1rem;font-family:Cairo,sans-serif;color:#0a6c58;margin:18px 4px 2px;padding-inline-start:9px;border-inline-start:4px solid #dbe7de;line-height:1.6;scroll-margin-top:158px}
         .chapter-heading:first-child{margin-block-start:4px}
-        .zikr-ref{margin:8px 0 0;padding:8px 10px;border-radius:11px;background:#edf4ef;border:1px solid #dbe7de;color:#2f4f43;font:600 .74rem Cairo,sans-serif;line-height:1.75;overflow-wrap:anywhere}
+        .zikr-ref{margin:8px 0 0;padding:8px 10px;border-radius:11px;background:#edf4ef;border:1px solid #dbe7de;color:#2f4f43;font-weight:600;font-size:.74rem;font-family:Cairo,sans-serif;line-height:1.75;overflow-wrap:anywhere}
         .zikr-ref b{font-weight:850;color:#3f3320}
-        .zikr-loading,.zikr-error{padding:26px 14px;text-align:center;font:700 .9rem Cairo,sans-serif;color:#5b7268}
-        .zikr-error button{margin-block-start:12px;min-height:40px;padding:0 16px;border:0;border-radius:11px;background:#0a6c58;color:#fffdf6;font:800 .84rem Cairo,sans-serif;cursor:pointer}
+        .zikr-loading,.zikr-error{padding:26px 14px;text-align:center;font-weight:700;font-size:.9rem;font-family:Cairo,sans-serif;color:#5b7268}
+        .zikr-error button{margin-block-start:12px;min-height:40px;padding:0 16px;border:0;border-radius:11px;background:#0a6c58;color:#fffdf6;font-weight:800;font-size:.84rem;font-family:Cairo,sans-serif;cursor:pointer}
         .page-azkar .zikr-card{cursor:pointer}
         .page-azkar .zikr-card.completed{pointer-events:auto;cursor:default}
         .page-azkar .dhikr-count{background:transparent;border:0;padding:0;min-height:0;gap:7px}
         .page-azkar .dhikr-count b{position:relative;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#2f6b52 calc(var(--p,100) * 1%), #dfe8dc 0);color:transparent;font-size:0;overflow:visible}
-        .page-azkar .dhikr-count b::after{content:attr(data-n);position:absolute;inset:4px;border-radius:50%;background:#1d4a3a;color:#ffffff;display:grid;place-items:center;font:800 .76rem Cairo,sans-serif;line-height:1}
+        .page-azkar .dhikr-count b::after{content:attr(data-n);position:absolute;inset:4px;border-radius:50%;background:#1d4a3a;color:#ffffff;display:grid;place-items:center;font-weight:800;font-size:.76rem;font-family:Cairo,sans-serif;line-height:1}
         .page-azkar .dhikr-count[aria-disabled=true] b{background:conic-gradient(#b8c9b0 100%, #dfe8dc 0)}
         .page-azkar .dhikr-count[aria-disabled=true] b::after{background:#5d7a68;color:#f2f7ef;font-size:.9rem}
-        .page-azkar .dhikr-count span{font:800 .76rem Cairo,sans-serif;color:#3d5b4f}
+        .page-azkar .dhikr-count span{font-weight:800;font-size:.76rem;font-family:Cairo,sans-serif;color:#3d5b4f}
         .page-azkar .zikr-card.completed .zikr-text{opacity:.7}
         .chapter-sheet{inline-size:min(520px,calc(100vw - 20px));max-block-size:calc(100dvh - 40px);border:1px solid #dbe7de;background:#ffffff;color:#202c26;padding:0;margin:auto;border-radius:20px;box-shadow:0 15px 55px #2b1f0c4d}
         .chapter-sheet::backdrop{background:#20281f99}
         .chapter-sheet-inner{display:flex;flex-direction:column;gap:10px;padding:14px;max-block-size:calc(100dvh - 40px)}
         .chapter-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-        .chapter-sheet-head h2{margin:0;font:850 1.02rem Cairo,sans-serif;color:#0a6c58}
+        .chapter-sheet-head h2{margin:0;font-weight:850;font-size:1.02rem;font-family:Cairo,sans-serif;color:#0a6c58}
         .chapter-sheet-close{width:44px;height:44px;border:0;border-radius:11px;background:#edf4ef;color:#3f4c43;font-size:1rem;cursor:pointer}
-        .chapter-sheet-search input{width:100%;min-height:44px;border:1px solid #dbe7de;border-radius:12px;background:#fff;color:#243029;font:700 .88rem Cairo,sans-serif;padding:0 11px}
+        .chapter-sheet-search input{width:100%;min-height:44px;border:1px solid #dbe7de;border-radius:12px;background:#fff;color:#243029;font-weight:700;font-size:.88rem;font-family:Cairo,sans-serif;padding:0 11px}
         .chapter-sheet-list{overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px;min-height:0;flex:1 1 auto}
-        .chapter-sec{font:850 .8rem Cairo,sans-serif;color:#0a6c58;margin-block-start:8px}
-        .chapter-item{display:block;width:100%;text-align:start;padding:12px 11px;min-height:44px;border:1px solid #e0eae3;border-radius:11px;background:#fff;color:#2c3e35;font:700 .83rem Cairo,sans-serif;cursor:pointer;line-height:1.6}
+        .chapter-sec{font-weight:850;font-size:.8rem;font-family:Cairo,sans-serif;color:#0a6c58;margin-block-start:8px}
+        .chapter-item{display:block;width:100%;text-align:start;padding:12px 11px;min-height:44px;border:1px solid #e0eae3;border-radius:11px;background:#fff;color:#2c3e35;font-weight:700;font-size:.83rem;font-family:Cairo,sans-serif;cursor:pointer;line-height:1.6}
         .chapter-item span{color:#6b5b42;font-weight:700;font-size:.75rem;margin-inline-start:4px}
         .chapter-sheet-search input::placeholder{color:#5f6d64;opacity:1}
         .chapter-item:active{background:#eaf3ee}
@@ -337,7 +337,7 @@
         }
     </style>
     <link rel="stylesheet" href="assets/app-2.0.css?v=3.0.0">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=3.7.1">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=3.8.0">
 </head>
 <body class="page-azkar">
 <script src="js/boot-1.0.js?v=3.0.0"></script>

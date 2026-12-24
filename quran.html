@@ -570,7 +570,7 @@
         .sheet-close { width: 36px; height: 36px; border-radius: 11px; border: 0; background: #F1F5F3; color: #41594F; cursor: pointer; }
         .sheet-ayah { font-family: 'Amiri Quran', 'Amiri', serif; font-size: 1.35rem; line-height: 2.1; color: #1B3B31; background: #F7FBF8; border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
         .sheet-actions { display: flex; gap: 8px; margin-bottom: 12px; }
-        .sheet-actions button { flex: 1; min-height: 42px; border-radius: 12px; border: 1px solid #D7E3DC; background: #fff; color: #234C3E; font: 800 .82rem Cairo, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+        .sheet-actions button { flex: 1; min-height: 42px; border-radius: 12px; border: 1px solid #D7E3DC; background: #fff; color: #234C3E; font-weight:800;font-size:.82rem;font-family:Cairo, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
         .sheet-actions button.on { background: #0A6C58; border-color: #0A6C58; color: #fff; }
         .sheet-tafsir { font-size: .9rem; line-height: 2; color: #24382F; }
         .sheet-tafsir h3 { font-size: .82rem; color: #0A6C58; margin-bottom: 6px; font-weight: 850; }
@@ -590,14 +590,14 @@
         .share-preview { margin-bottom: 12px; }
         .share-preview img { width: 100%; border-radius: 16px; display: block; border: 1px solid #E4EDE8; }
         .share-preview .share-actions { display: flex; gap: 8px; margin-top: 8px; }
-        .share-preview .share-actions button { flex: 1; min-height: 42px; border-radius: 12px; border: 1px solid #D7E3DC; background: #fff; color: #234C3E; font: 800 .82rem Cairo, sans-serif; cursor: pointer; }
+        .share-preview .share-actions button { flex: 1; min-height: 42px; border-radius: 12px; border: 1px solid #D7E3DC; background: #fff; color: #234C3E; font-weight:800;font-size:.82rem;font-family:Cairo, sans-serif; cursor: pointer; }
         .share-preview .share-actions button.primary { background: #0A6C58; border-color: #0A6C58; color: #fff; }
 </style>
     <style>
         /* v1.8: متابعة القراءة، البحث الذكي، حجم الخط، الوضع الليلي */
         .search-row{display:flex;align-items:stretch;gap:8px;max-width:520px;margin:0 auto 12px}
         .search-row .search-box{margin:0;flex:1 1 auto;min-width:0}
-        .jump-btn{display:flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;width:auto;min-width:84px;max-width:108px;margin:0;min-height:46px;padding:0 10px;border-radius:13px;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.16);color:#fff;font:800 .76rem Cairo,sans-serif;cursor:pointer;white-space:nowrap;line-height:1}
+        .jump-btn{display:flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;width:auto;min-width:84px;max-width:108px;margin:0;min-height:46px;padding:0 10px;border-radius:13px;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:.76rem;font-family:Cairo,sans-serif;cursor:pointer;white-space:nowrap;line-height:1}
         .jump-btn:active{transform:scale(.96)}
         .continue-card{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:13px 15px;margin:0 0 14px;border:1px solid #cfe3d8;border-radius:18px;background:linear-gradient(135deg,#f3faf6,#eef6ef);color:#14483b;font-family:Cairo,sans-serif;cursor:pointer;box-shadow:0 3px 12px #163c2910}
         .continue-card[hidden]{display:none}
@@ -612,10 +612,10 @@
         .read-mark i{font-size:.66rem;margin-inline-end:2px}
         .search-results{display:flex;flex-direction:column;gap:9px;margin-block-end:18px}
         .search-results[hidden]{display:none}
-        .search-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 4px;font:800 .83rem Cairo,sans-serif;color:#2c4b40}
+        .search-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 4px;font-weight:800;font-size:.83rem;font-family:Cairo,sans-serif;color:#2c4b40}
         .search-head small{font-weight:600;color:#5d7a6d}
         .search-surahs{display:flex;gap:7px;flex-wrap:wrap;padding:0 2px}
-        .search-surah-chip{border:1px solid #cfe3d8;border-radius:11px;background:#f3faf6;color:#0f5b48;font:800 .78rem Cairo,sans-serif;padding:7px 11px;cursor:pointer}
+        .search-surah-chip{border:1px solid #cfe3d8;border-radius:11px;background:#f3faf6;color:#0f5b48;font-weight:800;font-size:.78rem;font-family:Cairo,sans-serif;padding:7px 11px;cursor:pointer}
         .search-hit{display:block;width:100%;text-align:start;padding:12px 14px;border:1px solid var(--border-color);border-radius:15px;background:var(--card-bg);font-family:Cairo,sans-serif;cursor:pointer;box-shadow:0 2px 8px #163c290d;white-space:normal;overflow-wrap:anywhere}
         .search-hit:active{transform:scale(.99)}
         .hit-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-block-end:5px}
@@ -623,16 +623,16 @@
         .hit-ayah{font-size:.71rem;font-weight:700;color:#8a6a1f;background:#fbf4e2;border:1px solid #eddfb8;border-radius:8px;padding:2px 7px;white-space:nowrap}
         .hit-text{display:block;font-family:'Amiri Quran','Amiri',serif;font-size:1.15rem;line-height:2;color:var(--text-dark)}
         .hit-text mark{background:#fff0b8;color:inherit;border-radius:4px;padding:0 2px}
-        .search-more{align-self:center;margin-block-start:4px;padding:9px 18px;border-radius:12px;border:1px solid var(--border-color);background:var(--bg-color);color:var(--primary);font:800 .8rem Cairo,sans-serif;cursor:pointer}
-        .search-empty{padding:26px 16px;text-align:center;font:700 .9rem Cairo,sans-serif;color:var(--text-muted)}
+        .search-more{align-self:center;margin-block-start:4px;padding:9px 18px;border-radius:12px;border:1px solid var(--border-color);background:var(--bg-color);color:var(--primary);font-weight:800;font-size:.8rem;font-family:Cairo,sans-serif;cursor:pointer}
+        .search-empty{padding:26px 16px;text-align:center;font-weight:700;font-size:.9rem;font-family:Cairo,sans-serif;color:var(--text-muted)}
         .search-fuzzy{font-size:.75rem;font-weight:600;color:#8a6a1f;background:#fbf4e2;border:1px solid #eddfb8;border-radius:10px;padding:7px 10px}
         .reading-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
         .font-tool{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--border-color);border-radius:13px;background:var(--bg-color);padding:2px}
         .font-btn{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:var(--primary);font-size:.82rem;cursor:pointer}
         .font-btn:active{background:var(--primary-light)}
-        .font-value{min-width:46px;text-align:center;font:800 .76rem Cairo,sans-serif;color:var(--text-dark)}
+        .font-value{min-width:46px;text-align:center;font-weight:800;font-size:.76rem;font-family:Cairo,sans-serif;color:var(--text-dark)}
         .theme-btn{min-height:38px;padding:6px 12px}
-        .resume-banner{display:flex;align-items:center;gap:9px;width:100%;text-align:start;margin:0 0 18px;padding:11px 14px;border:1px dashed #bfd8ca;border-radius:14px;background:#f4faf6;color:#14483b;font:700 .84rem Cairo,sans-serif;cursor:pointer}
+        .resume-banner{display:flex;align-items:center;gap:9px;width:100%;text-align:start;margin:0 0 18px;padding:11px 14px;border:1px dashed #bfd8ca;border-radius:14px;background:#f4faf6;color:#14483b;font-weight:700;font-size:.84rem;font-family:Cairo,sans-serif;cursor:pointer}
         .resume-banner[hidden]{display:none}
         .resume-banner i{color:#0a6c58}
         .resume-go{margin-inline-start:auto;font-weight:800;color:#0a6c58;white-space:nowrap}
@@ -643,10 +643,10 @@
         .jump-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
         .jump-head h2{font-size:1.06rem;font-weight:850;color:#124e3e;margin:0}
         .jump-close{width:34px;height:34px;border:0;border-radius:11px;background:#f3f6f2;color:#35493e;font-size:1rem;cursor:pointer}
-        .jump-field{display:flex;flex-direction:column;gap:5px;font:700 .82rem Cairo,sans-serif;color:#3d5b4f}
-        .jump-field select,.jump-field input{min-height:44px;border:1px solid #c6dbd0;border-radius:12px;background:#fff;color:#173d31;font:700 .92rem Cairo,sans-serif;padding:0 10px}
-        .jump-hint{margin:0;font:600 .76rem Cairo,sans-serif;color:#6b8478;line-height:1.6}
-        .jump-go{min-height:46px;border:0;border-radius:13px;background:#0a6c58;color:#fff;font:800 .92rem Cairo,sans-serif;cursor:pointer}
+        .jump-field{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:.82rem;font-family:Cairo,sans-serif;color:#3d5b4f}
+        .jump-field select,.jump-field input{min-height:44px;border:1px solid #c6dbd0;border-radius:12px;background:#fff;color:#173d31;font-weight:700;font-size:.92rem;font-family:Cairo,sans-serif;padding:0 10px}
+        .jump-hint{margin:0;font-weight:600;font-size:.76rem;font-family:Cairo,sans-serif;color:#6b8478;line-height:1.6}
+        .jump-go{min-height:46px;border:0;border-radius:13px;background:#0a6c58;color:#fff;font-weight:800;font-size:.92rem;font-family:Cairo,sans-serif;cursor:pointer}
 
         /* الوضع الليلي */
         body.dark-mode{--bg-color:#0E1512;--card-bg:#151E19;--text-dark:#E7EFE9;--text-muted:#9CB0A6;--border-color:#25332C;--primary-light:#1C3A31;background:#0E1512;color:#E7EFE9}
@@ -709,7 +709,7 @@
     <link rel="stylesheet" href="assets/refinements-1.4.css?v=3.0.0">
     <script defer src="js/pwa-1.9.js?v=3.0.0"></script>
     <link rel="stylesheet" href="assets/app-2.0.css?v=3.0.0">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=3.7.1">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=3.8.0">
 </head>
 <body class="page-quran">
 

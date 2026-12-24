@@ -10,44 +10,44 @@
     <link rel="stylesheet" href="assets/fa/css/all.min.css">
     <link rel="stylesheet" href="assets/shell-1.2.css?v=3.0.0">
     <link rel="stylesheet" href="assets/app-2.0.css?v=3.0.0">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=3.7.1">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=3.8.0">
     <script defer src="js/pwa-1.9.js?v=3.0.0"></script>
     <style>
         *{box-sizing:border-box}
         body{margin:0;font-family:Cairo,sans-serif;background:#f5f8f6;color:#1e332a;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
         .page-head{background:linear-gradient(132deg,#095b4e 0%,#087762 100%);color:#fff;padding:calc(26px + env(safe-area-inset-top,0px)) 18px 24px;border-radius:0 0 26px 26px;box-shadow:0 10px 24px #0a6c5833;text-align:center}
-        .page-head h1{margin:0;font:850 1.35rem Cairo,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px}
-        .page-head p{margin:5px 0 0;font:600 .8rem Cairo,sans-serif;color:#d6ece2}
+        .page-head h1{margin:0;font-weight:850;font-size:1.35rem;font-family:Cairo,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px}
+        .page-head p{margin:5px 0 0;font-weight:600;font-size:.8rem;font-family:Cairo,sans-serif;color:#d6ece2}
         .page-wrap{max-width:720px;margin:0 auto;padding:16px 14px 24px}
         .qibla-card{margin-block:0}
         .qibla-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
         .qibla-head h2{display:flex;align-items:center;gap:7px;font-size:1.02rem;margin:0}
         .qibla-head h2 i{color:#0a6c58}
-        .qibla-acc{font:800 .72rem Cairo,sans-serif;padding:4px 9px;border-radius:9px;border:1px solid}
+        .qibla-acc{font-weight:800;font-size:.72rem;font-family:Cairo,sans-serif;padding:4px 9px;border-radius:9px;border:1px solid}
         .qibla-acc.good{background:#e7f4ec;border-color:#b7d9c4;color:#1a6b4d}
         .qibla-acc.mid{background:#fdf5e2;border-color:#e8d9ac;color:#8a6a1f}
         .qibla-acc.bad{background:#fdeceb;border-color:#f0c4c1;color:#a2352f}
         .qibla-dial{position:relative;width:min(272px,74vw);aspect-ratio:1;margin:16px auto 8px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#ffffff,#f2f7f3 70%);border:1px solid #d7e6dd;box-shadow:inset 0 0 0 8px #f7fbf8,0 6px 18px #163c2914;--heading:0deg}
         .qibla-rose{position:absolute;inset:0;transform:rotate(var(--heading));transition:transform .18s ease-out}
-        .qibla-rose span{position:absolute;font:800 .82rem Cairo,sans-serif;color:#5d7a6d;transform:translate(-50%,-50%)}
+        .qibla-rose span{position:absolute;font-weight:800;font-size:.82rem;font-family:Cairo,sans-serif;color:#5d7a6d;transform:translate(-50%,-50%)}
         .rose-n{top:8%;left:50%}.rose-e{top:50%;left:92%}.rose-s{top:92%;left:50%}.rose-w{top:50%;left:8%}
         .qibla-rose::before{content:'';position:absolute;inset:12%;border-radius:50%;border:1px dashed #cfe0d6}
         .qibla-rose::after{content:'';position:absolute;top:4%;left:50%;width:2px;height:8%;background:#0a6c58;transform:translateX(-50%);border-radius:2px}
         .qibla-mark{position:absolute;top:0;left:50%;width:0;height:100%;transform:rotate(var(--qibla,136deg));transform-origin:50% 50%}
         .qibla-mark i{position:absolute;top:11%;left:50%;transform:translate(-50%,-50%) rotate(calc(var(--qibla,136deg) * -1));color:#b8860b;font-size:1.2rem;filter:drop-shadow(0 2px 3px #00000020)}
-        .qibla-center{position:absolute;inset:32%;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid #e0ece5;box-shadow:0 2px 8px #163c2910;font:850 1.32rem Cairo,sans-serif;color:#0a6c58}
+        .qibla-center{position:absolute;inset:32%;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid #e0ece5;box-shadow:0 2px 8px #163c2910;font-weight:850;font-size:1.32rem;font-family:Cairo,sans-serif;color:#0a6c58}
         .qibla-dial.aligned .qibla-center{background:#e7f4ec;border-color:#9fcdb3;color:#0d6b4f}
-        .qibla-bearing{margin:8px 0 0;text-align:center;font:700 .86rem Cairo,sans-serif;color:#2f4f43;line-height:1.7}
-        .qibla-hint{margin:6px 0 0;text-align:center;font:600 .78rem Cairo,sans-serif;color:#5d7a6d;line-height:1.75;min-height:3.2em}
+        .qibla-bearing{margin:8px 0 0;text-align:center;font-weight:700;font-size:.86rem;font-family:Cairo,sans-serif;color:#2f4f43;line-height:1.7}
+        .qibla-hint{margin:6px 0 0;text-align:center;font-weight:600;font-size:.78rem;font-family:Cairo,sans-serif;color:#5d7a6d;line-height:1.75;min-height:3.2em}
         .qibla-actions{display:flex;gap:8px;justify-content:center;margin-block-start:12px;flex-wrap:wrap}
         .qibla-actions .shell-button{min-width:132px;min-height:44px}
         .calib-wrap{margin-block-start:12px}
-        .calib-text{font:600 .78rem Cairo,sans-serif;color:#4a6357;text-align:center;margin:0 0 6px}
+        .calib-text{font-weight:600;font-size:.78rem;font-family:Cairo,sans-serif;color:#4a6357;text-align:center;margin:0 0 6px}
         #calibProgress{width:100%;height:8px}
-        .qibla-steps{margin:14px 0 0;padding:14px 18px 14px 34px;border:1px solid #dbe7de;border-radius:16px;background:#fff;font:700 .8rem/1.95 Cairo,sans-serif;color:#3d5b4f;box-shadow:0 6px 18px #123a2a0d}
+        .qibla-steps{margin:14px 0 0;padding:14px 18px 14px 34px;border:1px solid #dbe7de;border-radius:16px;background:#fff;font-weight:700;font-size:.8rem;line-height:1.95;font-family:Cairo,sans-serif;color:#3d5b4f;box-shadow:0 6px 18px #123a2a0d}
         .qibla-steps li{margin-block:3px}
         html[data-theme="dark"] .qibla-steps{background:#141E19;border-color:#24332b;color:#B9CFC4;box-shadow:none}
-        .qibla-note{margin:14px 0 0;font:600 .76rem Cairo,sans-serif;color:#5d7a6d;text-align:center;line-height:1.8}
+        .qibla-note{margin:14px 0 0;font-weight:600;font-size:.76rem;font-family:Cairo,sans-serif;color:#5d7a6d;text-align:center;line-height:1.8}
         .qibla-note a{color:#0a6c58;font-weight:800}
         @media (min-width:900px){.qibla-dial{width:320px}.page-wrap{padding-top:24px}}
             a, button { min-height: 44px; }
