@@ -1,6 +1,6 @@
 /* رفيق المسلم: عامل خدمة واحد يخزّن التطبيق مرة واحدة ويخدمه من المخزون.
    لا تكرار: كل ملف يتخزن بنسخة واحدة، والبحث يستخدم نفس النسخة. */
-const VERSION = '4.0.6'; // لازم يتغير مع كل إصدار، وإلا المتصفح يفضل يخدم نسخة قديمة
+const VERSION = '4.0.7'; // لازم يتغير مع كل إصدار، وإلا المتصفح يفضل يخدم نسخة قديمة
 const CACHE = 'rafeeq-' + VERSION;
 
 const CORE = [
@@ -14,6 +14,8 @@ const CORE = [
   './tasbih.html',
   './names.html',
   './settings.html',
+  './privacy.html',
+  './sources.html',
   './data/ayat-index.json',
   './more.html',
   './assets/shell-1.2.css',
