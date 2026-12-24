@@ -127,7 +127,6 @@
         if (mode === 'adhan') {
           const now = $('adhan-now');
           if (now) now.hidden = false;
-          if (now) now.hidden = false;
           say('المتصفح منع التشغيل التلقائي. اضغط الزرار ده عشان تسمع الأذان.');
         } else {
           say('المتصفح منع التشغيل التلقائي. اضغط «اسمع» مرة عشان يسمح بالصوت بعد كده.');
