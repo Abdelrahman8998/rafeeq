@@ -1,6 +1,6 @@
 /* رفيق المسلم: عامل خدمة واحد يخزّن التطبيق مرة واحدة ويخدمه من المخزون.
    لا تكرار: كل ملف يتخزن بنسخة واحدة، والبحث يستخدم نفس النسخة. */
-const VERSION = '3.8.5'; // لازم يتغير مع كل إصدار، وإلا المتصفح يفضل يخدم نسخة قديمة
+const VERSION = '3.8.6'; // لازم يتغير مع كل إصدار، وإلا المتصفح يفضل يخدم نسخة قديمة
 const CACHE = 'rafeeq-' + VERSION;
 
 const CORE = [
@@ -120,14 +120,25 @@ self.addEventListener('fetch', (event) => {
         return new Response('', { status: 504, statusText: 'offline' });
       }
     }
-    // الملفات: المخزون فورًا وبيتحدث في الخلفية
-    const cached = await cache.match(key);
-    const network = fetch(request).then((response) => {
+    // v3.8.6: الشبكة الأول للكود (CSS/JS) عشان أي تعديل يوصل من أول فتحة،
+    // والباقي (خطوط وصور وصوت) من المخزون فورًا. الاتنين بيرجعوا للمخزون لو النت قطع.
+    const isCode = /\.(css|js)$/i.test(key);
+    if (!isCode) {
+      const cachedAsset = await cache.match(key);
+      if (cachedAsset) {
+        fetch(request).then((response) => {
+          if (response && response.ok && response.type === 'basic') cache.put(key, response.clone());
+        }).catch(() => {});
+        return cachedAsset;
+      }
+    }
+    try {
+      const response = await fetch(request);
       if (response && response.ok && response.type === 'basic') cache.put(key, response.clone());
       return response;
-    }).catch(() => null);
-    if (cached) { network.catch(() => {}); return cached; }
-    const response = await network;
-    return response || new Response('', { status: 504, statusText: 'offline' });
+    } catch (error) {
+      const cachedFallback = await cache.match(key);
+      return cachedFallback || new Response('', { status: 504, statusText: 'offline' });
+    }
   })());
 });
