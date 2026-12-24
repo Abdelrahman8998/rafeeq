@@ -272,7 +272,7 @@
         /* الهيدر العائم المستقل */
         .floating-header {
             position: fixed;
-            top: 15px;
+            top: calc(15px + var(--sat-safe, 0px));
             left: 50%;
             transform: translateX(-50%) translateY(-20px);
             width: 95%;
