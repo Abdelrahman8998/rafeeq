@@ -453,8 +453,19 @@
       say(settings.qiyam ? 'هنبّهك بقيام الليل.' : 'تذكير قيام الليل اتوقف.');
     });
 
+    function askNative(fn) {
+      try { if (window.RafiqNative && RafiqNative[fn]) RafiqNative[fn](); } catch (e) {}
+    }
+    function ensureNotify() {
+      if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
+        try { Notification.requestPermission(); } catch (e) {}
+      }
+      askNative('requestNotifications');
+    }
+
     bind($('adhan-on'), 'change', (e) => {
       settings.on = e.target.checked;
+      if (settings.on) { ensureNotify(); askNative('requestExactAlarm'); askNative('requestBatteryExemption'); }
       saveSettings();
       say(settings.on ? 'الأذان هشتغل تلقائيًا عند دخول الوقت.' : 'الأذان متوقف.');
       if (!settings.on) stop();
