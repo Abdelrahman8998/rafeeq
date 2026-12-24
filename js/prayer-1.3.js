@@ -152,7 +152,7 @@
       if (seq !== placeRequest) return;
       selectCity({name:'موقع الجهاز',latitude:coords.latitude,longitude:coords.longitude,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone});
       $('city-status').textContent = 'تم حفظ الموقع. يتم استخدام المنطقة الزمنية التي يضبطها جهازك.';
-    }, () => { if (seq === placeRequest) $('city-status').textContent = 'تعذّر تحديد الموقع. اسمح بالوصول للموقع أو ابحث باسم المدينة.'; }, {timeout:8000,maximumAge:60000});
+    }, () => { if (seq === placeRequest) $('city-status').textContent = 'تعذّر تحديد الموقع. اسمح بالوصول للموقع أو ابحث باسم المدينة.'; }, {timeout:60000,maximumAge:60000});
   });
   for (const [value, label] of Object.entries(methods)) $('prayer-method').add(new Option(label,value));
   $('prayer-method').addEventListener('change', (e) => { savedMethod = e.target.value; save('method', savedMethod); refresh(); });
