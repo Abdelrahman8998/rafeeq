@@ -14,6 +14,7 @@ const CORE = [
   './tasbih.html',
   './names.html',
   './settings.html',
+  './data/ayat-index.json',
   './more.html',
   './assets/shell-1.2.css',
   './assets/refinements-1.4.css',
