@@ -32,7 +32,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{--primary-gradient:linear-gradient(132deg,#095b4e 0%,#087762 100%);--bg-color:#f5f8f6}
 .app-header,.quran-header,.luxury-header,.luxury-bar{isolation:isolate}
 .app-header::before,.quran-header::before,.luxury-header::before,.luxury-bar::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse at 8% 3%,#59ba9a36,transparent 70%)}
-.app-header{max-width:620px;margin-inline:auto;padding:calc(23px + env(safe-area-inset-top,0px)) 20px 29px;border-radius:0 0 27px 27px}
+.app-header{max-width:620px;margin-inline:auto;padding:calc(23px + var(--sat-safe,0px)) 20px 29px;border-radius:0 0 27px 27px}
 .app-header .header-top{margin-block-end:17px}
 .app-header .greeting-box{gap:12px}
 .greeting-box h1{font-size:1.42rem;font-weight:900;line-height:1.35;letter-spacing:-.025em}
@@ -63,7 +63,7 @@ body{--primary-gradient:linear-gradient(132deg,#095b4e 0%,#087762 100%);--bg-col
 .bottom-nav .nav-item.active::after,.bottom-nav-fixed .nav-item-bottom.active::after{display:none}
 .quran-header,.luxury-header,.luxury-bar{border-radius:0 0 25px 25px}
 .quran-header h1,.luxury-header h1{font-size:1.54rem;line-height:1.35;font-weight:850}
-.quran-header{padding-block-start:calc(22px + env(safe-area-inset-top,0px));padding-block-end:19px}
+.quran-header{padding-block-start:calc(22px + var(--sat-safe,0px));padding-block-end:19px}
 .quran-header h1,.search-box{margin-block-end:13px}
 .search-box input{padding-block:10px;border-radius:13px}
 .mode-btn{min-height:42px;padding-block:5px;border-radius:13px}
@@ -71,7 +71,7 @@ body{--primary-gradient:linear-gradient(132deg,#095b4e 0%,#087762 100%);--bg-col
 .surah-card,.zikr-card,.instruction-card{border-radius:17px;box-shadow:0 3px 12px #163c2910}
 .page-quran .surah-card{padding-block:13px;animation-delay:0ms}
 .page-azkar .container{padding-block-start:0}
-.page-azkar .header-section{position:sticky;top:0;left:auto;transform:none;margin-inline:-16px;width:calc(100% + 32px);padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;border-radius:0 0 19px 19px}
+.page-azkar .header-section{position:sticky;top:0;left:auto;transform:none;margin-inline:-16px;width:calc(100% + 32px);padding:calc(10px + var(--sat-safe,0px)) 14px 10px;border-radius:0 0 19px 19px}
 .page-azkar .header-section[style]{transform:none!important}
 .adhkar-title{font-size:1.12rem;color:#105a48;line-height:1.5;margin-block-end:8px;font-weight:850}
 .adhkar-title i{color:#126c58;margin-inline-end:3px}
@@ -86,7 +86,7 @@ body{--primary-gradient:linear-gradient(132deg,#095b4e 0%,#087762 100%);--bg-col
 .page-prayer .prayer-item.active{transform:none}
 .page-prayer .prayers-list{gap:8px}
 .page-prayer .city-search label{width:100%;font-size:.82rem;font-weight:800}
-.page-radio .luxury-header{padding-block-start:calc(22px + env(safe-area-inset-top,0px));padding-block-end:19px;margin-block-end:19px}
+.page-radio .luxury-header{padding-block-start:calc(22px + var(--sat-safe,0px));padding-block-end:19px;margin-block-end:19px}
 .page-radio .player-card{padding:22px 15px 19px;border-radius:20px}
 .page-radio .station-icon{width:98px;height:98px;margin-block-end:13px;font-size:2.75rem}
 .page-radio .equalizer-container{margin-block-end:7px;height:22px}
@@ -98,7 +98,7 @@ body{--primary-gradient:linear-gradient(132deg,#095b4e 0%,#087762 100%);--bg-col
 .fade-up,.modern-card,.surah-card{animation-duration:.22s;animation-timing-function:ease-out}
 @media(max-width:359px){.bottom-nav,.bottom-nav-fixed{padding-inline:5px}.greeting-box p{font-size:.74rem}.page-prayer .countdown-container{padding-inline:9px}.page-prayer .main-card{padding:12px}.page-quran .surah-card{min-width:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-.page-quran .quran-header{border-radius:0 0 25px 25px!important;padding:calc(22px + env(safe-area-inset-top,0px)) 20px 19px!important}
+.page-quran .quran-header{border-radius:0 0 25px 25px!important;padding:calc(22px + var(--sat-safe,0px)) 20px 19px!important}
 
 /* v1.2: quiet, touch-sized controls with no sliding panels. */
 .clean-select,.method-selects select,.reciter-select,.page-radio .radio-station{

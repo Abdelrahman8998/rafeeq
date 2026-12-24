@@ -1,6 +1,6 @@
 /* rafeeq-app build 3.9.2 */
 /* v2.0: شريط تنقل بخمسة أقسام + زر الوضع الليلي في الهيدر */
-.theme-toggle{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:1001;width:36px;height:36px;border-radius:11px;background:#ffffff;color:#0a6c58;border:1px solid #d8e6dc;display:grid;place-items:center;font-size:.86rem;cursor:pointer;box-shadow:0 3px 9px #0000001a;padding:0}
+.theme-toggle{position:absolute;top:calc(10px + var(--sat-safe,0px));left:10px;z-index:1001;width:36px;height:36px;border-radius:11px;background:#ffffff;color:#0a6c58;border:1px solid #d8e6dc;display:grid;place-items:center;font-size:.86rem;cursor:pointer;box-shadow:0 3px 9px #0000001a;padding:0}
 .theme-toggle::after{content:"";position:absolute;inset:-7px;border-radius:16px}
 .theme-toggle:active{transform:scale(.94)}
 .app-header,.page-head,.header-section,.luxury-bar,.luxury-header,.quran-header{position:relative}

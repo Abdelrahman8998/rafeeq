@@ -1,0 +1,7 @@
+/* رفيق المسلم: منطقة آمنة أعلى الصفحة، مقيسة من الجهاز نفسه.
+   env() بتشتغل في المتصفح و PWA، والجسر الأصلي (--sat) بيوصل ارتفاع شريط الحالة
+   الحقيقي من داخل التطبيق على أندرويد، لأن الويب فيو بيرجّع صفر. */
+:root { --sat-safe: env(safe-area-inset-top, 0px); }
+@supports (padding-top: max(0px, 0px)) {
+  :root { --sat-safe: max(env(safe-area-inset-top, 0px), var(--sat, 0px)); }
+}

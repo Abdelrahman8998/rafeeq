@@ -3,22 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script src="js/safe-area-1.0.js?v=4.0.0"></script>
     <title>المزيد</title>
     <script>try{if(localStorage.getItem('rafeeq.theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/all.min.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=3.9.2">
-    <link rel="stylesheet" href="assets/app-2.0.css?v=3.9.2">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=3.9.2">
-    <script defer src="js/pwa-1.9.js?v=3.9.2"></script>
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=4.0.0">
+    <link rel="stylesheet" href="assets/app-2.0.css?v=4.0.0">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=4.0.0">
+    <link rel="stylesheet" href="assets/safe-area-1.0.css?v=4.0.0">
+    <script defer src="js/pwa-1.9.js?v=4.0.0"></script>
     <style>
         *{box-sizing:border-box}
         body{margin:0;font-family:Cairo,sans-serif;background:#f5f8f6;color:#1e332a;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
-        .page-head{background:linear-gradient(132deg,#095b4e 0%,#087762 100%);color:#fff;padding:calc(24px + env(safe-area-inset-top,0px)) 18px 26px;border-radius:0 0 28px 28px;box-shadow:0 10px 24px #0a6c5833;text-align:center;position:relative}
+        .page-head{background:linear-gradient(132deg,#095b4e 0%,#087762 100%);color:#fff;padding:calc(24px + var(--sat-safe,0px)) 18px 26px;border-radius:0 0 28px 28px;box-shadow:0 10px 24px #0a6c5833;text-align:center;position:relative}
         .page-head h1{margin:0;font-weight:850;font-size:1.32rem;font-family:Cairo,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px}
         .page-head p{margin:6px 0 0;font-weight:600;font-size:.78rem;font-family:Cairo,sans-serif;color:#d6ece2}
-        .theme-toggle{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-start:14px;width:40px;height:40px;border-radius:13px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);color:#fff;font-size:.92rem;display:grid;place-items:center;cursor:pointer}
+        .theme-toggle{position:absolute;top:calc(14px + var(--sat-safe,0px));inset-inline-start:14px;width:40px;height:40px;border-radius:13px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);color:#fff;font-size:.92rem;display:grid;place-items:center;cursor:pointer}
         .page-wrap{max-width:760px;margin:0 auto;padding:18px 14px 26px}
         .group{margin-bottom:20px}
         .group-head{display:flex;align-items:center;gap:10px;margin:0 4px 10px}
@@ -56,7 +58,7 @@
     </style>
 </head>
 <body class="page-more">
-<script src="js/boot-1.0.js?v=3.9.2"></script>
+<script src="js/boot-1.0.js?v=4.0.0"></script>
 
 <header class="page-head">
     <h1><i class="fas fa-ellipsis" aria-hidden="true"></i> المزيد</h1>
@@ -67,7 +69,7 @@
     <section class="group">
         <div class="group-head"><h2>الذكر والقرآن</h2></div>
         <div class="group-body">
-            <a class="row" href="names.html?v=3.9.2">
+            <a class="row" href="names.html?v=4.0.0">
                 <span class="row-icon gold"><i class="fas fa-star-and-crescent" aria-hidden="true"></i></span>
                 <span class="row-body">
                     <span class="row-title">أسماء الله الحسنى</span>
@@ -75,7 +77,7 @@
                 </span>
                 <i class="fas fa-chevron-left row-chevron" aria-hidden="true"></i>
             </a>
-            <a class="row" href="tasbih.html?v=3.9.2">
+            <a class="row" href="tasbih.html?v=4.0.0">
                 <span class="row-icon"><i class="fas fa-circle-nodes" aria-hidden="true"></i></span>
                 <span class="row-body">
                     <span class="row-title">التسبيح</span>
@@ -89,7 +91,7 @@
     <section class="group">
         <div class="group-head"><h2>الأدوات</h2></div>
         <div class="group-body">
-            <a class="row" href="qibla.html?v=3.9.2">
+            <a class="row" href="qibla.html?v=4.0.0">
                 <span class="row-icon blue"><i class="fas fa-compass" aria-hidden="true"></i></span>
                 <span class="row-body">
                     <span class="row-title">القبلة</span>
@@ -97,7 +99,7 @@
                 </span>
                 <i class="fas fa-chevron-left row-chevron" aria-hidden="true"></i>
             </a>
-            <a class="row" href="radio.html?v=3.9.2">
+            <a class="row" href="radio.html?v=4.0.0">
                 <span class="row-icon blue"><i class="fas fa-radio" aria-hidden="true"></i></span>
                 <span class="row-body">
                     <span class="row-title">الراديو</span>
@@ -111,7 +113,7 @@
     <section class="group">
         <div class="group-head"><h2>الإعدادات</h2></div>
         <div class="group-body">
-            <a class="row" href="settings.html?v=3.9.2">
+            <a class="row" href="settings.html?v=4.0.0">
                 <span class="row-icon"><i class="fas fa-sliders" aria-hidden="true"></i></span>
                 <span class="row-body">
                     <span class="row-title">إعدادات التطبيق</span>
@@ -119,7 +121,7 @@
                 </span>
                 <i class="fas fa-chevron-left row-chevron" aria-hidden="true"></i>
             </a>
-            <a class="row" href="privacy.html?v=3.9.2">
+            <a class="row" href="privacy.html?v=4.0.0">
                 <span class="row-icon"><i class="fas fa-user-shield" aria-hidden="true"></i></span>
                 <span class="row-body">
                     <span class="row-title">سياسة الخصوصية</span>
@@ -143,15 +145,15 @@
 
 <nav aria-label="أقسام التطبيق" class="bottom-nav-fixed">
     <div class="nav-inner">
-        <a href="index.html?v=3.9.2" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
-        <a href="quran.html?v=3.9.2" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
-        <a href="azkar.html?v=3.9.2" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
-        <a href="prayer.html?v=3.9.2" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
-        <a href="more.html?v=3.9.2" class="nav-item-bottom active" aria-current="page"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
+        <a href="index.html?v=4.0.0" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+        <a href="quran.html?v=4.0.0" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+        <a href="azkar.html?v=4.0.0" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+        <a href="prayer.html?v=4.0.0" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
+        <a href="more.html?v=4.0.0" class="nav-item-bottom active" aria-current="page"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
     </div>
 </nav>
 
-<script src="js/theme-2.0.js?v=3.9.2"></script>
+<script src="js/theme-2.0.js?v=4.0.0"></script>
 <script>
     function openPermissions() {
         try { if (window.RafiqNative && RafiqNative.openPermissions) RafiqNative.openPermissions(); } catch (e) {}

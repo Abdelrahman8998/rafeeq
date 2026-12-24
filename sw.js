@@ -1,6 +1,6 @@
 /* رفيق المسلم: عامل خدمة واحد يخزّن التطبيق مرة واحدة ويخدمه من المخزون.
    لا تكرار: كل ملف يتخزن بنسخة واحدة، والبحث يستخدم نفس النسخة. */
-const VERSION = '3.9.2'; // لازم يتغير مع كل إصدار، وإلا المتصفح يفضل يخدم نسخة قديمة
+const VERSION = '4.0.0'; // لازم يتغير مع كل إصدار، وإلا المتصفح يفضل يخدم نسخة قديمة
 const CACHE = 'rafeeq-' + VERSION;
 
 const CORE = [
@@ -19,6 +19,7 @@ const CORE = [
   './assets/shell-1.2.css',
   './assets/refinements-1.4.css',
   './assets/app-2.0.css',
+  './assets/safe-area-1.0.css',
   './assets/dark-2.0.css',
   './assets/fa/css/all.min.css',
   './assets/fa/webfonts/fa-solid-900.woff2',
@@ -32,6 +33,7 @@ const CORE = [
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
   './js/pwa-1.9.js',
+  './js/safe-area-1.0.js',
   './js/reading-1.8.js',
   './js/prayer-calculator.js',
   './js/prayer-1.3.js',
