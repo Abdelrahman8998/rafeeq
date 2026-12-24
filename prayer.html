@@ -481,12 +481,14 @@
         .adhan-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid #E4EDE8; border-radius: 13px; margin-bottom: 10px; }
         .adhan-row label { font-size: .86rem; font-weight: 700; }
         .adhan-row select { padding: 8px 10px; border-radius: 10px; border: 1px solid #D7E3DC; background: #fff; font: 700 .84rem Cairo, sans-serif; color: var(--text-dark); }
-        .adhan-actions { display: flex; gap: 8px; }
+        .adhan-battery { display: flex; align-items: center; gap: 9px; width: 100%; margin: 4px 0 10px; padding: 11px 13px; border: 1px solid #DCE9E2; border-radius: 14px; background: #F6FAF7; color: #245243; font: 700 .78rem/1.7 Cairo, sans-serif; text-align: start; cursor: pointer; }
+        .adhan-battery i { color: #0A6C58; flex: none; }
+        .adhan-actions { display: flex; flex-wrap: wrap; gap: 8px; }
         .adhan-toggle-inline { margin-top: 2px; }
-        .adhan-actions .shell-button { flex: 1; margin: 0; min-height: 44px; }
+        .adhan-actions .shell-button { flex: 1 1 150px; margin: 0; min-height: 46px; height: auto; padding: 10px 14px; line-height: 1.4; white-space: normal; }
         .adhan-status { font-size: .76rem; color: var(--text-muted); line-height: 1.65; margin-top: 8px; }
         .adhan-status:empty { display: none; }
-        .adhan-now { width: 100%; margin-top: 8px; min-height: 44px; }
+        .adhan-now { width: 100%; margin-top: 8px; min-height: 46px; height: auto; padding: 10px 14px; }
         .adhan-prayers { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
         .adhan-chip { padding: 7px 9px; border-radius: 11px; flex: 1 1 0; min-width: 0; border: 1px solid #D7E3DC; background: #fff; color: #41594F; font: 700 .78rem Cairo, sans-serif; cursor: pointer; min-height: 38px; }
         .adhan-chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
@@ -526,7 +528,7 @@
         #city-search .shell-button{min-height:44px}
     </style>
     <link rel="stylesheet" href="assets/app-2.0.css?v=3.0.0">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=3.5.1">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=3.6.0">
 </head>
 <body class="page-prayer">
 
@@ -603,6 +605,11 @@
 
                 <label class="notif-row"><input type="checkbox" id="adhan-on"><span>الأذان عند دخول الوقت</span></label>
                 <div class="adhan-prayers" id="adhan-prayers" role="group" aria-label="الصلوات اللي هيشتغل فيها الأذان"></div>
+
+                <button type="button" class="adhan-battery" id="adhan-battery" onclick="try{RafiqNative.requestBatteryExemption()}catch(e){}">
+                    <i class="fas fa-battery-half" aria-hidden="true"></i>
+                    <span>لو الأذان ما اشتغلش والتطبيق مقفول، دوس هنا واسمح له يشتغل في الخلفية</span>
+                </button>
 
                 <h3 class="notif-sub">صوت الأذان</h3>
                 <div class="adhan-list" id="adhan-list"></div>

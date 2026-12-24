@@ -1,6 +1,6 @@
 /* رفيق المسلم: عامل خدمة واحد يخزّن التطبيق مرة واحدة ويخدمه من المخزون.
    لا تكرار: كل ملف يتخزن بنسخة واحدة، والبحث يستخدم نفس النسخة. */
-const VERSION = '3.0.0';
+const VERSION = '3.6.0'; // لازم يتغير مع كل إصدار، وإلا المتصفح يفضل يخدم نسخة قديمة
 const CACHE = 'rafeeq-' + VERSION;
 
 const CORE = [
@@ -60,7 +60,11 @@ const CORE = [
   './data/adhkar/s-15.json',
   './data/adhkar/s-16.json',
   './data/adhkar/s-17.json',
-  './data/adhkar/s-18.json'
+  './data/adhkar/s-18.json',
+  './data/adhkar/s-19.json',
+  './names.html',
+  './settings.html',
+  './data/ayat-index.json'
 ];
 
 self.addEventListener('install', (event) => {
@@ -101,20 +105,29 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const cached = await cache.match(key);
-    if (cached) return cached;
-    try {
-      const response = await fetch(request);
-      if (response && response.ok && response.type === 'basic') {
-        cache.put(key, response.clone());
-      }
-      return response;
-    } catch (error) {
-      if (request.mode === 'navigate') {
+    const isPage = request.mode === 'navigate' || key.endsWith('.html') || key.endsWith('/');
+    if (isPage) {
+      // الصفحات: الشبكة الأول، والمخزون لما النت يقطع
+      try {
+        const response = await fetch(request);
+        if (response && response.ok && response.type === 'basic') cache.put(key, response.clone());
+        return response;
+      } catch (error) {
+        const cachedPage = await cache.match(key);
+        if (cachedPage) return cachedPage;
         const home = await cache.match(new URL('./index.html', self.location).href);
         if (home) return home;
+        return new Response('', { status: 504, statusText: 'offline' });
       }
-      return new Response('', { status: 504, statusText: 'offline' });
     }
+    // الملفات: المخزون فورًا وبيتحدث في الخلفية
+    const cached = await cache.match(key);
+    const network = fetch(request).then((response) => {
+      if (response && response.ok && response.type === 'basic') cache.put(key, response.clone());
+      return response;
+    }).catch(() => null);
+    if (cached) { network.catch(() => {}); return cached; }
+    const response = await network;
+    return response || new Response('', { status: 504, statusText: 'offline' });
   })());
 });

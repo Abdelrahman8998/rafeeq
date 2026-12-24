@@ -152,6 +152,9 @@
         }
 
         /* بطاقة الآية */
+        .verse-card { cursor: pointer;
+        }
+        .verse-open-hint { color: #9ab3a7; font-size: .78rem; margin-inline-end: 8px; }
         .verse-card {
             border-right: 4px solid var(--primary);
         }
@@ -388,7 +391,7 @@
     <link rel="stylesheet" href="assets/shell-1.2.css?v=3.0.0">
     <script defer src="js/pwa-1.9.js?v=3.0.0"></script>
     <link rel="stylesheet" href="assets/app-2.0.css?v=3.0.0">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=3.5.1">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=3.6.0">
 </head>
 <body class="page-home">
 
@@ -425,13 +428,14 @@
 
 
         <!-- بطاقة آية اليوم -->
-        <div class="modern-card verse-card">
+        <div class="modern-card verse-card" role="button" tabindex="0" onclick="openVerseInReader(event)">
             <div class="card-header">
                 <div class="card-title">
                     <i class="fas fa-book-open"></i>
                     <span>آية اليوم</span>
                 </div>
-                <button onclick="copyVerse()" id="copyBtn" class="copy-btn" aria-label="نسخ الآية" title="نسخ الآية">
+                <span class="verse-open-hint"><i class="fas fa-arrow-left" aria-hidden="true"></i></span>
+                <button onclick="event.stopPropagation();copyVerse()" id="copyBtn" class="copy-btn" aria-label="نسخ الآية" title="نسخ الآية">
                     <i class="far fa-copy"></i>
                 </button>
             </div>
@@ -487,8 +491,8 @@
 <script src="js/reading-1.8.js?v=3.0.0"></script>
 <script>
     // آية اليوم: مشتقّة من كل القرآن (٤٨٤٥ آية مؤهلة بالطول) بالنص العثماني نفسه اللي بيقرأه المصحف
-    const AYAT_INDEX_URL = 'data/ayat-index.json?v=3.5.1';
-    const AYAT_TEXT_URL = 'data/ayat-text.txt?v=3.5.1';
+    const AYAT_INDEX_URL = 'data/ayat-index.json?v=3.6.0';
+    const AYAT_TEXT_URL = 'data/ayat-text.txt?v=3.6.0';
     let currentVerse = { text: '', ref: '' };
 
     function todayKeyString(d) {
@@ -530,7 +534,7 @@
                 try { localStorage.setItem(cacheKey, JSON.stringify({ k: today, s: sNum, a: aNum, t: text })); } catch (e) {}
             }
 
-            currentVerse = { text: text, ref: (meta.names[String(sNum)] || '') + ' · ' + aNum };
+            currentVerse = { text: text, ref: (meta.names[String(sNum)] || '') + ' · ' + aNum, s: sNum, a: aNum };
             updateVerseUI();
         } catch (e) {
             // لو مفيش نت أول مرة، نخفي الكارت بدل ما نعرض آية غلط
@@ -546,6 +550,12 @@
             ayahTextDiv.innerHTML = `"${currentVerse.text}"`;
             ayahRefDiv.innerHTML = currentVerse.ref;
         }
+    }
+
+    function openVerseInReader(ev) {
+        if (ev && ev.target && ev.target.closest && ev.target.closest('#copyBtn')) return;
+        if (!currentVerse.s || !currentVerse.a) return;
+        location.href = 'quran.html?s=' + currentVerse.s + '&a=' + currentVerse.a;
     }
 
     function copyVerse() {

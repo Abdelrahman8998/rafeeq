@@ -463,7 +463,7 @@
 
     bind($('adhan-on'), 'change', (e) => {
       settings.on = e.target.checked;
-      if (settings.on) { ensureNotify(); askNative('requestExactAlarm'); askNative('requestBatteryExemption'); }
+      if (settings.on) { ensureNotify(); askNative('requestExactAlarm'); }
       saveSettings();
       say(settings.on ? 'الأذان هشتغل تلقائيًا عند دخول الوقت.' : 'الأذان متوقف.');
       if (!settings.on) stop();
