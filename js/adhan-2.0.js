@@ -266,6 +266,24 @@
     if (!times || !Array.isArray(times.events)) return;
     const now = Date.now();
 
+    // الإعدادات نفسها بتروح للجزء الأصلي، عشان الإلغاء والتحقق لحظة الإطلاق.
+    if (typeof bridge.setNotificationSettings === 'function') {
+      try {
+        bridge.setNotificationSettings(JSON.stringify({
+          master: settings.master !== false,
+          on: !!settings.on,
+          pick: settings.pick,
+          pre: Number(settings.pre) || 0,
+          adhkar: settings.adhkar !== false,
+          me: settings.me !== false,
+          fasting: !!settings.fasting,
+          white: !!settings.white,
+          qiyam: !!settings.qiyam,
+          prayers: settings.prayers
+        }));
+      } catch {}
+    }
+
     if (typeof bridge.setAdhanPlan === 'function') {
       const plan = times.events
         .filter(ev => Number.isFinite(ev.when) && ev.when > now - 60000)
