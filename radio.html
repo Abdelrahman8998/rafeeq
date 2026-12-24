@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <script src="js/safe-area-1.0.js?v=4.0.5"></script>
+    <script src="js/safe-area-1.0.js?v=4.0.6"></script>
     <title>الراديو</title>
 
 
@@ -408,12 +408,12 @@
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/all.min.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=4.0.5">
-    <link rel="stylesheet" href="assets/refinements-1.4.css?v=4.0.5">
-    <script defer src="js/pwa-1.9.js?v=4.0.5"></script>
-    <link rel="stylesheet" href="assets/app-2.0.css?v=4.0.5">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=4.0.5">
-    <link rel="stylesheet" href="assets/safe-area-1.0.css?v=4.0.5">
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=4.0.6">
+    <link rel="stylesheet" href="assets/refinements-1.4.css?v=4.0.6">
+    <script defer src="js/pwa-1.9.js?v=4.0.6"></script>
+    <link rel="stylesheet" href="assets/app-2.0.css?v=4.0.6">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=4.0.6">
+    <link rel="stylesheet" href="assets/safe-area-1.0.css?v=4.0.6">
 </head>
 <body class="page-radio">
 
@@ -456,11 +456,11 @@
 
     <nav aria-label="أقسام التطبيق" class="bottom-nav-fixed">
     <div class="nav-inner">
-        <a href="index.html?v=4.0.5" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
-        <a href="quran.html?v=4.0.5" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
-        <a href="azkar.html?v=4.0.5" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
-        <a href="prayer.html?v=4.0.5" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
-        <a href="more.html?v=4.0.5" class="nav-item-bottom active" aria-current="page"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
+        <a href="index.html?v=4.0.6" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+        <a href="quran.html?v=4.0.6" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+        <a href="azkar.html?v=4.0.6" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+        <a href="prayer.html?v=4.0.6" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
+        <a href="more.html?v=4.0.6" class="nav-item-bottom active" aria-current="page"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
     </div>
 </nav>
 
@@ -487,6 +487,9 @@
             playBtn.setAttribute('aria-label', on ? 'إيقاف الراديو' : 'تشغيل الراديو');
             playerCard.classList.toggle('playing', on);
             equalizer.classList.toggle('playing', on);
+            // وهي مقفولة مفيش موجات خالص، عشان متتقريش كأنها لودينج واقف
+            equalizer.style.visibility = on ? 'visible' : 'hidden';
+            equalizer.style.opacity = on ? '1' : '0';
         }
         function stop(msg, isError = false) {
             ++playAttempt;
@@ -529,7 +532,10 @@
             if (started) stop('انقطع البث. اضغط تشغيل للمحاولة مرة أخرى.', true);
         });
 
+        // الحالة الابتدائية: مفيش موجات قبل التشغيل
+        setUI(false);
+
     </script>
-<script src="js/theme-2.0.js?v=4.0.5"></script>
+<script src="js/theme-2.0.js?v=4.0.6"></script>
 </body>
 </html>
