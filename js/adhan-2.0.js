@@ -13,7 +13,7 @@
     {id:'ismail', name:'الشيخ مصطفى إسماعيل', dur:'٦:٥٤', file:'audio/adhan/adhan-ismail.mp3'},
     {id:'toubar', name:'الشيخ نصر الدين طوبار', dur:'٤:٤٥', file:'audio/adhan/adhan-toubar.mp3'},
     {id:'naqshabandy', name:'الشيخ سيد النقشبندي', dur:'٢:٤٤', file:'audio/adhan/adhan-naqshabandy.mp3'},
-    {id:'afasy', name:'الشيخ مشاري راشد العفاسي', dur:'٥:٠٠', file:'audio/adhan/adhan-afasy.mp3'}
+    {id:'afasy', name:'الشيخ مشاري راشد العفاسي', dur:'٤:١٣', file:'audio/adhan/adhan-afasy.mp3'}
   ];
   const NAMES = {fajr:'الفجر', dhuhr:'الظهر', asr:'العصر', maghrib:'المغرب', isha:'العشاء'};
 
