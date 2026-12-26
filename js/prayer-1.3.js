@@ -3,9 +3,25 @@
   const $ = (id) => document.getElementById(id);
   // أسماء المواقيت للعرض: الشروق بين الفجر والظهر.
   const names = {fajr:'الفجر', sunrise:'الشروق', dhuhr:'الظهر', asr:'العصر', maghrib:'المغرب', isha:'العشاء'};
-  // كل أيقونة هنا لازم تكون موجودة في assets/fa/css/icons.css (بيتولّد من
-  // tools/subset-icons.py). الأسماء دي بتتقري من كل ملفات html/js.
-  const icons = {fajr:'fas fa-cloud-moon', sunrise:'fas fa-mountain-sun', dhuhr:'fas fa-sun', asr:'fas fa-cloud-sun', maghrib:'fas fa-circle-half-stroke', isha:'fas fa-moon'};
+  // أيقونات المواقيت مرسومة هنا كـSVG جوّه الصفحة: مفيش خط أيقونات في النص،
+  // فمستحيل تتكسر لو ملف الأيقونات اتولّد تاني أو ناقص. نفس الوزن (1.7 على
+  // مربع 24) ونفس المقاس البصري، والقرص الشمسي دهبي والباقي بلون النص.
+  const SVG = (body) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">' + body + '</svg>';
+  const SUN = ' fill="#E4C77F"';
+  const icons = {
+    // الفجر: هلال ونجمة صغيرة
+    fajr: SVG('<path d="M14.6 5.4a7 7 0 1 0 0 13.2 6.2 6.2 0 0 1 0-13.2z"/><path d="M18.4 4.6l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="currentColor" stroke="none"/>'),
+    // الشروق: الشمس نصها فوق الخط
+    sunrise: SVG('<path d="M3.4 17.6h17.2"/><path d="M7.7 17.6a4.3 4.3 0 0 1 8.6 0z"' + SUN + '/><path d="M12 5.4v2.8"/><path d="M6 8.6l1.9 1.9"/><path d="M18 8.6l-1.9 1.9"/>'),
+    // الظهر: شمس كاملة عالية
+    dhuhr: SVG('<circle cx="12" cy="12" r="3.9"' + SUN + '/><path d="M12 3.2v2.2M12 18.6v2.2M3.2 12h2.2M18.6 12h2.2M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6"/>'),
+    // العصر: شمس ورا سحابة
+    asr: SVG('<circle cx="15.4" cy="8.2" r="3.3"' + SUN + '/><path d="M15.4 2.4v2M20.6 4.2l-1.4 1.4M21.6 8.2h-2"/><path d="M4.4 18.4h8.4a2.45 2.45 0 0 0 .1-4.9 3.55 3.55 0 0 0-6.7-1 2.45 2.45 0 0 0-1.8 5.9z"/>'),
+    // المغرب: الشمس نازلة تحت الخط
+    maghrib: SVG('<path d="M3.4 15.4h17.2"/><path d="M7.4 15.4a4.6 4.6 0 0 0 9.2 0z"' + SUN + '/><path d="M12 4.6v2.6"/><path d="M5.6 7.6l1.9 1.9"/><path d="M18.4 7.6l-1.9 1.9"/>'),
+    // العشاء: هلال من غير نجمة
+    isha: SVG('<path d="M14.8 5.6a7 7 0 1 0 0 12.8 6.1 6.1 0 0 1 0-12.8z"/>')
+  };
   // المواقيت اللي بتتحسب وبيأذن لها. الشروق مش صلاة، فمش داخل في الحساب ولا
   // في «الصلاة القادمة» ولا في خطة الأذان، بس بيتعرض في القائمة.
   const keys = ['fajr','dhuhr','asr','maghrib','isha'];
@@ -90,7 +106,7 @@
       if (row.key === 'fajr') rows.push({key:'sunrise', when:sunriseToday});
     });
     box.innerHTML = rows.map(({key,when}) => `<div class="prayer-item" id="prayer-${key}">
-      <div class="prayer-name-group"><i class="${icons[key]} prayer-icon" aria-hidden="true"></i><span>${names[key]}</span></div>
+      <div class="prayer-name-group"><span class="prayer-icon" aria-hidden="true">${icons[key]}</span><span>${names[key]}</span></div>
       <div class="time-control-group"><span class="prayer-time">${Number.isFinite(when) ? timeFmt.format(when) : 'غير متاح'}</span></div>
     </div>`).join('');
   }
