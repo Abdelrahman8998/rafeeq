@@ -77,9 +77,8 @@
     const cityEl = document.getElementById('npCity');
     if (cityEl) {
       const saved = cityOK(load('city')) ? load('city') : null;
-      cityEl.textContent = saved
-        ? saved.name
-        : 'المواقيت الافتراضية: ' + city.name + ' — اضغط لتحديد موقعك';
+      // سطر واحد: اسم المدينة بس. التفاصيل («افتراضي، اضغط للتغيير») مكانها صفحة المواقيت.
+      cityEl.textContent = saved ? saved.name : city.name;
     }
 
     update();
