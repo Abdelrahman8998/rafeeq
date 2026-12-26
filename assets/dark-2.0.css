@@ -29,7 +29,7 @@ html[data-theme="dark"]{
   --line-strong:#31443A;
   --text:#E9F1EC;
   --text-2:#C3D5CB;
-  --text-3:#96ABA0;
+  --text-3:#A2B7AC;
   --accent:#7FD3B2;
   --accent-soft:#1C3A31;
   --on-accent:#06251C;
@@ -307,6 +307,16 @@ html[data-theme="dark"] .qibla-dial{
 html[data-theme="dark"] .qibla-rose span{color:var(--text-3)!important}
 html[data-theme="dark"] .qibla-rose::before{border-color:#2b4a3f!important}
 html[data-theme="dark"] .qibla-center{background:var(--surface-1)!important;border-color:#2b4a3f!important}
+
+/* ---------- ١٧) تفاصيل لقّطها فحص التباين على الشاشة ---------- */
+html[data-theme="dark"] summary{color:var(--accent)!important}
+html[data-theme="dark"] .sl-icon{background:var(--accent-soft)!important;color:var(--accent)!important}
+html[data-theme="dark"] #favCount{background:var(--accent-soft)!important;color:var(--accent)!important}
+html[data-theme="dark"] .dhikr-count span{color:#CFE3D8!important}
+html[data-theme="dark"] .dhikr-count b{color:#08201A!important}
+/* أي شريحة لسه شايلة اللون الفاتح في ستايلها المضمّن */
+html[data-theme="dark"] span[style*="#eef5f0"],
+html[data-theme="dark"] span[style*="#EEF5F0"]{background:var(--accent-soft)!important;color:var(--accent)!important}
 html[data-theme="dark"] .calib-text{color:#CFE3D8!important}
 
 /* ---------- ١٥) المزيد والإعدادات والمصادر ---------- */
