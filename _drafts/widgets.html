@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أشكال الويدجت</title>
+<style>
+@font-face{font-family:Cairo;src:url(../assets/fonts/cairo-arabic.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Amiri;src:url(../assets/fonts/amiri-quran-arabic.woff2) format("woff2");font-display:swap}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Cairo,sans-serif;background:#111;color:#eee}
+.sheet{width:390px;margin:0 auto;padding:18px 15px 30px;display:flex;flex-direction:column;gap:16px}
+.sheet.light{background:linear-gradient(170deg,#dff0e7 0%,#bfe0d0 40%,#8fc3ac 100%)}
+.sheet.dark{background:linear-gradient(170deg,#0b1a17 0%,#102822 45%,#1b3a30 100%)}
+.h{font-size:12px;font-weight:800;letter-spacing:.3px;opacity:.85}
+.sheet.light .h{color:#0a3d31}
+.sheet.dark .h{color:#cfe6da}
+.w{width:360px;height:180px;border-radius:26px;padding:14px 16px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.w.small{height:80px;padding:12px 16px;border-radius:22px}
+.mono{font-variant-numeric:tabular-nums}
+
+/* ===== A: اللوحة ===== */
+.a{background:rgba(9,38,32,.78);backdrop-filter:blur(14px);color:#EAF5EF;border:1px solid rgba(255,255,255,.13);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.a .top{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:#9fc7b6;font-weight:700}
+.a .mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-top:-4px}
+.a .pname{font-size:13px;font-weight:800;color:#D9C27E;letter-spacing:.5px}
+.a .big{font-size:52px;line-height:1;font-weight:800;letter-spacing:-1px}
+.a .big small{font-size:15px;font-weight:700;color:#9fc7b6;margin-inline-start:4px}
+.a .row{display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid rgba(255,255,255,.12)}
+.a .c{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1}
+.a .c b{font-size:10px;font-weight:700;color:#8fb8a7}
+.a .c i{font-size:14px;font-weight:800;font-style:normal}
+.a .c.on b{color:#D9C27E}
+.a .c.on i{color:#fff}
+
+/* ===== A-light ===== */
+.a.lt{background:rgba(255,255,255,.92);color:#123c31;border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 26px rgba(16,60,48,.18)}
+.a.lt .top{color:#5c8574}
+.a.lt .pname{color:#9a7a22}
+.a.lt .big small{color:#5c8574}
+.a.lt .row{border-top:1px solid rgba(16,60,48,.12)}
+.a.lt .c b{color:#6b8f80}
+.a.lt .c.on b{color:#9a7a22}
+.a.lt .c.on i{color:#0A6C58}
+
+/* ===== B: الشريط ===== */
+.b{background:rgba(9,38,32,.82);backdrop-filter:blur(14px);color:#EAF5EF;border:1px solid rgba(255,255,255,.13);box-shadow:0 10px 26px rgba(0,0,0,.32);flex-direction:row;align-items:center;gap:12px}
+.b .lead{display:flex;flex-direction:column;gap:1px}
+.b .lead b{font-size:11px;color:#D9C27E;font-weight:800}
+.b .lead .t{font-size:30px;font-weight:800;line-height:1}
+.b .lead .t small{font-size:12px;color:#9fc7b6;font-weight:700}
+.b .rest{flex:1;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.b .cd{font-size:12px;font-weight:800;color:#CFE6DA;background:rgba(255,255,255,.10);padding:3px 9px;border-radius:9px}
+.b .times{display:flex;gap:8px;font-size:10px;color:#9fc7b6;font-weight:700}
+.b .times span.on{color:#fff}
+.b.lt{background:rgba(255,255,255,.94);color:#123c31;border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 22px rgba(16,60,48,.16)}
+.b.lt .lead b{color:#9a7a22}
+.b.lt .lead .t small{color:#5c8574}
+.b.lt .cd{background:rgba(10,108,88,.10);color:#0A6C58}
+.b.lt .times{color:#6b8f80}
+.b.lt .times span.on{color:#0A6C58}
+
+/* ===== C: البطاقة الهادية ===== */
+.c{background:rgba(12,26,22,.72);backdrop-filter:blur(16px);color:#EAF5EF;border:1px solid rgba(255,255,255,.10);box-shadow:0 12px 30px rgba(0,0,0,.30);justify-content:space-between}
+.c .top{display:flex;justify-content:space-between;align-items:flex-start}
+.c .lbl{font-size:10.5px;color:#9fc7b6;font-weight:700}
+.c .cd{font-size:11px;font-weight:800;color:#7FD3B2}
+.c .hero{display:flex;align-items:flex-end;gap:8px;margin-top:2px}
+.c .hero .n{font-size:40px;line-height:.95;font-weight:800;letter-spacing:-.5px}
+.c .hero .p{font-size:12.5px;font-weight:800;color:#D9C27E;padding-bottom:5px}
+.c .pills{display:flex;gap:6px;margin-top:8px}
+.c .pill{flex:1;text-align:center;border-radius:11px;padding:5px 0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.07)}
+.c .pill b{display:block;font-size:9.5px;color:#8fb8a7;font-weight:700}
+.c .pill i{display:block;font-size:12px;font-weight:800;font-style:normal;margin-top:1px}
+.c .pill.on{background:rgba(127,211,178,.16);border-color:rgba(127,211,178,.45)}
+.c .pill.on b{color:#7FD3B2}
+.c.lt{background:rgba(255,255,255,.94);color:#123c31;border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 26px rgba(16,60,48,.16)}
+.c.lt .lbl{color:#6b8f80}
+.c.lt .cd{color:#0A6C58}
+.c.lt .hero .p{color:#9a7a22}
+.c.lt .pill{background:rgba(10,108,88,.05);border-color:rgba(10,108,88,.10)}
+.c.lt .pill b{color:#6b8f80}
+.c.lt .pill.on{background:rgba(10,108,88,.12);border-color:rgba(10,108,88,.30)}
+.c.lt .pill.on b{color:#0A6C58}
+.note{font-size:10px;font-weight:700;opacity:.7;text-align:center}
+.sheet.light .note{color:#0a3d31}.sheet.dark .note{color:#cfe6da}
+</style>
+</head>
+<body>
+<div class="sheet light">
+  <div class="h">الوضع النهاري — ٤×٢</div>
+  <div class="w a lt">
+    <div class="top"><span>الصلاة القادمة</span><span>٦ رجب ١٤٤٨</span></div>
+    <div class="mid"><div class="pname">المغرب</div><div class="big mono">٥:١٢<small>م</small></div></div>
+    <div class="row">
+      <div class="c"><b>الفجر</b><i class="mono">٥:٠٤</i></div>
+      <div class="c"><b>الظهر</b><i class="mono">١١:٥٦</i></div>
+      <div class="c"><b>العصر</b><i class="mono">٣:٠٧</i></div>
+      <div class="c on"><b>المغرب</b><i class="mono">٥:١٢</i></div>
+      <div class="c"><b>العشاء</b><i class="mono">٦:٣٥</i></div>
+    </div>
+  </div>
+  <div class="h">الشريط — ٤×١</div>
+  <div class="w small b lt">
+    <div class="lead"><b>المغرب</b><div class="t mono">٥:١٢<small> م</small></div></div>
+    <div class="rest">
+      <div class="cd">باقي ٢ س ١٥ د</div>
+      <div class="times"><span>٥:٠٤</span><span>١١:٥٦</span><span>٣:٠٧</span><span class="on">٥:١٢</span><span>٦:٣٥</span></div>
+    </div>
+  </div>
+  <div class="h">البطاقة الهادية — ٤×٢</div>
+  <div class="w c lt">
+    <div>
+      <div class="top"><span class="lbl">الصلاة القادمة</span><span class="cd">باقي ٢ س ١٥ د</span></div>
+      <div class="hero"><span class="n mono">٥:١٢</span><span class="p">المغرب</span></div>
+    </div>
+    <div class="pills">
+      <div class="pill"><b>الفجر</b><i class="mono">٥:٠٤</i></div>
+      <div class="pill"><b>الظهر</b><i class="mono">١١:٥٦</i></div>
+      <div class="pill"><b>العصر</b><i class="mono">٣:٠٧</i></div>
+      <div class="pill on"><b>المغرب</b><i class="mono">٥:١٢</i></div>
+      <div class="pill"><b>العشاء</b><i class="mono">٦:٣٥</i></div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet dark">
+  <div class="h">الوضع الليلي — ٤×٢</div>
+  <div class="w a">
+    <div class="top"><span>الصلاة القادمة</span><span>٦ رجب ١٤٤٨</span></div>
+    <div class="mid"><div class="pname">المغرب</div><div class="big mono">٥:١٢<small>م</small></div></div>
+    <div class="row">
+      <div class="c"><b>الفجر</b><i class="mono">٥:٠٤</i></div>
+      <div class="c"><b>الظهر</b><i class="mono">١١:٥٦</i></div>
+      <div class="c"><b>العصر</b><i class="mono">٣:٠٧</i></div>
+      <div class="c on"><b>المغرب</b><i class="mono">٥:١٢</i></div>
+      <div class="c"><b>العشاء</b><i class="mono">٦:٣٥</i></div>
+    </div>
+  </div>
+  <div class="h">الشريط — ٤×١</div>
+  <div class="w small b">
+    <div class="lead"><b>المغرب</b><div class="t mono">٥:١٢<small> م</small></div></div>
+    <div class="rest">
+      <div class="cd">باقي ٢ س ١٥ د</div>
+      <div class="times"><span>٥:٠٤</span><span>١١:٥٦</span><span>٣:٠٧</span><span class="on">٥:١٢</span><span>٦:٣٥</span></div>
+    </div>
+  </div>
+  <div class="h">البطاقة الهادية — ٤×٢</div>
+  <div class="w c">
+    <div>
+      <div class="top"><span class="lbl">الصلاة القادمة</span><span class="cd">باقي ٢ س ١٥ د</span></div>
+      <div class="hero"><span class="n mono">٥:١٢</span><span class="p">المغرب</span></div>
+    </div>
+    <div class="pills">
+      <div class="pill"><b>الفجر</b><i class="mono">٥:٠٤</i></div>
+      <div class="pill"><b>الظهر</b><i class="mono">١١:٥٦</i></div>
+      <div class="pill"><b>العصر</b><i class="mono">٣:٠٧</i></div>
+      <div class="pill on"><b>المغرب</b><i class="mono">٥:١٢</i></div>
+      <div class="pill"><b>العشاء</b><i class="mono">٦:٣٥</i></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
