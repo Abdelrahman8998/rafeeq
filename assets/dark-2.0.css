@@ -1,14 +1,69 @@
-/* v2.0: الوضع الليلي لكل صفحات التطبيق */
+/* v3.0: الوضع الليلي — لوحة ألوان مقصودة بمستويات أسطح، مش ألوان مقلوبة.
+   كل سطح في التطبيق ليه مستوى: الصفحة، الكارت، الحقل، والحافة.
+   الأخضر بيتحوّل لدرجة فاتحة في الوضع الليلي عشان يبان على الغامق. */
+
+/* ---------- ١) الرموز (tokens) ---------- */
+:root{
+  --surface-0:#F4F8F5;   /* خلفية الصفحة */
+  --surface-1:#FFFFFF;   /* الكروت والألواح */
+  --surface-2:#F6FAF7;   /* سطح جوه الكارت */
+  --surface-3:#EEF5F0;   /* الحقول والشرائح */
+  --line:#E2EDE7;
+  --line-strong:#D3E3DB;
+  --text:#1E293B;
+  --text-2:#41584D;
+  --text-3:#64748B;
+  --accent:#0A6C58;
+  --accent-soft:#E4F1EC;
+  --on-accent:#FFFFFF;
+  --gold:#B98A16;
+}
+
 html[data-theme="dark"]{
   color-scheme:dark;
-  --bg-color:#0E1512; --card-bg:#151E19; --text-dark:#E7EFE9; --text-muted:#9CB0A6;
-  --border-color:#25332C; --primary-light:#1C3A31; --bg:#0E1512; --white:#151E19;
-  background:#0E1512; color:#E7EFE9;
-}
-html[data-theme="dark"] body{background:#0E1512!important;color:#E7EFE9!important}
-html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] p,html[data-theme="dark"] span,html[data-theme="dark"] label,html[data-theme="dark"] small{color:inherit}
+  --surface-0:#0E1512;
+  --surface-1:#151E19;
+  --surface-2:#1A2520;
+  --surface-3:#212E27;
+  --line:#25332C;
+  --line-strong:#31443A;
+  --text:#E9F1EC;
+  --text-2:#C3D5CB;
+  --text-3:#96ABA0;
+  --accent:#7FD3B2;
+  --accent-soft:#1C3A31;
+  --on-accent:#06251C;
+  --gold:#DCC078;
 
-/* الأسطح البيضاء */
+  /* أسماء قديمة بتستخدمها صفحات التطبيق */
+  --bg-color:#0E1512; --card-bg:#151E19; --text-dark:#E9F1EC; --text-muted:#96ABA0;
+  --border-color:#25332C; --primary-light:#1C3A31; --bg:#0E1512; --white:#151E19;
+  background:var(--surface-0); color:var(--text);
+}
+
+/* ---------- ٢) الأساس ---------- */
+html[data-theme="dark"],
+html[data-theme="dark"] body{background:var(--surface-0)!important;color:var(--text)!important}
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6,
+html[data-theme="dark"] p,
+html[data-theme="dark"] span,
+html[data-theme="dark"] label,
+html[data-theme="dark"] small,
+html[data-theme="dark"] li,
+html[data-theme="dark"] dt,
+html[data-theme="dark"] dd,
+html[data-theme="dark"] b,
+html[data-theme="dark"] strong{color:inherit}
+html[data-theme="dark"] a{color:var(--accent)}
+html[data-theme="dark"] hr{border-color:var(--line)}
+html[data-theme="dark"] ::selection{background:#2C6B55;color:#F2FBF6}
+
+/* ---------- ٣) الأسطح: كروت وألواح ---------- */
 html[data-theme="dark"] .modern-card,
 html[data-theme="dark"] .main-card,
 html[data-theme="dark"] .player-card,
@@ -17,6 +72,7 @@ html[data-theme="dark"] .shell-card,
 html[data-theme="dark"] .chapter-sheet,
 html[data-theme="dark"] .chapter-sheet-inner,
 html[data-theme="dark"] .home-shortcut-grid a,
+html[data-theme="dark"] .shortcut,
 html[data-theme="dark"] .continue-card,
 html[data-theme="dark"] .date-badge,
 html[data-theme="dark"] .tab-btn,
@@ -24,154 +80,244 @@ html[data-theme="dark"] .index-btn,
 html[data-theme="dark"] .chapter-item,
 html[data-theme="dark"] .prayer-item,
 html[data-theme="dark"] .city-panel,
-html[data-theme="dark"] .qibla-card{
-  background:#151E19!important;border-color:#25332C!important;color:#E7EFE9!important;box-shadow:none!important
+html[data-theme="dark"] .qibla-card,
+html[data-theme="dark"] .wird-card,
+html[data-theme="dark"] .wird-target,
+html[data-theme="dark"] .countdown-container,
+html[data-theme="dark"] .count-chip,
+html[data-theme="dark"] .settings-launch,
+html[data-theme="dark"] .shell-button,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .group-body,
+html[data-theme="dark"] .name-card,
+html[data-theme="dark"] .dhikr-chip,
+html[data-theme="dark"] .tasbih-card,
+html[data-theme="dark"] .tasbih-stats,
+html[data-theme="dark"] .tasbih-targets,
+html[data-theme="dark"] .sheet,
+html[data-theme="dark"] .fav-item,
+html[data-theme="dark"] .fav-entry,
+html[data-theme="dark"] .sheet-actions button,
+html[data-theme="dark"] .share-preview .share-actions button,
+html[data-theme="dark"] .search-hit,
+html[data-theme="dark"] .adhan-battery,
+html[data-theme="dark"] .adhan-pick,
+html[data-theme="dark"] .adhan-toggle,
+html[data-theme="dark"] .adhan-row,
+html[data-theme="dark"] .notif-row{
+  background:var(--surface-1)!important;
+  border-color:var(--line)!important;
+  color:var(--text)!important;
+  box-shadow:none!important;
 }
+html[data-theme="dark"] .shell-button.secondary,
+html[data-theme="dark"] .tasbih-reset,
+html[data-theme="dark"] .note,
+html[data-theme="dark"] .tag,
+html[data-theme="dark"] .salawat-box,
+html[data-theme="dark"] .zikr-fadl,
+html[data-theme="dark"] .count-badge,
+html[data-theme="dark"] .copy-btn,
+html[data-theme="dark"] .tasbih-targets button,
+html[data-theme="dark"] .station-icon,
+html[data-theme="dark"] .adhan-play{
+  background:var(--surface-2)!important;
+  border-color:var(--line)!important;
+  color:var(--text-2)!important;
+}
+
+/* ---------- ٤) الحقول ---------- */
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] option,
+html[data-theme="dark"] .search-box input,
+html[data-theme="dark"] .search-box input:focus,
+html[data-theme="dark"] .chapter-sheet-search input,
+html[data-theme="dark"] .names-search input,
+html[data-theme="dark"] .adhan-row select,
+html[data-theme="dark"] .notif-row select,
+html[data-theme="dark"] .srow select,
+html[data-theme="dark"] .jump-field select,
+html[data-theme="dark"] .jump-field input{
+  background:var(--surface-3)!important;
+  border-color:var(--line-strong)!important;
+  color:var(--text)!important;
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder{color:var(--text-3)!important}
+html[data-theme="dark"] .search-box i{color:var(--accent)!important}
+
+/* ---------- ٥) النصوص: أساسي، ثانوي، وأخضر ---------- */
 html[data-theme="dark"] .verse-text,
 html[data-theme="dark"] .salawat-text,
 html[data-theme="dark"] .zikr-text,
-html[data-theme="dark"] .station-title{color:#E7EFE9!important}
+html[data-theme="dark"] .station-title,
+html[data-theme="dark"] .prayer-name-group,
+html[data-theme="dark"] .next-prayer-name,
+html[data-theme="dark"] .qibla-bearing,
+html[data-theme="dark"] .tasbih-foot,
+html[data-theme="dark"] .tasbih-foot button{color:var(--text)!important}
+
 html[data-theme="dark"] .verse-ref,
 html[data-theme="dark"] .zikr-ref,
 html[data-theme="dark"] .continue-meta,
 html[data-theme="dark"] .status-text,
 html[data-theme="dark"] .times-note,
-html[data-theme="dark"] .location-text-wrapper{color:#9CB0A6!important}
+html[data-theme="dark"] .location-text-wrapper,
+html[data-theme="dark"] .next-prayer-label,
+html[data-theme="dark"] .countdown-label,
+html[data-theme="dark"] .adhan-note,
+html[data-theme="dark"] .adhan-status,
+html[data-theme="dark"] .adhan-dur,
+html[data-theme="dark"] .qibla-hint,
+html[data-theme="dark"] .names-empty,
+html[data-theme="dark"] .updated,
+html[data-theme="dark"] .stat-lbl,
+html[data-theme="dark"] .more-desc,
+html[data-theme="dark"] .more-note,
+html[data-theme="dark"] .tasbih-note{color:var(--text-3)!important}
+
 html[data-theme="dark"] .card-title,
 html[data-theme="dark"] .card-header,
-html[data-theme="dark"] .salawat-card .card-title{color:#BFE4D3!important}
-html[data-theme="dark"] .salawat-box{background:#1B2621!important;border-color:#2c3d34!important}
-html[data-theme="dark"] .zikr-fadl{background:#1B2621!important;border-color:#2c3d34!important;color:#CFE3D8!important}
-html[data-theme="dark"] .zikr-fadl *{color:#CFE3D8!important}
-html[data-theme="dark"] .count-badge{background:#1C3A31!important;border-color:#2b4a3f!important;color:#BFE4D3!important}
-html[data-theme="dark"] .copy-btn{background:#1B2621!important;border-color:#2c3d34!important;color:#9CB0A6!important}
-
-/* الحقول */
-html[data-theme="dark"] input,
-html[data-theme="dark"] select,
-html[data-theme="dark"] textarea,
-html[data-theme="dark"] .search-box input,
-html[data-theme="dark"] .chapter-sheet-search input{background:#1B2621!important;border-color:#2c3d34!important;color:#E7EFE9!important}
-html[data-theme="dark"] input::placeholder{color:#8FA79C!important}
-html[data-theme="dark"] .search-box i{color:#9fd0b9!important}
-
-/* شريط التنقل */
-html[data-theme="dark"] .bottom-nav,
-html[data-theme="dark"] .bottom-nav-fixed{background:rgba(13,19,16,.97)!important;border-color:#1f2b25!important;box-shadow:0 -6px 24px #00000059!important}
-html[data-theme="dark"] .nav-item,
-html[data-theme="dark"] .nav-item-bottom{color:#9CB0A6!important}
-html[data-theme="dark"] .nav-item.active,
-html[data-theme="dark"] .nav-item-bottom.active{color:#8ED0B4!important}
-
-/* صفحة الأذكار */
-html[data-theme="dark"] .header-section{background:linear-gradient(132deg,#07332b,#0a5344)!important;box-shadow:0 10px 25px #00000040!important}
-html[data-theme="dark"] .tab-btn.active{background:#255443!important;border-color:#2f6b52!important;color:#FFFDF6!important}
-html[data-theme="dark"] .chapter-sec{color:#8ED0B4!important}
-html[data-theme="dark"] .chapter-item span{color:#B9A87F!important}
-html[data-theme="dark"] .chapter-sheet-head,
-html[data-theme="dark"] .chapter-sheet{background:#121A16!important}
-html[data-theme="dark"] .chapter-sheet-close{background:#1F2B25!important;color:#DCE8E1!important}
-html[data-theme="dark"] .progress-wrapper,
-html[data-theme="dark"] .progress-bar{background:#1B2621!important}
-html[data-theme="dark"] .progress-text{color:#CFE3D8!important}
-
-/* صفحة المواقيت */
-html[data-theme="dark"] .luxury-bar{background:linear-gradient(132deg,#07332b,#0a5344)!important}
+html[data-theme="dark"] .salawat-card .card-title,
+html[data-theme="dark"] .more-title,
 html[data-theme="dark"] .prayer-time{color:#BFE4D3!important}
-html[data-theme="dark"] .prayer-name-group,
-html[data-theme="dark"] .next-prayer-name{color:#E7EFE9!important}
-html[data-theme="dark"] .next-prayer-label,
-html[data-theme="dark"] .countdown-label{color:#9CB0A6!important}
-html[data-theme="dark"] .countdown{color:#DCC078!important}
-html[data-theme="dark"] .prayer-focus{background:#1B2621!important;border-color:#2c3d34!important}
 
-/* الراديو */
-html[data-theme="dark"] .luxury-header{background:linear-gradient(132deg,#07332b,#0a5344)!important}
-html[data-theme="dark"] .station-icon{background:#1C3A31!important;border-color:#2b4a3f!important}
-html[data-theme="dark"] .play-btn{box-shadow:0 10px 26px #00000059!important}
+/* الأخضر: في الوضع الليلي درجة فاتحة، مش الأخضر الغامق */
+html[data-theme="dark"] .chapter-heading,
+html[data-theme="dark"] .chapter-sheet-head h2,
+html[data-theme="dark"] .chapter-sec,
+html[data-theme="dark"] .continue-label,
+html[data-theme="dark"] .continue-arrow,
+html[data-theme="dark"] .np-icon,
+html[data-theme="dark"] .row-icon,
+html[data-theme="dark"] .name-word,
+html[data-theme="dark"] .adhan-battery i,
+html[data-theme="dark"] .notif-master span,
+html[data-theme="dark"] .sl-icon,
+html[data-theme="dark"] .sheet-head h2,
+html[data-theme="dark"] .sheet-tafsir h3,
+html[data-theme="dark"] .fav-item b,
+html[data-theme="dark"] .fav-entry b,
+html[data-theme="dark"] .read-mark,
+html[data-theme="dark"] .resume-banner i,
+html[data-theme="dark"] .resume-go,
+html[data-theme="dark"] .s-icon,
+html[data-theme="dark"] .card h2,
+html[data-theme="dark"] .qibla-head h2 i,
+html[data-theme="dark"] .qibla-note a,
+html[data-theme="dark"] .qibla-center,
+html[data-theme="dark"] .rose-n,
+html[data-theme="dark"] .more-arrow,
+html[data-theme="dark"] .adhan-head h2,
+html[data-theme="dark"] .tasbih-targets button.active,
+html[data-theme="dark"] .tasbih-count,
+html[data-theme="dark"] .chapter-item span{color:var(--accent)!important}
+html[data-theme="dark"] a{color:var(--accent)!important}
 
-/* التسبيح */
-html[data-theme="dark"] .tasbih-page{background:#0E1512!important;color:#E7EFE9!important}
-html[data-theme="dark"] .tasbih-targets button{background:#1B2621!important;border-color:#2c3d34!important;color:#DCE8E1!important}
-html[data-theme="dark"] .tasbih-targets button.active{background:#255443!important;border-color:#2f6b52!important;color:#FFFDF6!important}
-html[data-theme="dark"] .tasbih-tap{background:conic-gradient(#3f8f6c calc(var(--p,0) * 1%), #1F2B25 0)!important}
-html[data-theme="dark"] .tasbih-tap::after{background:radial-gradient(circle at 50% 40%,#18211C,#121A16)!important;border-color:#26332c!important;box-shadow:none!important}
-html[data-theme="dark"] .tasbih-count{color:#8ED0B4!important}
-html[data-theme="dark"] .tasbih-sub,
-html[data-theme="dark"] .tasbih-note{color:#CFE3D8!important}
-html[data-theme="dark"] .tasbih-foot,
-html[data-theme="dark"] .tasbih-foot button{color:#DCE8E1!important}
-html[data-theme="dark"] .tasbih-foot button{background:#1B2621!important;border-color:#2c3d34!important}
+/* ---------- ٦) الحشوات الملوّنة (بادجات وأشرطة) ---------- */
+html[data-theme="dark"] .zikr-fadl *{color:#CFE3D8!important}
+html[data-theme="dark"] .count-badge{color:#BFE4D3!important}
+html[data-theme="dark"] .hit-ayah{background:#2A2415!important;border-color:#4A3F22!important;color:#E8C877!important}
+html[data-theme="dark"] .progress-wrapper,
+html[data-theme="dark"] .progress-bar{background:var(--surface-3)!important}
+html[data-theme="dark"] .progress-text{color:#CFE3D8!important}
+html[data-theme="dark"] .countdown{color:var(--gold)!important}
 
-/* القبلة */
-html[data-theme="dark"] .qibla-dial{background:radial-gradient(circle at 50% 45%,#1B2621,#121A16 70%)!important;border-color:#26332c!important;box-shadow:inset 0 0 0 8px #131C17,0 6px 18px #00000059!important}
-html[data-theme="dark"] .qibla-rose span{color:#9CB0A6!important}
-html[data-theme="dark"] .qibla-rose::before{border-color:#2b4a3f!important}
-html[data-theme="dark"] .qibla-center{background:#151E19!important;border-color:#2b4a3f!important;color:#8ED0B4!important}
-html[data-theme="dark"] .qibla-bearing{color:#DCE8E1!important}
-html[data-theme="dark"] .qibla-hint{color:#9CB0A6!important}
-html[data-theme="dark"] .calib-text{color:#CFE3D8!important}
+/* ---------- ٧) شريط التنقل ---------- */
+html[data-theme="dark"] .bottom-nav,
+html[data-theme="dark"] .bottom-nav-fixed{
+  background:rgba(13,19,16,.97)!important;
+  border-color:#1f2b25!important;
+  box-shadow:0 -6px 24px #00000059!important;
+}
+html[data-theme="dark"] .nav-item,
+html[data-theme="dark"] .nav-item-bottom{color:var(--text-3)!important}
+html[data-theme="dark"] .nav-item.active,
+html[data-theme="dark"] .nav-item-bottom.active{
+  color:var(--accent)!important;background:#1d2b24!important;border-color:#24332b!important;
+}
 
-/* صفحة المزيد والإعدادات */
-html[data-theme="dark"] .more-card,
-html[data-theme="dark"] .settings-card{background:linear-gradient(135deg,#151E19,#121A16)!important;border-color:#25332C!important;color:#E7EFE9!important}
-html[data-theme="dark"] .more-title{color:#BFE4D3!important}
-html[data-theme="dark"] .more-desc,
-html[data-theme="dark"] .more-note{color:#9CB0A6!important}
-html[data-theme="dark"] .more-arrow{color:#8ED0B4!important}
-html[data-theme="dark"] .settings-row{border-color:#25332C!important}
+/* ---------- ٨) مفاتيح وإعدادات ---------- */
 html[data-theme="dark"] .switch-track{background:#2c3d34!important}
 html[data-theme="dark"] .switch-track.on{background:#2f6b52!important}
+html[data-theme="dark"] .switch-knob{background:#E4EFE8!important}
+html[data-theme="dark"] .settings-row,
+html[data-theme="dark"] .srow{border-color:var(--line)!important}
 
-/* الأذكار: توافق الوضع الليلي مع لوحة الموقع الخضراء */
+/* ---------- ٩) الرئيسية ---------- */
+html[data-theme="dark"] .salawat-card{background:linear-gradient(to bottom,var(--surface-1),var(--surface-2))!important}
+html[data-theme="dark"] .header-section,
+html[data-theme="dark"] .luxury-bar,
+html[data-theme="dark"] .luxury-header{background:linear-gradient(132deg,#07332b,#0a5344)!important;box-shadow:0 10px 25px #00000040!important}
+html[data-theme="dark"] .header-section h1,
+html[data-theme="dark"] .header-section h2,
+html[data-theme="dark"] .header-section p,
+html[data-theme="dark"] .luxury-header *{color:#EAF5EF!important}
+
+/* ---------- ١٠) الأذكار ---------- */
+html[data-theme="dark"] .tab-btn.active{background:#255443!important;border-color:#2f6b52!important;color:#F2FBF6!important}
+html[data-theme="dark"] .chapter-sheet-head,
+html[data-theme="dark"] .chapter-sheet{background:var(--surface-1)!important}
+html[data-theme="dark"] .chapter-sheet-close{background:var(--surface-3)!important;color:var(--text-2)!important}
 html[data-theme="dark"] .page-azkar .adhkar-title,
-html[data-theme="dark"] .page-azkar .adhkar-title i{color:#E7EFE9!important}
+html[data-theme="dark"] .page-azkar .adhkar-title i{color:var(--text)!important}
 html[data-theme="dark"] .page-azkar .progress-summary{color:#B7C9BF!important}
 html[data-theme="dark"] .page-azkar .tabs-container{background:#0F2A23!important;border-color:#1F3B32!important}
-html[data-theme="dark"] .page-azkar .tab-btn{background:#151E19!important;border-color:#25332C!important;color:#DCE8E1!important}
+html[data-theme="dark"] .page-azkar .tab-btn{background:var(--surface-1)!important;border-color:var(--line)!important;color:var(--text-2)!important}
 html[data-theme="dark"] .page-azkar #adhkar-progress,
-html[data-theme="dark"] .page-azkar #adhkar-progress::-webkit-progress-bar{background:#1B2621!important;border-color:#1B2621!important}
+html[data-theme="dark"] .page-azkar #adhkar-progress::-webkit-progress-bar{background:var(--surface-2)!important;border-color:var(--surface-2)!important}
 html[data-theme="dark"] .page-azkar #adhkar-progress::-webkit-progress-value{background:#4FB08F!important}
 html[data-theme="dark"] .page-azkar #adhkar-progress::-moz-progress-bar{background:#4FB08F!important}
 html[data-theme="dark"] .page-azkar .zikr-card.completed{background:#17251F!important;border-color:#2C4438!important}
 html[data-theme="dark"] .page-azkar .dhikr-count{background:#17251F!important;border-color:#2C4438!important;color:#CFE3D8!important}
 html[data-theme="dark"] .page-azkar .dhikr-count b{background:#4FB08F!important;color:#08201A!important}
 
-/* الأذان */
-html[data-theme="dark"] .adhan-toggle,
-html[data-theme="dark"] .adhan-pick,
-html[data-theme="dark"] .adhan-row,
-html[data-theme="dark"] .adhan-row select{background:#151E19!important;border-color:#25332C!important;color:#E7EFE9!important}
+/* ---------- ١١) المواقيت والأذان ---------- */
+html[data-theme="dark"] .prayer-focus{background:var(--surface-2)!important;border-color:var(--line)!important}
 html[data-theme="dark"] .adhan-opt.is-picked .adhan-pick{background:#12332A!important;border-color:#2C6B55!important}
-html[data-theme="dark"] .adhan-play{background:#17251F!important;border-color:#2C4438!important;color:#8ED0B4!important}
-html[data-theme="dark"] .adhan-note,
-html[data-theme="dark"] .adhan-status,
-html[data-theme="dark"] .adhan-dur{color:#9CB0A6!important}
-html[data-theme="dark"] .adhan-head h2{color:#8ED0B4!important}
-html[data-theme="dark"] .adhan-chip{background:#151E19!important;border-color:#25332C!important;color:#CFE3D8!important}
+html[data-theme="dark"] .adhan-chip{background:var(--surface-1)!important;border-color:var(--line)!important;color:var(--text-2)!important}
 html[data-theme="dark"] .adhan-chip[aria-pressed="true"]{background:#2C6B55!important;border-color:#2C6B55!important;color:#F2FBF6!important}
 
-/* ==== إصلاحات الوضع الليلي: مفيش عناصر بيضاء ==== */
-html[data-theme="dark"] .nav-item.active,
-html[data-theme="dark"] .nav-item-bottom.active{background:#1d2b24!important;color:#8ED0B4!important;border-color:#24332b!important}
+/* ---------- ١٢) الراديو ---------- */
+html[data-theme="dark"] .play-btn{box-shadow:0 10px 26px #00000059!important}
+html[data-theme="dark"] .equalizer span,
+html[data-theme="dark"] .eq-bar{background:#4FB08F!important}
+
+/* ---------- ١٣) التسبيح ---------- */
+html[data-theme="dark"] .tasbih-page{background:var(--surface-0)!important;color:var(--text)!important}
+html[data-theme="dark"] .tasbih-targets button.active{background:#255443!important;border-color:#2f6b52!important;color:#F2FBF6!important}
+html[data-theme="dark"] .tasbih-tap{background:conic-gradient(#3f8f6c calc(var(--p,0) * 1%), var(--surface-3) 0)!important}
+html[data-theme="dark"] .tasbih-tap::before{background:linear-gradient(180deg,var(--surface-2),var(--surface-1))!important}
+html[data-theme="dark"] .tasbih-tap::after{
+  background:radial-gradient(circle at 50% 40%,var(--surface-2),var(--surface-1))!important;
+  border-color:var(--line)!important;box-shadow:none!important;
+}
+html[data-theme="dark"] .tasbih-sub{color:#CFE3D8!important}
+html[data-theme="dark"] .tasbih-foot button{background:var(--surface-2)!important;border-color:var(--line)!important}
+
+/* ---------- ١٤) القبلة ---------- */
+html[data-theme="dark"] .qibla-dial{
+  background:radial-gradient(circle at 50% 45%,var(--surface-2),var(--surface-1) 70%)!important;
+  border-color:var(--line)!important;
+  box-shadow:inset 0 0 0 8px #131C17,0 6px 18px #00000059!important;
+}
+html[data-theme="dark"] .qibla-rose span{color:var(--text-3)!important}
+html[data-theme="dark"] .qibla-rose::before{border-color:#2b4a3f!important}
+html[data-theme="dark"] .qibla-center{background:var(--surface-1)!important;border-color:#2b4a3f!important}
+html[data-theme="dark"] .calib-text{color:#CFE3D8!important}
+
+/* ---------- ١٥) المزيد والإعدادات والمصادر ---------- */
+html[data-theme="dark"] .more-card,
+html[data-theme="dark"] .settings-card{background:linear-gradient(135deg,var(--surface-1),var(--surface-2))!important;border-color:var(--line)!important;color:var(--text)!important}
+
+/* ---------- ١٦) صفحة المصحف ---------- */
 html[data-theme="dark"] .mode-btn,
-html[data-theme="dark"] .mode-btn.active{background:#1d2b24!important;color:#8ED0B4!important;border-color:#24332b!important}
-html[data-theme="dark"] .wird-card,
-html[data-theme="dark"] .wird-target,
-html[data-theme="dark"] .fav-entry,
-html[data-theme="dark"] .countdown-container,
-html[data-theme="dark"] .count-chip,
-html[data-theme="dark"] .settings-launch,
-html[data-theme="dark"] .sl-icon,
-html[data-theme="dark"] .shell-button,
-html[data-theme="dark"] .shell-button.secondary{background:#141E19!important;border-color:#24332b!important;color:#D6E9DE!important}
-html[data-theme="dark"] select,
-html[data-theme="dark"] input,
-html[data-theme="dark"] textarea{background:#141E19!important;border-color:#24332b!important;color:#E7EFE9!important}
-html[data-theme="dark"] option{background:#141E19;color:#E7EFE9}
-html[data-theme="dark"] b,
-html[data-theme="dark"] strong{color:#D6E9DE}
-html[data-theme="dark"] .home-shortcut-grid a,
-html[data-theme="dark"] .shortcut,
-html[data-theme="dark"] .card,
-html[data-theme="dark"] .panel{background:#141E19!important;border-color:#24332b!important;color:#D6E9DE!important}
+html[data-theme="dark"] .mode-btn.active{background:var(--surface-2)!important;color:var(--accent)!important;border-color:var(--line)!important}
+html[data-theme="dark"] .sheet-actions button.on,
+html[data-theme="dark"] .share-preview .share-actions button.primary,
+html[data-theme="dark"] .jump-go{background:#2C6B55!important;border-color:#2C6B55!important;color:#F2FBF6!important}
+html[data-theme="dark"] .fav-entry{color:var(--text)!important}
+html[data-theme="dark"] .jump-btn{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.28)!important;color:#F2FBF6!important}
