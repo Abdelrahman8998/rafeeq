@@ -15,7 +15,9 @@
         var dark = document.documentElement.getAttribute('data-theme') === 'dark';
         var btns = document.querySelectorAll('.theme-toggle');
         for (var i = 0; i < btns.length; i++) {
-            btns[i].innerHTML = dark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            // أيقونة واحدة في الوضعين: نص دايرة (نهاري/ليلي). الشمس بترعاتها كانت
+            // بتتقرأ كترس على الشاشة، فالأوضح علامة واحدة والزر نفسه بيغمق في الليلي.
+            btns[i].innerHTML = '<i class="fas fa-circle-half-stroke"></i>';
             btns[i].setAttribute('aria-label', dark ? 'الوضع النهاري' : 'الوضع الليلي');
             btns[i].setAttribute('aria-pressed', dark ? 'true' : 'false');
         }
