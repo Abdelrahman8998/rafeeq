@@ -8,12 +8,16 @@
   const $ = (id) => document.getElementById(id);
   const STORE = 'rafiq.adhan';
   const PLAYED = 'rafiq.adhan.played';
+  // الأذانات الستة: تسجيلات كاملة من إذاعة القرآن الكريم (المنشاوي، رفعت،
+  // مصطفى إسماعيل، النقشبندي، الحصري) ومن تسجيل الشيخ طوبار. كل ملف اتظبط
+  // على نفس الجهارة (-18 LUFS) وبنفس الصيغة اللي التطبيق بيشغلها.
   const TRACKS = [
-    {id:'minshawi', name:'الشيخ محمد صديق المنشاوي', dur:'٣:٠٩', file:'audio/adhan/adhan-minshawi.mp3'},
-    {id:'ismail', name:'الشيخ مصطفى إسماعيل', dur:'٦:٥٤', file:'audio/adhan/adhan-ismail.mp3'},
-    {id:'toubar', name:'الشيخ نصر الدين طوبار', dur:'٤:٤٥', file:'audio/adhan/adhan-toubar.mp3'},
-    {id:'naqshabandy', name:'الشيخ سيد النقشبندي', dur:'٢:٤٤', file:'audio/adhan/adhan-naqshabandy.mp3'},
-    {id:'afasy', name:'الشيخ مشاري راشد العفاسي', dur:'٤:١٣', file:'audio/adhan/adhan-afasy.mp3'}
+    {id:'minshawi', name:'محمد صديق المنشاوي', dur:'٢:٤٤', file:'audio/adhan/adhan-minshawi.mp3'},
+    {id:'refat', name:'محمد رفعت', dur:'٣:١٤', file:'audio/adhan/adhan-refat.mp3'},
+    {id:'ismail', name:'مصطفى إسماعيل', dur:'٣:٠٨', file:'audio/adhan/adhan-ismail.mp3'},
+    {id:'toubar', name:'نصر الدين طوبار', dur:'٤:٢٤', file:'audio/adhan/adhan-toubar.mp3'},
+    {id:'naqshabandy', name:'سيد النقشبندي', dur:'٢:٤٣', file:'audio/adhan/adhan-naqshabandy.mp3'},
+    {id:'husary', name:'محمود خليل الحصري', dur:'٢:٥٩', file:'audio/adhan/adhan-husary.mp3'}
   ];
   const NAMES = {fajr:'الفجر', dhuhr:'الظهر', asr:'العصر', maghrib:'المغرب', isha:'العشاء'};
 

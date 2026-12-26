@@ -1,6 +1,6 @@
 /* رفيق المسلم: عامل خدمة واحد يخزّن التطبيق مرة واحدة ويخدمه من المخزون.
    لا تكرار: كل ملف يتخزن بنسخة واحدة، والبحث يستخدم نفس النسخة. */
-const VERSION = '4.5.6'; // لازم يتغير مع كل إصدار، وإلا المتصفح يفضل يخدم نسخة قديمة
+const VERSION = '4.5.7'; // لازم يتغير مع كل إصدار، وإلا المتصفح يفضل يخدم نسخة قديمة
 const CACHE = 'rafeeq-' + VERSION;
 
 const CORE = [
@@ -44,7 +44,12 @@ const CORE = [
   './js/tasbih-2.0.js',
   './js/adhan-2.0.js',
   './js/home-prayer-1.0.js',
-  './audio/adhan/azan1.mp3',
+  './audio/adhan/adhan-minshawi.mp3',
+  './audio/adhan/adhan-refat.mp3',
+  './audio/adhan/adhan-ismail.mp3',
+  './audio/adhan/adhan-toubar.mp3',
+  './audio/adhan/adhan-naqshabandy.mp3',
+  './audio/adhan/adhan-husary.mp3',
   './quran.json',
   './data/adhkar/index.json',
   './data/adhkar/s-1.json',
