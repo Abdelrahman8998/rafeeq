@@ -317,6 +317,10 @@ html[data-theme="dark"] .dhikr-count b{color:#08201A!important}
 /* أي شريحة لسه شايلة اللون الفاتح في ستايلها المضمّن */
 html[data-theme="dark"] span[style*="#eef5f0"],
 html[data-theme="dark"] span[style*="#EEF5F0"]{background:var(--accent-soft)!important;color:var(--accent)!important}
+html[data-theme="dark"] [style*="#6a887a"],
+html[data-theme="dark"] [style*="#6A887A"]{color:var(--text-3)!important}
+html[data-theme="dark"] .s-desc,
+html[data-theme="dark"] .s-body small{color:var(--text-3)!important}
 html[data-theme="dark"] .calib-text{color:#CFE3D8!important}
 
 /* ---------- ١٥) المزيد والإعدادات والمصادر ---------- */
