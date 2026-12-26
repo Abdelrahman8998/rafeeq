@@ -54,13 +54,18 @@
     events = [...calculate(-1), ...today, ...calculate(1)].filter(x => Number.isFinite(x.when)).sort((a,b) => a.when - b.when);
     // مواقيت ٣ أيام للويدجت: امبارح والنهارده وبكرة.
     const pad = (n) => String(n).padStart(2, '0');
-    const days = [-1, 0, 1].map((delta) => {
+    // ١٥ يوم قدام: الويدجت بياخد منه النهارده وبكرة، والتذكيرات (الضحى، الوتر،
+    // الكهف، الصيام، الأيام البيض) بتحتاج مواقيت الأيام الجاية كلها.
+    const days = [];
+    for (let delta = -1; delta <= 14; delta++) {
       const civil = new Date(+day.year, +day.month - 1, +day.day + delta, 12);
       const actual = new PrayerCalculator.PrayerTimes(coords, civil, params);
       const times = {};
       keys.forEach(key => { times[key] = Number(actual[key]); });
-      return {date: civil.getFullYear() + '-' + pad(civil.getMonth() + 1) + '-' + pad(civil.getDate()), times};
-    });
+      // الشروق مطلوب للويدجت ولحساب وقت الضحى.
+      times.sunrise = Number(actual.sunrise);
+      days.push({date: civil.getFullYear() + '-' + pad(civil.getMonth() + 1) + '-' + pad(civil.getDate()), times});
+    }
     // بنسلّم المواقيت لسكربت الأذان والويدجت.
     window.RafiqTimes = {events, today, place: p, days};
     $('gregorian-date').querySelector('span').textContent = gregFmt.format(now);

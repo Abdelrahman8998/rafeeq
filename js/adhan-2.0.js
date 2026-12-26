@@ -24,7 +24,7 @@
   const store = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} };
 
   const PRAYERS = ['fajr','dhuhr','asr','maghrib','isha'];
-  const settings = Object.assign({master:true, on:false, pick:'minshawi', pre:0, notify:false, adhkar:true, me:true, fasting:false, white:false, qiyam:false, prayers:{}}, load(STORE, {}));
+  const settings = Object.assign({master:true, on:false, pick:'minshawi', pre:0, notify:false, adhkar:true, me:true, fasting:false, white:false, qiyam:false, salawat:false, salawatEvery:120, kahf:false, duha:false, witr:false, prayers:{}}, load(STORE, {}));
   if (!settings.prayers || typeof settings.prayers !== 'object') settings.prayers = {};
   PRAYERS.forEach(k => { if (settings.prayers[k] === undefined) settings.prayers[k] = true; });
   if (!TRACKS.some(t => t.id === settings.pick)) settings.pick = 'minshawi';
@@ -211,8 +211,10 @@
     if (fasting) fasting.checked = !!settings.fasting;
     const white = $('notif-white');
     if (white) white.checked = !!settings.white;
-    const qiyam = $('notif-qiyam');
-    if (qiyam) qiyam.checked = !!settings.qiyam;
+    const witrEl = $('notif-witr');
+    if (witrEl) witrEl.checked = !!settings.witr;
+    const salawatEl = $('notif-salawat');
+    if (salawatEl) salawatEl.checked = !!settings.salawat;
     const on = $('adhan-on');
     if (on) on.checked = !!settings.on;
     const adh = $('adhan-adhkar');
@@ -278,7 +280,11 @@
           me: settings.me !== false,
           fasting: !!settings.fasting,
           white: !!settings.white,
-          qiyam: !!settings.qiyam,
+          salawat: !!settings.salawat,
+          salawatEvery: Number(settings.salawatEvery) || 120,
+          kahf: !!settings.kahf,
+          duha: !!settings.duha,
+          witr: !!settings.witr,
           prayers: settings.prayers
         }));
       } catch {}
@@ -315,43 +321,72 @@
     } catch (e) { return 0; }
   }
 
+  /* التذكيرات كلها من مواقيت التطبيق نفسه (RafiqTimes.days)، مفيش ساعة ثابتة،
+     عشان الفجر والعصر بيتغيروا طول السنة، والصيام والأيام البيض بيمشوا على
+     التاريخ الهجري اللي بيتحسب هنا. */
+  const REM_WEEKDAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  const SALAWAT_TEXT = 'اللهم صل وسلم وبارك على سيدنا محمد.';
+
   function buildReminders() {
     if (settings.master === false) return [];
+    const times = window.RafiqTimes;
+    const days = (times && Array.isArray(times.days)) ? times.days : [];
     const out = [];
     const now = Date.now();
-    const weekdays = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
-    for (let i = 0; i < 8; i++) {
-      const base = new Date();
-      base.setHours(20, 0, 0, 0);
-      base.setDate(base.getDate() + i);
-      if (+base > now && (settings.fasting || settings.white)) {
-        const next = new Date(base.getTime() + 24 * 3600 * 1000);
-        if (settings.fasting && (next.getDay() === 1 || next.getDay() === 4)) {
-          out.push({ at: +base, kind: 'fasting', title: 'صيام بكرة',
-                     body: 'بكرة ' + weekdays[next.getDay()] + '، ناوي تصوم؟' });
-        }
-      }
-      if (settings.qiyam) {
-        const night = new Date();
-        night.setHours(22, 0, 0, 0);
-        night.setDate(night.getDate() + i);
-        if (+night > now) {
-          out.push({ at: +night, kind: 'qiyam', title: 'قيام الليل', body: 'قوم صلّي ركعتين قبل ما تنام.' });
-        }
+    const push = (at, kind, title, body) => {
+      if (!Number.isFinite(at)) return;
+      at = Math.round(at);
+      if (at <= now + 60000) return;
+      out.push({at, kind, title, body});
+    };
+    const H = 3600000;
+
+    // ١) الصلاة على النبي ﷺ كل مدة يختارها المستخدم
+    if (settings.salawat) {
+      const every = Math.max(15, Number(settings.salawatEvery) || 120) * 60000;
+      const limit = now + 36 * H;
+      for (let t = Math.ceil(now / every) * every; t < limit; t += every) {
+        push(t, 'salawat', 'الصلاة على النبي ﷺ', SALAWAT_TEXT);
       }
     }
-    if (settings.white) {
-      for (let i = 1; i <= 40; i++) {
-        const d = new Date();
-        d.setDate(d.getDate() + i);
-        const hd = hijriDay(d);
-        if (hd !== 13 && hd !== 14 && hd !== 15) continue;
-        const ev = new Date(d);
-        ev.setDate(ev.getDate() - 1);
-        ev.setHours(20, 0, 0, 0);
-        if (+ev > now) {
-          out.push({ at: +ev, kind: 'white', title: 'الأيام البيض',
-                     body: 'بكرة ' + hd + ' من الشهر الهجري، من الأيام البيض.' });
+
+    for (let i = 0; i < days.length; i++) {
+      const t = (days[i] && days[i].times) || {};
+      const fajr = Number(t.fajr), sunrise = Number(t.sunrise), dhuhr = Number(t.dhuhr), asr = Number(t.asr), maghrib = Number(t.maghrib);
+      if (!Number.isFinite(fajr)) continue;
+      const dayDate = new Date(fajr);
+      const wd = dayDate.getDay();
+      const prev = (i > 0 && days[i - 1] && days[i - 1].times) || {};
+      const prevMaghrib = Number(prev.maghrib);
+
+      // ٢) سورة الكهف يوم الجمعة
+      if (settings.kahf && wd === 5) {
+        push(fajr + H, 'kahf', 'سورة الكهف', 'النهارده الجمعة، خد لك ورد من سورة الكهف.');
+      }
+
+      // ٣) صلاة الضحى: بعد الشروق، وقبل ما الشمس تعلى (قبل الظهر بـ ٤٥ دقيقة كتير)
+      if (settings.duha && Number.isFinite(sunrise) && Number.isFinite(dhuhr)) {
+        let at = sunrise + 90 * 60000;
+        const cap = dhuhr - 45 * 60000;
+        if (at > cap) at = cap;
+        push(at, 'duha', 'صلاة الضحى', 'وقت الضحى، صلّي ركعتين قبل ما الشمس تعلى.');
+      }
+
+      // ٤) الوتر قبل الفجر
+      if (settings.witr) {
+        push(fajr - 45 * 60000, 'witr', 'الوتر', 'قبل ما الفجر يدخل، اقفل ليلتك بركعة وتر.');
+      }
+
+      // ٥) صيام الاثنين والخميس: تنبيه الليلة اللي قبلها بعد المغرب
+      if (settings.fasting && (wd === 1 || wd === 4) && Number.isFinite(prevMaghrib)) {
+        push(prevMaghrib + 90 * 60000, 'fasting', 'صيام بكرة', 'بكرة ' + REM_WEEKDAYS[wd] + '، ناوي تصوم؟');
+      }
+
+      // ٦) الأيام البيض ١٣–١٥ هجري: تنبيه الليلة اللي قبلها
+      if (settings.white && Number.isFinite(prevMaghrib)) {
+        const hd = hijriDay(dayDate);
+        if (hd === 13 || hd === 14 || hd === 15) {
+          push(prevMaghrib + 90 * 60000, 'white', 'الأيام البيض', 'بكرة ' + hd + ' من الشهر الهجري، من الأيام البيض.');
         }
       }
     }
@@ -360,6 +395,7 @@
   }
 
   window.RafiqReminders = buildReminders;
+  window.RafiqAdhanSync = syncNative;
 
   function check() {
     syncNative();
@@ -464,9 +500,13 @@
       settings.white = e.target.checked; saveSettings(); paint();
       say(settings.white ? 'هنبّهك بالأيام البيض.' : 'تذكير الأيام البيض اتوقف.');
     });
-    bind($('notif-qiyam'), 'change', (e) => {
-      settings.qiyam = e.target.checked; saveSettings(); paint();
-      say(settings.qiyam ? 'هنبّهك بقيام الليل.' : 'تذكير قيام الليل اتوقف.');
+    bind($('notif-witr'), 'change', (e) => {
+      settings.witr = e.target.checked; saveSettings(); paint();
+      say(settings.witr ? 'هنبّهك بالوتر قبل الفجر.' : 'تذكير الوتر اتوقف.');
+    });
+    bind($('notif-salawat'), 'change', (e) => {
+      settings.salawat = e.target.checked; saveSettings(); paint();
+      say(settings.salawat ? 'هنبّهك بالصلاة على النبي.' : 'تذكير الصلاة على النبي اتوقف.');
     });
 
     function askNative(fn) {

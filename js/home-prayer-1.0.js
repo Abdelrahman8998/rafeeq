@@ -42,6 +42,20 @@
         return keys.map(key => ({key, when:Number(actual[key])}));
       };
       events = [...calc(-1), ...calc(0), ...calc(1)].filter(x => Number.isFinite(x.when)).sort((a,b) => a.when - b.when);
+      // ننشر المواقيت زي صفحة المواقيت بالظبط، عشان الويدجت والتذكيرات يتحدّثوا
+      // من الرئيسية كمان مش بس لما المستخدم يفتح صفحة المواقيت.
+      const pad = (n) => String(n).padStart(2, '0');
+      const days = [];
+      for (let delta = -1; delta <= 14; delta++) {
+        const civil = new Date(+day.year, +day.month - 1, +day.day + delta, 12);
+        const actual = new window.PrayerCalculator.PrayerTimes(coords, civil, params);
+        const t = {};
+        keys.forEach(key => { t[key] = Number(actual[key]); });
+        t.sunrise = Number(actual.sunrise);
+        days.push({date: civil.getFullYear() + '-' + pad(civil.getMonth() + 1) + '-' + pad(civil.getDate()), times: t});
+      }
+      window.RafiqTimes = {events, today: events.filter(x => dayFmt.format(x.when) === dayFmt.format(now)), place: city, days};
+      try { if (typeof window.RafiqAdhanSync === 'function') window.RafiqAdhanSync(); } catch (e) {}
     }
 
     function update() {
