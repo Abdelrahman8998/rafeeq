@@ -472,6 +472,26 @@
     function askNative(fn) {
       try { if (window.RafiqNative && RafiqNative[fn]) RafiqNative[fn](); } catch (e) {}
     }
+
+    /*
+     * إذنين بس، وكل واحد بيظهر لوحده وبس لو ناقص فعلاً:
+     * البطارية (عشان الأذان يوصل والتطبيق مقفول) والمنبهات الدقيقة (عشان يجي في وقته).
+     * مفيش أي حاجة بتظهر من غير ما المستخدم يفتح الإعدادات دي بنفسه.
+     */
+    function refreshPerms() {
+      const box = document.getElementById('adhan-perms');
+      if (!box) return;
+      let st = null;
+      try { st = JSON.parse(RafiqNative.permissionState()); } catch (e) { return; }
+      if (!st) return;
+      const batt = document.getElementById('adhan-battery');
+      const exact = document.getElementById('adhan-exact');
+      const showBatt = st.battery === 'settings';
+      const showExact = st.exact_alarm === 'settings';
+      if (batt) batt.hidden = !showBatt;
+      if (exact) exact.hidden = !showExact;
+      box.hidden = !(showBatt || showExact);
+    }
     function ensureNotify() {
       if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
         try { Notification.requestPermission(); } catch (e) {}
@@ -495,7 +515,7 @@
     });
 
     const opener = $('adhan-open');
-    if (opener) opener.addEventListener('click', () => { $('adhanSheet').hidden = false; paint(); });
+    if (opener) opener.addEventListener('click', () => { $('adhanSheet').hidden = false; refreshPerms(); paint(); });
     const sheetEl = $('adhanSheet');
     if (sheetEl) sheetEl.addEventListener('click', (e) => { if (e.target === sheetEl) closeAdhanSheet(); });
 
@@ -529,7 +549,8 @@
     paint();
     setInterval(check, 15000);
     check();
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+    refreshPerms();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { check(); refreshPerms(); } });
   }
 
   window.RafiqAdhan = {check, stop, get settings() { return settings; }};
