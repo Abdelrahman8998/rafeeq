@@ -302,7 +302,7 @@
     // بيانات الويدجت: مواقيت النهارده وبكرة
     if (typeof bridge.setPrayerDays === 'function' && Array.isArray(times.days)) {
       try {
-        bridge.setPrayerDays(JSON.stringify({city: (times.place && times.place.name) || '', days: times.days}));
+        bridge.setPrayerDays(JSON.stringify({city: (times.place && times.place.name) || '', days: times.days, hijri: hijriDay(new Date())}));
       } catch {}
     }
   }

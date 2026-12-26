@@ -2,6 +2,15 @@
 (function () {
     var KEY = 'rafeeq.theme';
 
+    // الويدجت في الشاشة الرئيسية بيلبس نفس وضع التطبيق.
+    function tellNative() {
+        try {
+            if (window.RafiqNative && RafiqNative.setTheme) {
+                RafiqNative.setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+            }
+        } catch (e) {}
+    }
+
     function paint() {
         var dark = document.documentElement.getAttribute('data-theme') === 'dark';
         var btns = document.querySelectorAll('.theme-toggle');
@@ -20,10 +29,12 @@
         document.body.classList.toggle('dark-mode', dark);
         try { localStorage.setItem(KEY, dark ? 'dark' : 'light'); } catch (e) {}
         paint();
+        tellNative();
     };
 
     document.addEventListener('DOMContentLoaded', function () {
         if (document.documentElement.getAttribute('data-theme') === 'dark') document.body.classList.add('dark-mode');
         paint();
+        tellNative();
     });
 })();
