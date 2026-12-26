@@ -1,6 +1,6 @@
 /* رفيق المسلم: عامل خدمة واحد يخزّن التطبيق مرة واحدة ويخدمه من المخزون.
    لا تكرار: كل ملف يتخزن بنسخة واحدة، والبحث يستخدم نفس النسخة. */
-const VERSION = '4.5.3'; // لازم يتغير مع كل إصدار، وإلا المتصفح يفضل يخدم نسخة قديمة
+const VERSION = '4.5.4'; // لازم يتغير مع كل إصدار، وإلا المتصفح يفضل يخدم نسخة قديمة
 const CACHE = 'rafeeq-' + VERSION;
 
 const CORE = [
@@ -23,10 +23,9 @@ const CORE = [
   './assets/app-2.0.css',
   './assets/safe-area-1.0.css',
   './assets/dark-2.0.css',
-  './assets/fa/css/all.min.css',
-  './assets/fa/webfonts/fa-solid-900.woff2',
+  './assets/fa/css/icons.css',
+  './assets/fa/webfonts/fa-solid-subset.woff2',
   './assets/fa/webfonts/fa-regular-400.woff2',
-  './assets/fa/webfonts/fa-brands-400.woff2',
   './assets/fonts/cairo-arabic.woff2',
   './assets/fonts/cairo-latin.woff2',
   './assets/fonts/amiri-quran-arabic.woff2',
@@ -45,7 +44,7 @@ const CORE = [
   './js/adhan-2.0.js',
   './js/home-prayer-1.0.js',
   './audio/adhan/azan1.mp3',
-  './quran.js',
+  './quran.json',
   './data/adhkar/index.json',
   './data/adhkar/s-1.json',
   './data/adhkar/s-2.json',

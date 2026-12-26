@@ -64,12 +64,17 @@
       const next = events.find(x => x.when > +now);
       if (!next) { nameEl.textContent = 'غير متاحة'; timeEl.textContent = '––'; leftEl.textContent = ''; return; }
       const tomorrow = dayFmt.format(next.when) !== dayFmt.format(now);
-      nameEl.textContent = names[next.key] + (tomorrow ? ' (بكرة)' : '');
-      timeEl.textContent = timeFmt.format(next.when);
+      const nameText = names[next.key] + (tomorrow ? ' (بكرة)' : '');
+      const timeText = timeFmt.format(next.when);
       const total = Math.max(0, Math.ceil((next.when - now) / 1000));
       const h = Math.floor(total / 3600), m = Math.floor(total / 60) % 60, s = total % 60;
-      leftEl.textContent = h > 0 ? ('باقي ' + ar(h) + 'س ' + ar(m) + 'د') : ('باقي ' + ar(m) + 'د ' + ar(s) + 'ث');
-      card.setAttribute('aria-label', 'الصلاة القادمة: ' + names[next.key] + ' الساعة ' + timeFmt.format(next.when));
+      const leftText = h > 0 ? ('باقي ' + ar(h) + 'س ' + ar(m) + 'د') : ('باقي ' + ar(m) + 'د ' + ar(s) + 'ث');
+      // كل ثانية بنكتب بس اللي اتغير فعلاً، بدل ما نلمس الـ DOM كله كل ثانية.
+      if (nameEl.textContent !== nameText) nameEl.textContent = nameText;
+      if (timeEl.textContent !== timeText) timeEl.textContent = timeText;
+      if (leftEl.textContent !== leftText) leftEl.textContent = leftText;
+      const label = 'الصلاة القادمة: ' + names[next.key] + ' الساعة ' + timeText;
+      if (card.getAttribute('aria-label') !== label) card.setAttribute('aria-label', label);
     }
 
     update();

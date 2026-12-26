@@ -85,7 +85,8 @@
     const now = new Date();
     const ms = +now;
     calendar(now);
-    $('liveClock').textContent = timeFmt.format(now);
+    const clockText = timeFmt.format(now);
+    if ($('liveClock').textContent !== clockText) $('liveClock').textContent = clockText;
     const next = events.find(x => x.when > ms);
     const key = next ? next.key : '';
     if (key !== active || !$('next-prayer-name').textContent.trim()) {
@@ -95,7 +96,8 @@
     }
     const nextDay = next && dayFmt.format(next.when) !== dayFmt.format(now);
     $('prayer-' + key)?.classList.toggle('active', !nextDay);
-    $('next-day').textContent = next ? (nextDay ? 'غدًا • ' : '') + timeFmt.format(next.when) : '';
+    const nextDayText = next ? (nextDay ? 'غدًا • ' : '') + timeFmt.format(next.when) : '';
+    if ($('next-day').textContent !== nextDayText) $('next-day').textContent = nextDayText;
     let seconds = next ? Math.ceil((next.when - ms) / 1000) : 0;
     const parts = [Math.floor(seconds / 3600),Math.floor(seconds / 60)%60,seconds%60];
     ['count-hours','count-minutes','count-seconds'].forEach((id,i) => {
