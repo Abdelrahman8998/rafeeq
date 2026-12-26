@@ -36,7 +36,7 @@ for dirpath, _, files in os.walk('.'):
                 used.add(m)
 
 css = open('assets/fa/css/all.min.css', encoding='utf-8').read()
-rules = re.findall(r'((?:\.fa-[a-z0-9-]+:before,?)+)\{content:"\\([0-9a-f]{4,5})"\}', css)
+rules = re.findall(r'((?:\.fa-[a-z0-9-]+:before,?)+)\{content:"\\([0-9a-f]{2,5})"\}', css)
 by_name = {}
 for sels, code in rules:
     for n in re.findall(r'\.(fa-[a-z0-9-]+):before', sels):

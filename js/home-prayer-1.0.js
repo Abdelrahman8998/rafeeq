@@ -16,7 +16,16 @@
     const card = document.getElementById('nextPrayerCard');
     if (!card || !window.PrayerCalculator) return;
 
-    const city = cityOK(load('city')) ? load('city') : fallback;
+    // لو مفيش موقع محفوظ بنحسب على القاهرة بس بنقول للمستخدم بصراحة إن دي
+    // مواقيت مدينة افتراضية — نفس حالة صفحة المواقيت.
+    const savedCity = cityOK(load('city')) ? load('city') : null;
+    const city = savedCity || fallback;
+    const cityEl = document.getElementById('npCityName');
+    if (cityEl) cityEl.textContent = savedCity ? savedCity.name : 'حدّد موقعك';
+    if (card) {
+      card.classList.toggle('needs-location', !savedCity);
+      if (!savedCity) card.setAttribute('title', 'حدّد موقعك — المواقيت دي لمدينة افتراضية');
+    }
     const savedMethod = load('method');
     const madhab = load('asr') === 'hanafi' ? 'hanafi' : 'shafi';
     const timeFmt = new Intl.DateTimeFormat('ar-EG', {timeZone:city.timezone, hour:'numeric', minute:'2-digit', hour12:true});

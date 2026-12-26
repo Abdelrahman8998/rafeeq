@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <script src="js/safe-area-1.0.js?v=4.5.4"></script>
+    <script src="js/safe-area-1.0.js?v=4.5.5"></script>
     <title>الراديو</title>
 
 
@@ -408,12 +408,12 @@
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/icons.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=4.5.4">
-    <link rel="stylesheet" href="assets/refinements-1.4.css?v=4.5.4">
-    <script defer src="js/pwa-1.9.js?v=4.5.4"></script>
-    <link rel="stylesheet" href="assets/app-2.0.css?v=4.5.4">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=4.5.4">
-    <link rel="stylesheet" href="assets/safe-area-1.0.css?v=4.5.4">
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=4.5.5">
+    <link rel="stylesheet" href="assets/refinements-1.4.css?v=4.5.5">
+    <script defer src="js/pwa-1.9.js?v=4.5.5"></script>
+    <link rel="stylesheet" href="assets/app-2.0.css?v=4.5.5">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=4.5.5">
+    <link rel="stylesheet" href="assets/safe-area-1.0.css?v=4.5.5">
 </head>
 <body class="page-radio">
 
@@ -456,11 +456,11 @@
 
     <nav aria-label="أقسام التطبيق" class="bottom-nav-fixed">
     <div class="nav-inner">
-        <a href="index.html?v=4.5.4" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
-        <a href="quran.html?v=4.5.4" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
-        <a href="azkar.html?v=4.5.4" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
-        <a href="prayer.html?v=4.5.4" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
-        <a href="more.html?v=4.5.4" class="nav-item-bottom active" aria-current="page"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
+        <a href="index.html?v=4.5.5" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+        <a href="quran.html?v=4.5.5" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+        <a href="azkar.html?v=4.5.5" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+        <a href="prayer.html?v=4.5.5" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
+        <a href="more.html?v=4.5.5" class="nav-item-bottom active" aria-current="page"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
     </div>
 </nav>
 
@@ -476,7 +476,12 @@
         let started = false;
         let playAttempt = 0;
         let connectionTimer;
-        const cairoStream = 'https://radio.xecod.com/station/quran-cairo';
+        // المصدر الأساسي، وبعده بديل لو الأول ردّ بمنع أو ما استجابش.
+        const streams = [
+            'https://radio.xecod.com/station/quran-cairo',
+            'https://qurango.net/radio/tarateel'
+        ];
+        let streamIndex = 0;
         function updateStatus(msg, isError = false) {
             statusText.textContent = msg;
             statusText.classList.toggle('error', isError);
@@ -510,9 +515,22 @@
             playBtn.setAttribute('aria-label','إلغاء الاتصال بالبث');
             playIcon.className='fas fa-stop';
             updateStatus('جارٍ الاتصال بالبث…');
-            audio.src = cairoStream;
+            tryStream(attempt, 0);
+        }
+
+        // بنجرّب المصادر واحد ورا التاني. لو كلها فشلت بنقول إن البث نفسه مش
+        // متاح دلوقتي — مش بنحمّل المستخدم مسؤولية اتصاله.
+        function tryStream(attempt, index) {
+            if (attempt !== playAttempt) return;
+            if (index >= streams.length) {
+                stop('البث مش متاح دلوقتي من المصدر. جرّب تاني بعد شوية.', true);
+                return;
+            }
+            streamIndex = index;
+            audio.src = streams[index];
+            clearTimeout(connectionTimer);
             connectionTimer = setTimeout(() => {
-                if (attempt === playAttempt && connecting) stop('البث لم يستجب. أعد المحاولة.', true);
+                if (attempt === playAttempt && connecting) tryStream(attempt, index + 1);
             }, 12000);
             audio.play().then(() => {
                 if (attempt !== playAttempt) return;
@@ -522,11 +540,14 @@
                 setUI(true);
                 updateStatus('مباشر • البث يعمل الآن');
             }).catch(() => {
-                if (attempt === playAttempt) stop('تعذّر تشغيل البث. تحقّق من الاتصال وأعد المحاولة.', true);
+                if (attempt !== playAttempt) return;
+                clearTimeout(connectionTimer);
+                tryStream(attempt, index + 1);
             });
         }
         audio.addEventListener('error', () => {
-            if (connecting || started) stop('تعذّر تشغيل البث. تحقّق من الاتصال وأعد المحاولة.', true);
+            if (connecting) { clearTimeout(connectionTimer); tryStream(playAttempt, streamIndex + 1); return; }
+            if (started) stop('انقطع البث. اضغط تشغيل للمحاولة مرة أخرى.', true);
         });
         audio.addEventListener('ended', () => {
             if (started) stop('انقطع البث. اضغط تشغيل للمحاولة مرة أخرى.', true);
@@ -536,6 +557,6 @@
         setUI(false);
 
     </script>
-<script src="js/theme-2.0.js?v=4.5.4"></script>
+<script src="js/theme-2.0.js?v=4.5.5"></script>
 </body>
 </html>

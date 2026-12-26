@@ -1,9 +1,14 @@
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const names = {fajr:'الفجر', dhuhr:'الظهر', asr:'العصر', maghrib:'المغرب', isha:'العشاء'};
-  const icons = {fajr:'cloud-moon', dhuhr:'sun', asr:'cloud-sun', maghrib:'cloud-sun', isha:'moon'};
-  const keys = Object.keys(names);
+  // أسماء المواقيت للعرض: الشروق بين الفجر والظهر.
+  const names = {fajr:'الفجر', sunrise:'الشروق', dhuhr:'الظهر', asr:'العصر', maghrib:'المغرب', isha:'العشاء'};
+  // كل أيقونة هنا لازم تكون موجودة في assets/fa/css/icons.css (بيتولّد من
+  // tools/subset-icons.py). الأسماء دي بتتقري من كل ملفات html/js.
+  const icons = {fajr:'fas fa-cloud-moon', sunrise:'fas fa-mountain-sun', dhuhr:'fas fa-sun', asr:'fas fa-cloud-sun', maghrib:'fas fa-circle-half-stroke', isha:'fas fa-moon'};
+  // المواقيت اللي بتتحسب وبيأذن لها. الشروق مش صلاة، فمش داخل في الحساب ولا
+  // في «الصلاة القادمة» ولا في خطة الأذان، بس بيتعرض في القائمة.
+  const keys = ['fajr','dhuhr','asr','maghrib','isha'];
   const cities = {name:'القاهرة، مصر', latitude:30.0444, longitude:31.2357, timezone:'Africa/Cairo'};
   const methods = {Egyptian:'الهيئة المصرية العامة للمساحة', MuslimWorldLeague:'رابطة العالم الإسلامي', UmmAlQura:'أم القرى', NorthAmerica:'أمريكا الشمالية (ISNA)', Karachi:'جامعة العلوم الإسلامية بكراتشي', Dubai:'دبي', Kuwait:'الكويت', Qatar:'قطر', Singapore:'سنغافورة', Turkey:'تركيا'};
   const load = (key) => { try { return JSON.parse(localStorage.getItem('rafiq.' + key)); } catch { return null; } };
@@ -19,7 +24,7 @@
   if (savedMethod && !Object.hasOwn(methods, savedMethod)) savedMethod = '';
   let madhab = load('asr') === 'hanafi' ? 'hanafi' : 'shafi';
   let calendarKey = '', zoneKey = '', timeFmt, gregFmt, hijriFmt, dayFmt;
-  let today = [], events = [], active = '', searched = [], placeRequest = 0;
+  let today = [], events = [], active = '', searched = [], placeRequest = 0, sunriseToday = NaN;
   function fmt(zone) {
     if (zoneKey === zone) return;
     zoneKey = zone;
@@ -66,6 +71,8 @@
       times.sunrise = Number(actual.sunrise);
       days.push({date: civil.getFullYear() + '-' + pad(civil.getMonth() + 1) + '-' + pad(civil.getDate()), times});
     }
+    // الشروق بتاع النهارده (اليوم اللي في نص الأيام: -١ و +١٤ حواليه).
+    sunriseToday = (days.length > 1 && Number.isFinite(Number(days[1].times.sunrise))) ? Number(days[1].times.sunrise) : NaN;
     // بنسلّم المواقيت لسكربت الأذان والويدجت.
     window.RafiqTimes = {events, today, place: p, days};
     $('gregorian-date').querySelector('span').textContent = gregFmt.format(now);
@@ -76,8 +83,14 @@
   }
   function renderTimes() {
     const box = $('prayers-list');
-    box.innerHTML = today.map(({key,when}) => `<div class="prayer-item" id="prayer-${key}">
-      <div class="prayer-name-group"><i class="fas fa-${icons[key]} prayer-icon" aria-hidden="true"></i><span>${names[key]}</span></div>
+    // صفوف الشاشة: الفجر، الشروق، الظهر، العصر، المغرب، العشاء.
+    const rows = [];
+    today.forEach(row => {
+      rows.push(row);
+      if (row.key === 'fajr') rows.push({key:'sunrise', when:sunriseToday});
+    });
+    box.innerHTML = rows.map(({key,when}) => `<div class="prayer-item" id="prayer-${key}">
+      <div class="prayer-name-group"><i class="${icons[key]} prayer-icon" aria-hidden="true"></i><span>${names[key]}</span></div>
       <div class="time-control-group"><span class="prayer-time">${Number.isFinite(when) ? timeFmt.format(when) : 'غير متاح'}</span></div>
     </div>`).join('');
   }

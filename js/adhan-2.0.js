@@ -107,7 +107,7 @@
       audio.addEventListener('error', () => {
         playing = null;
         paint();
-        say('تعذّر تشغيل الصوت. اتأكد إن الملفات نزلت وانت متصل بالإنترنت أول مرة.');
+        say('تعذّر تشغيل الصوت. جرّب تاني.');
       });
     }
     return audio;

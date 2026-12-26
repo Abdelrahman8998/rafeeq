@@ -174,3 +174,6 @@ body{--primary-gradient:linear-gradient(132deg,#095b4e 0%,#087762 100%);--bg-col
 .page-radio .station-option:has(input:focus-visible){outline:2px solid #bb933c;outline-offset:2px}
 .station-option input{accent-color:#0a6c58;width:16px;height:16px;margin:0;flex:none;}
 .station-option small{color:#4f6d60;font-size:.69rem;margin-inline-start:4px}
+
+/* الصفر: دايرة مقفولة بدل المربع الصغير اللي بيرسمه خط Cairo */
+.num-zero{display:inline-block;width:.52em;height:.66em;border:.1em solid currentColor;border-radius:50%;box-sizing:border-box;vertical-align:-.04em}

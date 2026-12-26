@@ -35,11 +35,11 @@
     function paint() {
         var percent = state.target ? Math.min(100, Math.round(100 * state.count / state.target)) : 0;
         tapEl.style.setProperty('--p', String(percent));
-        document.getElementById('tasbihCount').textContent = arabicNum(state.count);
+        document.getElementById('tasbihCount').innerHTML = window.rafeeqNum ? rafeeqNum(state.count) : arabicNum(state.count);
         document.getElementById('tasbihSub').textContent = 'من ' + arabicNum(state.target);
         document.getElementById('tasbihDhikr').textContent = DHIKR[state.dhikr];
-        document.getElementById('tasbihRounds').textContent = arabicNum(state.rounds);
-        document.getElementById('tasbihTotal').textContent = arabicNum(state.total);
+        document.getElementById('tasbihRounds').innerHTML = window.rafeeqNum ? rafeeqNum(state.rounds) : arabicNum(state.rounds);
+        document.getElementById('tasbihTotal').innerHTML = window.rafeeqNum ? rafeeqNum(state.total) : arabicNum(state.total);
         var targets = document.querySelectorAll('.tasbih-targets button');
         for (var i = 0; i < targets.length; i++) {
             targets[i].classList.toggle('active', Number(targets[i].dataset.target) === state.target);
