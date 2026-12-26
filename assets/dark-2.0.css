@@ -113,7 +113,7 @@ html[data-theme="dark"] .notif-row{
 }
 html[data-theme="dark"] .shell-button.secondary,
 html[data-theme="dark"] .tasbih-reset,
-html[data-theme="dark"] .note,
+/* .note سطر صغير تحت المحتوى، مش سطح: من غير خلفية ولا حدود */
 html[data-theme="dark"] .tag,
 html[data-theme="dark"] .salawat-box,
 html[data-theme="dark"] .zikr-fadl,
