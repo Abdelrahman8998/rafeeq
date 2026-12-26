@@ -100,7 +100,7 @@
     const parts = [Math.floor(seconds / 3600),Math.floor(seconds / 60)%60,seconds%60];
     ['count-hours','count-minutes','count-seconds'].forEach((id,i) => {
       const target=$(id);
-      const text=next?String(parts[i]).padStart(2,'0'):'––';
+      const text=next?String(parts[i]).padStart(2,'0').replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]):'––';
       if(target.textContent!==text) target.textContent=text;
     });
   }

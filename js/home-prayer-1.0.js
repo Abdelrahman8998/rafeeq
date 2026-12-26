@@ -72,6 +72,16 @@
       card.setAttribute('aria-label', 'الصلاة القادمة: ' + names[next.key] + ' الساعة ' + timeFmt.format(next.when));
     }
 
+    // سطر الموقع جوه بطاقة الصلاة القادمة: أول مرة المستخدم بيفتح التطبيق ميكونش
+    // محدد موقع، فلازم يعرف إن المواقيت دي لمدينة افتراضية وإنه يقدر يغيّرها.
+    const cityEl = document.getElementById('npCity');
+    if (cityEl) {
+      const saved = cityOK(load('city')) ? load('city') : null;
+      cityEl.textContent = saved
+        ? saved.name
+        : 'المواقيت الافتراضية لـ' + city.name + ' — اضغط لتحديد موقعك';
+    }
+
     update();
     setInterval(update, 1000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
