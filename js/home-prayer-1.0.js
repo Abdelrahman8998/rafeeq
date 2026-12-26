@@ -79,7 +79,7 @@
       const saved = cityOK(load('city')) ? load('city') : null;
       cityEl.textContent = saved
         ? saved.name
-        : 'المواقيت الافتراضية لـ' + city.name + ' — اضغط لتحديد موقعك';
+        : 'المواقيت الافتراضية: ' + city.name + ' — اضغط لتحديد موقعك';
     }
 
     update();
