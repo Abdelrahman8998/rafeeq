@@ -9,8 +9,8 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Cairo,sans-serif}
 .sheet{width:390px;margin:0 auto;padding:20px 15px 26px;display:flex;flex-direction:column;gap:14px}
-.sheet.light{background:radial-gradient(120% 80% at 20% 0%,#eaf7f0 0%,#bfe0d1 45%,#7fb59e 100%)}
-.sheet.dark{background:radial-gradient(120% 80% at 20% 0%,#122e27 0%,#0c211c 45%,#071512 100%)}
+.sheet.light{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.02)),radial-gradient(120% 90% at 15% 5%,#f6e7c8 0%,#dcc7a4 30%,#9fb9a6 62%,#6d9184 100%)}
+.sheet.dark{background:linear-gradient(180deg,rgba(4,12,10,.10),rgba(4,12,10,.55)),radial-gradient(120% 90% at 15% 5%,#2b4b5e 0%,#17323a 35%,#0d1f1c 70%,#060f0d 100%)}
 .h{font-size:11.5px;font-weight:800;letter-spacing:.4px}
 .sheet.light .h{color:#0a3d31}.sheet.dark .h{color:#cfe6da}
 .mono{font-variant-numeric:tabular-nums}
@@ -30,8 +30,8 @@ body{font-family:Cairo,sans-serif}
 .w .bar i{display:block;height:100%;width:62%;border-radius:4px}
 .w .foot{display:flex;gap:4px;margin-top:9px}
 .w .cell{flex:1;text-align:center;border-radius:12px;padding:4px 0 5px}
-.w .cell b{display:block;font-size:9px;font-weight:700}
-.w .cell i{display:block;font-size:12.5px;font-weight:800;font-style:normal;margin-top:1px}
+.w .cell b{display:block;font-size:8.4px;font-weight:700}
+.w .cell i{display:block;font-size:11.6px;font-weight:800;font-style:normal;margin-top:1px}
 /* الحالة القادمة */
 .w .cell.on{position:relative}
 .w .cell.on::before{content:"";position:absolute;top:0;right:50%;transform:translateX(50%);width:16px;height:2px;border-radius:2px}
@@ -88,6 +88,7 @@ body{font-family:Cairo,sans-serif}
     </div>
     <div class="foot">
       <div class="cell"><b>الفجر</b><i class="mono">٥:٠٤</i></div>
+      <div class="cell"><b>الشروق</b><i class="mono">٦:١٩</i></div>
       <div class="cell"><b>الظهر</b><i class="mono">١١:٥٦</i></div>
       <div class="cell"><b>العصر</b><i class="mono">٣:٠٧</i></div>
       <div class="cell on"><b>المغرب</b><i class="mono">٥:١٢</i></div>
@@ -99,7 +100,7 @@ body{font-family:Cairo,sans-serif}
     <div class="lead"><div class="pname" style="font-size:11px">المغرب</div><div class="big mono">٥:١٢<small>م</small></div></div>
     <div class="row2">
       <div class="cd">باقي ٢ س ١٥ د</div>
-      <div class="times"><span>٥:٠٤</span><span>١١:٥٦</span><span>٣:٠٧</span><span style="color:#0A6C58;font-weight:800">٥:١٢</span><span>٦:٣٥</span></div>
+      <div class="times"><span>٥:٠٤</span><span>٦:١٩</span><span>١١:٥٦</span><span>٣:٠٧</span><span style="color:#0A6C58;font-weight:800">٥:١٢</span><span>٦:٣٥</span></div>
     </div>
   </div>
 </div>
@@ -114,6 +115,7 @@ body{font-family:Cairo,sans-serif}
     </div>
     <div class="foot">
       <div class="cell"><b>الفجر</b><i class="mono">٥:٠٤</i></div>
+      <div class="cell"><b>الشروق</b><i class="mono">٦:١٩</i></div>
       <div class="cell"><b>الظهر</b><i class="mono">١١:٥٦</i></div>
       <div class="cell"><b>العصر</b><i class="mono">٣:٠٧</i></div>
       <div class="cell on"><b>المغرب</b><i class="mono">٥:١٢</i></div>
@@ -125,7 +127,7 @@ body{font-family:Cairo,sans-serif}
     <div class="lead"><div class="pname" style="font-size:11px">المغرب</div><div class="big mono">٥:١٢<small>م</small></div></div>
     <div class="row2">
       <div class="cd">باقي ٢ س ١٥ د</div>
-      <div class="times"><span>٥:٠٤</span><span>١١:٥٦</span><span>٣:٠٧</span><span style="color:#8EE0BE;font-weight:800">٥:١٢</span><span>٦:٣٥</span></div>
+      <div class="times"><span>٥:٠٤</span><span>٦:١٩</span><span>١١:٥٦</span><span>٣:٠٧</span><span style="color:#8EE0BE;font-weight:800">٥:١٢</span><span>٦:٣٥</span></div>
     </div>
   </div>
 </div>
