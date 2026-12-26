@@ -349,3 +349,91 @@ html[data-theme="dark"] .next-prayer-card .np-name,
 html[data-theme="dark"] .next-prayer-card .np-time b{color:#F0F6F2!important}
 html[data-theme="dark"] .next-prayer-card .np-time small{color:#C6B077!important}
 html[data-theme="dark"] .next-prayer-card .np-icon{background:rgba(224,198,127,.14)!important;color:#E0C67F!important}
+
+/* =====================================================================
+   ١٩) لوحة الرئيسية: مستويات واضحة بين الصفحة والكارت والداخل،
+   مريحة للعين في الوضعين، ومن غير أي سطح فاتح في الوضع الليلي.
+   ===================================================================== */
+body.page-home{
+  --home-page:#EEF4F0;
+  --home-card:#FFFFFF;
+  --home-inner:#F4F9F6;
+  --home-line:#DCE8E1;
+  --home-text:#14261F;
+  --home-muted:#5C7A6C;
+  --home-accent:#0A6C58;
+  --home-gold:#8A6A1F;
+  background:var(--home-page)!important;
+  color:var(--home-text)!important;
+}
+html[data-theme="dark"] body.page-home{
+  --home-page:#0B1210;
+  --home-card:#141E19;
+  --home-inner:#1C2721;
+  --home-line:#27342C;
+  --home-text:#E7EFEA;
+  --home-muted:#9DB2A7;
+  --home-accent:#7FD3B2;
+  --home-gold:#DCC078;
+}
+body.page-home .shell-card,
+body.page-home .modern-card,
+body.page-home .continue-card,
+body.page-home .shortcut,
+body.page-home .home-shortcut-grid a,
+body.page-home .salawat-card{
+  background:var(--home-card)!important;
+  border-color:var(--home-line)!important;
+  color:var(--home-text)!important;
+  box-shadow:0 2px 10px rgba(10,40,32,.06)!important;
+}
+html[data-theme="dark"] body.page-home .shell-card,
+html[data-theme="dark"] body.page-home .modern-card,
+html[data-theme="dark"] body.page-home .continue-card,
+html[data-theme="dark"] body.page-home .shortcut,
+html[data-theme="dark"] body.page-home .home-shortcut-grid a,
+html[data-theme="dark"] body.page-home .salawat-card{
+  box-shadow:0 2px 12px rgba(0,0,0,.35)!important;
+}
+body.page-home .salawat-box,
+body.page-home .count-chip,
+body.page-home .date-badge,
+body.page-home .continue-icon,
+body.page-home .home-shortcut-grid a span{
+  background:var(--home-inner)!important;
+  border-color:var(--home-line)!important;
+  color:var(--home-text)!important;
+}
+body.page-home .card-title,
+body.page-home .continue-label,
+body.page-home .more-arrow,
+body.page-home .resume-go{color:var(--home-accent)!important}
+body.page-home .continue-meta,
+body.page-home .more-desc,
+body.page-home .times-note,
+body.page-home .salawa-label,
+body.page-home .section-head small{color:var(--home-muted)!important}
+body.page-home .verse-text,
+body.page-home .salawat-text{color:var(--home-text)!important}
+body.page-home .verse-ref{color:var(--home-muted)!important}
+
+/* بطاقة الصلاة القادمة: كريمي في النهاري، سطح غامق بلمسة ذهبية في الليلي */
+body.page-home .next-prayer-card{
+  background:linear-gradient(135deg,#FCF7E9 0%,#F3E9CF 100%)!important;
+  border-color:#D9C58C!important;
+  color:#0A4B3C!important;
+}
+body.page-home .next-prayer-card .np-label{color:#6B5A2A!important}
+body.page-home .next-prayer-card .np-name,
+body.page-home .next-prayer-card .np-time b{color:#0A4B3C!important}
+body.page-home .next-prayer-card .np-time small{color:#6B5A2A!important}
+body.page-home .next-prayer-card .np-icon{background:rgba(10,108,88,.10)!important;color:#0A6C58!important}
+html[data-theme="dark"] body.page-home .next-prayer-card{
+  background:linear-gradient(135deg,#1C2A23 0%,#16211C 100%)!important;
+  border-color:#3B4634!important;
+}
+html[data-theme="dark"] body.page-home .next-prayer-card .np-label{color:#C6B077!important}
+html[data-theme="dark"] body.page-home .next-prayer-card .np-name,
+html[data-theme="dark"] body.page-home .next-prayer-card .np-time b{color:#F0F6F2!important}
+html[data-theme="dark"] body.page-home .next-prayer-card .np-time small{color:#C6B077!important}
+html[data-theme="dark"] body.page-home .next-prayer-card .np-icon{background:rgba(224,198,127,.14)!important;color:#E0C67F!important}
