@@ -106,7 +106,10 @@
   }
   function refresh() {
     $('location-text').textContent = place().name;
-    $('zone-label').textContent = city ? 'التوقيت المحلي للموقع المختار' : 'الموقع الافتراضي. اضغط للتغيير';
+    // أول مرة: الزرار نفسه بيقول إن المواقيت لمدينة افتراضية وإنه يحدد موقعه.
+    $('zone-label').textContent = city ? 'التوقيت المحلي للموقع المختار' : 'حدّد موقعك — المواقيت دي لمدينة افتراضية';
+    const locBtn = $('location-toggle');
+    if (locBtn) locBtn.classList.toggle('needs-location', !city);
     $('prayer-method').value = savedMethod || '';
     $('asr-method').value = madhab;
     tick();
