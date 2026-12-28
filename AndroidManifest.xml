@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.abdelrahmanmohrag.rafeeq"
-    android:versionCode="96"
-    android:versionName="2.9.76">
+    android:versionCode="97"
+    android:versionName="2.9.77">
 
     <!-- خط عربي مدمج للويدجت: android:fontFamily بملف خط محتاج أندرويد ٨.٠ (API 26) -->
     <uses-sdk android:minSdkVersion="26" />
