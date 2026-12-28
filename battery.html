@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <script src="js/safe-area-1.0.js?v=4.7.21"></script>
+    <script src="js/safe-area-1.0.js?v=4.7.22"></script>
     <title>تشغيل الأذان في الخلفية — رفيق المسلم</title>
     <script>try{if(localStorage.getItem('rafeeq.theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/icons.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=4.7.21">
-    <link rel="stylesheet" href="assets/app-2.0.css?v=4.7.21">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=4.7.21">
-    <link rel="stylesheet" href="assets/safe-area-1.0.css?v=4.7.21">
-    <script defer src="js/pwa-1.9.js?v=4.7.21"></script>
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=4.7.22">
+    <link rel="stylesheet" href="assets/app-2.0.css?v=4.7.22">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=4.7.22">
+    <link rel="stylesheet" href="assets/safe-area-1.0.css?v=4.7.22">
+    <script defer src="js/pwa-1.9.js?v=4.7.22"></script>
     <style>
         *{box-sizing:border-box}
         body{margin:0;font-family:Cairo,sans-serif;background:#f6faf7;color:#1e332a;padding-bottom:calc(96px + var(--sab-safe, env(safe-area-inset-bottom,0px)));-webkit-tap-highlight-color:transparent}
@@ -40,13 +40,15 @@
         html[data-theme="dark"] .note{background:#131d18;border-color:#24332b;color:#a9c2b6}
         html[data-theme="dark"] .btn.ghost{color:#8ED0B4}
         html[data-theme="dark"] .tag{background:#1b2a23;color:#8ED0B4}</style>
-    <link rel="stylesheet" href="assets/ui-1.0.css?v=4.7.21">
+    <link rel="stylesheet" href="assets/ui-1.0.css?v=4.7.22">
+    <link rel="stylesheet" href="assets/nextprayer-1.0.css?v=4.7.22">
 </head>
 <body>
 <header class="has-back page-head">
-    <a class="back-btn page-back" href="settings.html?v=4.7.21" aria-label="رجوع"><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    <a class="back-btn page-back" href="settings.html?v=4.7.22" aria-label="رجوع"><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
     <h1><i class="fas fa-battery-half" aria-hidden="true"></i> تشغيل الأذان في الخلفية</h1>
     <p>خطوات بسيطة عشان الأذان يوصل في وقته والموبايل مقفول</p>
+  <a data-np-strip="inline" href="prayer.html"></a>
 </header>
 
 <main class="wrap">
@@ -103,7 +105,7 @@
     <div class="card modern-card">
         <h2><i class="fas fa-check" aria-hidden="true"></i> اتأكد إنه شغّال</h2>
         <p>افتح صفحة المواقيت، واضغط «جرّب الأذان دلوقتي»، واقفل الشاشة. لو الصوت اشتغل والشاشة مقفولة يبقى كل حاجة مظبوطة.</p>
-        <a class="back" href="prayer.html?v=4.7.21"><i class="fas fa-arrow-right" aria-hidden="true"></i> روح لصفحة المواقيت</a>
+        <a class="back" href="prayer.html?v=4.7.22"><i class="fas fa-arrow-right" aria-hidden="true"></i> روح لصفحة المواقيت</a>
     </div>
 </main>
 
@@ -149,5 +151,7 @@
     paint();
 })();
 </script>
+<script defer src="js/prayer-calculator.js?v=4.7.22"></script>
+<script defer src="js/nextprayer-strip-1.0.js?v=4.7.22"></script>
 </body>
 </html>

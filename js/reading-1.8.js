@@ -29,13 +29,30 @@
     return null;
   }
 
-  function set(surah, ayah) {
+  function set(surah, ayah, offset, page) {
     var s = parseInt(surah, 10), a = parseInt(ayah, 10);
     if (!(s >= 1 && s <= 114 && a >= 1)) return;
+    var o = (typeof offset === 'number' && isFinite(offset)) ? Math.round(offset) : null;
+    var p = (typeof page === 'number' && page >= 1 && page <= 604) ? Math.round(page) : null;
     var prev = get();
-    if (prev && prev.s === s && prev.a === a) return;
-    setRaw(LAST, JSON.stringify({ s: s, a: a, t: Date.now() }));
+    if (prev && prev.s === s && prev.a === a && (o === null || prev.o === o) && (p === null || prev.p === p)) return;
+    var rec = { s: s, a: a, t: Date.now() };
+    if (p !== null) rec.p = p;
+    if (o !== null) rec.o = o;
+    setRaw(LAST, JSON.stringify(rec));
     var m = marks();
+    m[s] = a;
+    var parts = [];
+    for (var k in m) if (Object.prototype.hasOwnProperty.call(m, k)) parts.push(k + '.' + m[k]);
+    setRaw(MARKS, parts.join('|'));
+  }
+
+  // علامة السورة تتحدث دائمًا، وموضع الفتح لا يتحدث إلا بقراءة مقصودة.
+  function markOnly(surah, ayah) {
+    var s = parseInt(surah, 10), a = parseInt(ayah, 10);
+    if (!(s >= 1 && s <= 114 && a >= 1)) return;
+    var m = marks();
+    if (m[s] === a) return;
     m[s] = a;
     var parts = [];
     for (var k in m) if (Object.prototype.hasOwnProperty.call(m, k)) parts.push(k + '.' + m[k]);
@@ -46,5 +63,5 @@
   function name(s) { return NAMES[parseInt(s, 10) - 1] || ''; }
   function clear() { try { localStorage.removeItem(LAST); localStorage.removeItem(MARKS); } catch (e) {} }
 
-  window.RafeeqReading = { get: get, set: set, forSurah: forSurah, name: name, marks: marks, clear: clear };
+  window.RafeeqReading = { get: get, set: set, markOnly: markOnly, forSurah: forSurah, name: name, marks: marks, clear: clear };
 })();

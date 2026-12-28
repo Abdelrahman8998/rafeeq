@@ -1,0 +1,74 @@
+/* رفيق المسلم — شريط الصلاة القادمة (المرحلة ١)
+   ثلاث صور للشريط:
+   ١) --inline: جوه رأس الصفحة، نفس أرضية الرأس ولونه، مفصول بخط رفيع.
+   ٢) --paper: أعلى القارئ، على أرضية الورق، ثابت.
+   الشريط ممنوع في الرئيسية (فيها كارت مواقيت كامل) وفي المواقيت (الصفحة نفسها). */
+.np-strip{
+  display:flex;align-items:center;gap:7px;
+  height:40px;min-height:40px;padding:0 14px;
+  font-family:Cairo,sans-serif;font-size:12px;font-weight:600;line-height:1;
+  text-decoration:none;white-space:nowrap;overflow:hidden;
+  -webkit-tap-highlight-color:transparent;box-sizing:border-box;width:100%;
+  color:inherit;
+}
+.np-strip *{box-sizing:border-box}
+/* الرؤوس فيها قواعد عامة للـspan، فبنثبّت الخط والحجم واللون هنا */
+.np-strip span,.np-strip svg{color:inherit!important;font-family:Cairo,sans-serif!important}
+.np-strip span{font-size:12px!important;line-height:1!important;font-weight:600}
+.np-strip .np-name{font-weight:700!important}
+.np-strip .np-moon{width:14px;height:14px;flex:none;opacity:.85}
+.np-strip .np-time{font-variant-numeric:tabular-nums;min-width:2.6em}
+.np-strip .np-sep{opacity:.45;margin:0 1px}
+.np-strip .np-left{font-variant-numeric:tabular-nums;opacity:.9}
+.np-strip .np-chev{margin-inline-start:auto;opacity:.55;font-size:11px;flex:none}
+
+/* ١) جوه رأس الصفحة: شفاف، بلون الرأس، بخط فاصل رفيع، وممتدّ لطرفي الرأس */
+.np-strip--inline{
+  background:transparent;
+  border-top:1px solid rgba(255,255,255,.34);
+  margin:8px calc(-1 * var(--np-bleed, 18px)) 0;
+  padding-inline:14px;
+  width:auto;
+  height:40px;min-height:40px;
+}
+body.page-azkar .np-strip--inline{border-top-color:rgba(0,0,0,.09)}
+html[data-theme="dark"] body.page-azkar .np-strip--inline{border-top-color:rgba(255,255,255,.12)}
+/* المدّ محدود بأقل هامش في الرأس، وإلا الشريط يعمل تمرير أفقي */
+body.page-radio .np-strip--inline{--np-bleed:20px}
+body.page-azkar .np-strip--inline{--np-bleed:14px}
+
+/* ٢) أعلى القارئ: على أرضية الورق، ثابت فوق كل حاجة */
+.np-strip--paper{
+  position:fixed;top:var(--sat-safe, 0px);left:0;right:0;z-index:2000;
+  height:44px;min-height:44px;
+  background:#FBF3DD;color:#1A1714;border-bottom:1px solid #E4E8E6;
+}
+html[data-theme="dark"] .np-strip--paper{background:#17130F;color:#F0E8DA;border-bottom-color:#24312C}
+
+/* الحالة غير المحددة: لا موقع محفوظ */
+.np-strip--unset{font-weight:600}
+.np-strip--unset .np-name{font-weight:700}
+.np-strip--paper.np-strip--unset{color:#8A5A12}
+html[data-theme="dark"] .np-strip--paper.np-strip--unset{color:#E0B25A}
+
+/* القارئ: الشريط ثابت فوق، ورأس القارئ بيقى تحته في مساره (مش عائم فوق النص) */
+body.page-quran{padding-top:calc(44px + var(--sat-safe, 0px))}
+/* القارئ: رأس القارئ عائم تحت الشريط، ويظهر لما كتلة رأس السورة تعدّي،
+   وبتحته تلاشي قصير عشان السطر ميتقطعش فجأة */
+body.page-quran .floating-header{
+  top:calc(44px + var(--sat-safe, 0px))!important;
+  z-index:1500;
+  border-radius:0 0 20px 20px;
+}
+body.page-quran .floating-header::after{
+  content:'';position:absolute;left:-100vw;right:-100vw;bottom:-22px;height:22px;
+  background:linear-gradient(to bottom, var(--bg-color, #FBF3DD), transparent);
+  pointer-events:none;border-radius:0 0 20px 20px;
+}
+html[data-theme="dark"] body.page-quran .floating-header::after,
+body.dark-mode.page-quran .floating-header::after{
+  background:linear-gradient(to bottom, #0E1512, transparent);
+}
+/* رقم التكبير: العلامة بعد الرقم زي العُرف المصري، والاتجاه معزول */
+.font-value{direction:rtl;unicode-bidi:isolate;display:inline-block}
+#fontValue{direction:ltr;unicode-bidi:isolate;display:inline-block}
