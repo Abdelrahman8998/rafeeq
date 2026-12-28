@@ -115,12 +115,14 @@
   function paint() {
     if (heading === null) {
       dial.style.setProperty('--heading', '0deg');
-      degreesOut.textContent = '—';
+      degreesOut.classList.add('qibla-idle');
+      if (!degreesOut.querySelector('.qibla-idle-label')) degreesOut.innerHTML = '<i class="fas fa-compass" aria-hidden="true"></i><span class="qibla-idle-label">جاهزة للتشغيل</span>';
       needle.style.opacity = '0.55';
       return;
     }
     dial.style.setProperty('--heading', (-heading) + 'deg');
     const diff = signedDiff(heading, bearing);
+    degreesOut.classList.remove('qibla-idle');
     degreesOut.textContent = arabic(Math.round(Math.abs(diff))) + '°';
     needle.style.opacity = '1';
     const near = Math.abs(diff) <= 5;

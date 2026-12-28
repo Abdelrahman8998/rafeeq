@@ -6,7 +6,7 @@ html[data-theme="dark"] .rp-trigger{background:#16211c;border-color:#26332c;colo
 
 .rp-sheet{position:fixed;inset:0;z-index:9999;background:rgba(4,10,8,.55);display:flex;align-items:flex-end;justify-content:center}
 .rp-sheet[hidden]{display:none}
-.rp-panel{width:100%;max-width:520px;background:#fff;color:#123f34;border-radius:22px 22px 0 0;padding:16px 14px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 34px rgba(0,0,0,.22);animation:rp-up .18s ease}
+.rp-panel{width:100%;max-width:520px;background:#fff;color:#123f34;border-radius:22px 22px 0 0;padding:16px 14px calc(14px + var(--sab-safe, env(safe-area-inset-bottom,0px)));box-shadow:0 -10px 34px rgba(0,0,0,.22);animation:rp-up .18s ease}
 html[data-theme="dark"] .rp-panel{background:#141E19;color:#E7EFE9;box-shadow:0 -10px 34px rgba(0,0,0,.55)}
 .rp-title{font-family:Cairo,sans-serif;font-weight:800;font-size:.9rem;margin:2px 6px 10px;color:#4f6f60}
 html[data-theme="dark"] .rp-title{color:#9DB4A8}

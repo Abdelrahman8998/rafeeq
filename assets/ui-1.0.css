@@ -1,0 +1,386 @@
+/* رفيق المسلم — طبقة المكوّنات المشتركة (ui-1.0).
+   كل كارت وكل زرار وكل شريحة في التطبيق بياخد شكله من هنا وبس.
+   الصفحات مسموح لها تحدد المكان والحجم، لكن مش مسموح لها تحدد:
+   radius / shadow / border / background / padding.
+   الملف ده بيتحمّل آخر حاجة في كل صفحة عشان يبقى هو المرجع. */
+
+:root{
+  --ui-r-card:19px;
+  --ui-r-tile:14px;
+  --ui-r-btn:12px;
+  --ui-r-chip:12px;
+
+  --ui-pad-card:17px 17px 18px;
+  --ui-pad-row:15px 14px;
+  --ui-pad-tile:12px;
+
+  --ui-surface:var(--card-bg,#FFFFFF);
+  --ui-line:var(--border-light,#E4ECE7);
+  --ui-shadow:0 3px 12px #143c2810;
+  --ui-shadow-flat:none;
+  --ui-tile:#F6FAF7;
+
+  --ui-primary:#0A6C58;
+  --ui-primary-ink:#FFFFFF;
+  --ui-soft:#E8F2EE;
+  --ui-soft-ink:#075747;
+  --ui-chip:#EEF5F0;
+  --ui-chip-ink:#2C4A40;
+}
+
+html[data-theme="dark"]{
+  --ui-surface:#151E19;
+  --ui-line:#24332b;
+  --ui-shadow:none;
+  --ui-tile:#1B2621;
+  --ui-soft:#223129;
+  --ui-soft-ink:#CFE9DC;
+  --ui-chip:#1B2621;
+  --ui-chip-ink:#CFE9DC;
+}
+
+/* ---------- الكارت ---------- */
+.modern-card,
+.zikr-card,
+.name-card,
+.card,
+.shell-card,
+.qibla-card,
+.main-card,
+.tasbih-card,
+.player-card,
+.next-prayer-card{
+  background:var(--ui-surface);
+  border:1px solid var(--ui-line);
+  border-radius:var(--ui-r-card);
+  box-shadow:var(--ui-shadow);
+  padding:var(--ui-pad-card);
+}
+
+/* ---------- صف بكارت (قائمة) ---------- */
+.modern-card.row,
+.settings-launch,
+.prayer-item,
+.fav-entry,
+.more-card,
+.settings-card,
+.wird-card{
+  background:var(--ui-surface);
+  border:1px solid var(--ui-line);
+  border-radius:var(--ui-r-card);
+  box-shadow:var(--ui-shadow);
+  padding:var(--ui-pad-card);
+}
+
+/* ---------- بلاطة جوه كارت (صفوف الإعدادات) ---------- */
+.srow{
+  background:var(--ui-surface);
+  border:1px solid var(--ui-line);
+  border-radius:var(--ui-r-card);
+  box-shadow:var(--ui-shadow);
+  padding:var(--ui-pad-card);
+  margin-block:9px;
+}
+
+/* ---------- الزرار ---------- */
+.modern-btn,
+.shell-button,
+.btn{
+  background:var(--ui-primary);
+  color:var(--ui-primary-ink);
+  border:0;
+  border-radius:var(--ui-r-btn);
+  box-shadow:var(--ui-shadow-flat);
+  padding:8px 12px;
+  min-height:44px;
+  font:700 .82rem Cairo,sans-serif;
+  cursor:pointer;
+}
+.modern-btn.secondary,
+.shell-button.secondary,
+#city-results button{
+  background:var(--ui-soft);
+  color:var(--ui-soft-ink);
+}
+.modern-btn.ghost{
+  background:transparent;
+  color:var(--ui-primary);
+  border:1px solid var(--ui-line);
+}
+.modern-btn:disabled,
+.shell-button:disabled{opacity:.65;cursor:default}
+
+/* ---------- الشرائح (تابات/فلاتر) ---------- */
+.modern-chip,
+.tab-btn,
+.index-btn,
+.mode-btn,
+.dhikr-chip,
+.rp-trigger{
+  background:var(--ui-chip);
+  color:var(--ui-chip-ink);
+  border:1px solid var(--ui-line);
+  border-radius:var(--ui-r-chip);
+  box-shadow:var(--ui-shadow-flat);
+  min-height:40px;
+  padding:0 14px;
+  font:700 .82rem Cairo,sans-serif;
+  cursor:pointer;
+}
+.modern-chip[aria-pressed="true"],
+.modern-chip.active,
+.tab-btn.active,
+.dhikr-chip.active,
+.mode-btn.active{
+  background:var(--ui-primary);
+  border-color:var(--ui-primary);
+  color:#FFFFFF;
+}
+
+/* ---------- زرار أيقونة (هيدر) ---------- */
+.icon-btn,
+.theme-toggle,
+.back-btn,
+.copy-btn{
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.26);
+  border-radius:var(--ui-r-btn);
+  box-shadow:var(--ui-shadow-flat);
+  color:#FFFFFF;
+  padding:0;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+}
+.copy-btn{color:var(--ui-primary)}
+
+/* ---------- مربّع الأيقونة جوه الكارت ---------- */
+.row-icon{
+  border-radius:var(--ui-r-tile);
+  box-shadow:var(--ui-shadow-flat);
+  background:var(--ui-icon-bg,#EFF7F3);
+  color:var(--ui-icon-ink,#0A6C58);
+}
+.row-icon.gold{--ui-icon-bg:#FBF3DC;--ui-icon-ink:#B8912F}
+.row-icon.blue{--ui-icon-bg:#E8F0FA;--ui-icon-ink:#2C5B93}
+html[data-theme="dark"] .row-icon{--ui-icon-bg:#1E2B25;--ui-icon-ink:#8ED0B4}
+html[data-theme="dark"] .row-icon.gold{--ui-icon-bg:#2A2418;--ui-icon-ink:#DCC078}
+html[data-theme="dark"] .row-icon.blue{--ui-icon-bg:#182430;--ui-icon-ink:#8FB6E0}
+
+/* ---------- مساحة تحت المحتوى: آخر كارت لازم يبان كامل فوق الشريط ----------
+   --nav-h بيتقاس من الشريط نفسه في js/safe-area-1.0.js (وبيزيد مع الـ inset). */
+body{
+  padding-bottom:calc(var(--nav-h,76px) + 14px);
+}
+
+/* الحالة المضغوطة: نفس الشكل بضغطة بسيطة على كل مكوّن */
+.modern-card:active,
+.modern-card.row:active,
+.settings-launch:active,
+.prayer-item:active,
+.modern-btn:active,
+.modern-chip:active{transform:scale(.995)}
+
+@media (prefers-reduced-motion:reduce){
+  .modern-card:active,.modern-card.row:active,.settings-launch:active,
+  .prayer-item:active,.modern-btn:active,.modern-chip:active{transform:none}
+}
+
+/* الهيدر اللاصق أو الثابت لازم يكون معتم تمامًا: مفيش نص بيبان من وراه. */
+.header-section,
+.floating-header,
+.viewer-header,
+.top-bar,
+.sticky-head{
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+html[data-theme="dark"] .header-section,
+html[data-theme="dark"] .floating-header{
+  background:#0E1512;
+}
+/* inline text links: stop Chrome drawing a dot at each Arabic space under an underline */
+a:not([class]){text-decoration-skip-ink:none;text-underline-offset:3px}
+/* dark nav must be opaque so scrolled content cannot read through it */
+html[data-theme="dark"] .bottom-nav-fixed,
+html[data-theme="dark"] .bottom-nav,
+html[data-theme="dark"] .nav-bottom{
+  background:#0D1310!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+/* ---------- الشريط السفلي: صندوق واحد وخط واحد في كل الصفحات ---------- */
+.bottom-nav,
+.bottom-nav-fixed{padding:10px 16px calc(9px + var(--sab-safe, env(safe-area-inset-bottom,0px)))!important}
+.bottom-nav .nav-item,
+.bottom-nav-fixed .nav-item-bottom,
+.bottom-nav .nav-item span,
+.bottom-nav-fixed .nav-item-bottom span,
+.bottom-nav .nav-item i,
+.bottom-nav-fixed .nav-item-bottom i{text-decoration:none!important;text-decoration-line:none!important}
+/* لا خط تحت أي زر أو تاب أو شريحة في التطبيق */
+.modern-chip,.tab-btn,.index-btn,.mode-btn,.dhikr-chip,.rp-trigger,
+.modern-btn,.shell-button,.icon-btn,.theme-toggle,.back-btn,.copy-btn{text-decoration:none!important}.bottom-nav .nav-item,
+.bottom-nav-fixed .nav-item-bottom{min-height:0!important;padding:3px 2px!important;gap:3px!important}
+/* الوضع الليلي: الشريحة المختارة لازم تفضل باينة مهما كانت أولوية قواعد الصفحة */
+html[data-theme="dark"] .mode-btn.active,
+html[data-theme="dark"] .tab-btn.active,
+html[data-theme="dark"] .modern-chip.active,
+html[data-theme="dark"] .dhikr-chip.active,
+html[data-theme="dark"] .mode-btn[aria-pressed="true"],
+body.dark-mode .mode-btn.active,
+body.dark-mode .tab-btn.active,
+body.dark-mode .modern-chip.active,
+body.dark-mode .dhikr-chip.active{background:var(--ui-primary)!important;border-color:var(--ui-primary)!important;color:#FFFFFF!important}
+/* ---------- صفوف اختيار الأذان: الصف نفسه هو الكارت، والزرار جواه ---------- */
+.adhan-opt{display:flex!important;align-items:center!important;gap:4px!important;padding:4px 6px 4px 4px!important;border:1px solid var(--ui-line)!important;border-radius:13px!important;background:var(--ui-surface)!important;box-shadow:none!important}
+.adhan-opt .adhan-pick{flex:1!important;min-width:0!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:8px!important;border-radius:10px!important}
+.adhan-opt.is-picked{border-color:var(--ui-primary)!important;background:var(--ui-soft)!important}
+.adhan-opt .adhan-play{width:40px!important;height:40px!important;flex:none!important;border-radius:11px!important;border:1px solid var(--ui-line)!important;background:var(--ui-chip)!important;color:var(--ui-primary)!important}
+html[data-theme="dark"] .adhan-opt{background:var(--ui-surface)!important;border-color:var(--ui-line)!important}
+html[data-theme="dark"] .adhan-opt .adhan-pick{background:transparent!important;border-color:transparent!important}
+html[data-theme="dark"] .adhan-opt.is-picked{background:#12332A!important;border-color:#2C6B55!important}
+html[data-theme="dark"] .adhan-opt.is-picked .adhan-pick{background:transparent!important;border-color:transparent!important}
+html[data-theme="dark"] .adhan-opt .adhan-play{background:#1B2621!important;border-color:#2C4438!important;color:#8ED0B4!important}html[data-theme="dark"] .adhan-opt .adhan-check{color:transparent!important}
+html[data-theme="dark"] .adhan-opt.is-picked .adhan-check{background:var(--ui-primary)!important;border-color:var(--ui-primary)!important;color:#fff!important}
+/* ---------- قارئ السورة: أدوات الفهرس مش بتفضل فوق الآيات ---------- */
+body.reading .quran-header,
+body.reading #favEntry,
+body.reading #continueCard{display:none!important}
+body.reading #quranViewer{padding-top:6px}
+
+/* ---------- زر اختيار القارئ في رأس المصحف: نفس شكل الشرائح اللي جنبه ---------- */
+.reader-reciter-trigger,
+.full-reciter-trigger{
+  background:var(--ui-chip)!important;
+  border:1px solid var(--ui-line)!important;
+  border-radius:var(--ui-r-btn)!important;
+  box-shadow:none!important;
+  color:var(--ui-chip-ink)!important;
+  padding:0 12px!important;
+  min-height:42px!important;
+  gap:6px!important;
+}
+.reader-reciter-trigger .fa-headphones,
+.reader-reciter-trigger .fa-chevron-down{color:var(--ui-soft-ink)!important}
+.reader-reciter-trigger:active{transform:scale(.97)}
+
+/* الوضع الليلي: الهيدر العائم في المصحف كارت غامق بحد هادي مش حد أبيض ساطع */
+html[data-theme="dark"] .floating-header{
+  background:#141E19!important;
+  border-color:#24332b!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.55)!important;
+}
+
+/* ---------- زرار الرجوع في رأس الصفحات الداخلية: نفس مكان زرار الوضع الليلي في «المزيد» ---------- */
+.page-head.has-back,
+.names-head.has-back,
+.luxury-header.has-back{position:relative}
+.page-back{
+  position:absolute!important;
+  top:calc(14px + var(--sat-safe,0px))!important;
+  inset-inline-start:14px!important;
+  width:40px!important;height:40px!important;
+  background:rgba(255,255,255,.16)!important;
+  border:1px solid rgba(255,255,255,.3)!important;
+  border-radius:12px!important;
+  color:#FFFFFF!important;
+  font-size:.95rem!important;
+  display:grid!important;place-items:center!important;
+  z-index:5;
+  text-decoration:none!important;
+}
+.page-back:active{transform:scale(.94)}
+/* الوضع الليلي: أزرار الهيدر العائم كانت بتاخد لون نص غامق على خلفية غامقة فالسهم يختفي */
+html[data-theme="dark"] .action-btn{
+  background:var(--ui-chip)!important;
+  border-color:var(--ui-line)!important;
+  color:#E7EFE9!important;
+}
+html[data-theme="dark"] .action-btn.stop-audio-btn{
+  background:rgba(230,57,70,.16)!important;
+  border-color:rgba(230,57,70,.38)!important;
+  color:#FF9AA2!important;
+}
+/* زر الرجوع في الهيدر العائم: مقاس وثبات ولون مقروء في الوضعين */
+.floating-header .float-back{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  flex:none!important;
+  min-width:44px!important;
+  height:42px!important;
+  padding:0 12px!important;
+  background:var(--ui-chip)!important;
+  border:1px solid var(--ui-line)!important;
+  border-radius:12px!important;
+  color:var(--ui-soft-ink)!important;
+  font-weight:800!important;
+  box-shadow:none!important;
+}
+html[data-theme="dark"] .floating-header .float-back{
+  background:#223129!important;
+  border-color:#2f4338!important;
+  color:#BFE4D3!important;
+}
+/* الوضع الليلي: زر الرجوع في رأس المصحف لازم يبان في كل حالاته */
+html[data-theme="dark"] #closeViewerBtn,
+html[data-theme="dark"] .float-back,
+html[data-theme="dark"] .floating-header .float-back{
+  background:#1B2621!important;
+  border-color:#2c3d34!important;
+  color:#BFE4D3!important;
+}
+/* مساحة لزر الرجوع: العنوان والأيقونة ميتزحلقوش تحته */
+.page-head.has-back,
+.names-head.has-back,
+.luxury-header.has-back{padding-inline-start:58px!important}
+/* الهيدر العائم: الصف كله لازم يدخل جوه الكارت، زر الرجوع ميتزقش بره الشاشة */
+.floating-header{box-sizing:border-box!important;gap:8px!important;max-width:calc(100% - 24px)!important}
+.floating-header .float-back{flex:0 0 auto!important}
+.floating-header .controls-group{min-width:0!important;flex:1 1 auto!important;justify-content:flex-end!important}
+.floating-header .reader-reciter-trigger{min-width:0!important;flex:0 1 auto!important;overflow:hidden!important;text-overflow:ellipsis!important}
+/* الهيدر العائم: زر الرجوع جوه صف الأزرار نفسه مش معلّق على الطرف */
+.floating-header{justify-content:flex-start!important}
+.floating-header .controls-group{justify-content:flex-start!important;flex:1 1 auto!important;min-width:0!important}
+/* سهم الرجوع في الهيدر العائم كنص مش أيقونة خط */
+.float-back .fb-arrow{font-size:1.15rem;line-height:1;font-weight:900;display:inline-block}
+html[data-theme="dark"] .float-back{background:#223129!important;border:1px solid #2f4338!important;color:#EAF5EF!important}
+/* أيقونة رأس الراديو كانت غامقة على أرضية غامقة */
+.page-radio .luxury-header h1 i,
+.page-radio .luxury-header h1 .fa-radio{color:#FFFFFF!important;opacity:1!important}
+
+/* الصفر العربي: خط Cairo بيرسمه مربع صغير قوي شبه نقطة الخطأ، وبيتلخبط مع ٥.
+   هنا بنستعير شكل الصفر من خط عربي تاني للرمز U+0660 بس، وباقي الأرقام زي ما هي. */
+@font-face{
+  font-family:Cairo;
+  src:url('fonts/amiri-quran-arabic.woff2') format('woff2');
+  font-style:normal;font-weight:200 1000;font-display:swap;
+  unicode-range:U+0660;
+}
+/* دبوس الموقع في رأس المواقيت كان بلون غامق على أرضية غامقة فكان بيبان كبقعة */
+.page-prayer .location-status i{color:#FFFFFF!important}
+/* أي شيت أو بيكر لازم يغطي الشريط السفلي نفسه، مش يوقف فوقه */
+.sheet-backdrop,.rp-sheet{z-index:10050!important}
+/* لما شيت يفتح: الحاوية نفسها كانت stacking context بـ z-index 2، فالشيت جواها
+   مايقدرش يطلع فوق الشريط السفلي (950) مهما كانت z-index بتاعته. */
+body:has(.sheet-backdrop:not([hidden])) .container,
+body:has(.rp-sheet:not([hidden])) .container{z-index:10050}
+/* زر الرجوع العائم: لون مثبّت في الوضعين عشان السهم مايختفيش في الداكن */
+.floating-header .float-back{background:#EAF3ED!important;border:1px solid #D9E7DF!important;color:#0A6C58!important}
+html[data-theme="dark"] .floating-header .float-back,
+body.dark-mode .floating-header .float-back{background:#1B2621!important;border-color:#2c3d34!important;color:#EAF5EF!important}
+.float-back .fb-arrow{color:inherit!important;-webkit-text-fill-color:currentColor!important;opacity:1!important;visibility:visible!important}
+
+/* اسم السورة: خط المصحف نفسه في كل مكان يتكتب فيه الاسم، مش خط الواجهة.
+   خط الواجهة بيرصّ الحركات غلط على الاسم المشكول فيبان «أَلْفَاتِحَة»،
+   ولما الاسم يتكتب بشكلين في نفس التطبيق بيبان كأنه سورتين مختلفتين. */
+.page-quran .jump-surah-trigger,
+.page-quran .jump-surah-opt,
+.page-quran .jump-hint,
+.page-quran #sheetTitle,
+.page-quran .fav-item b,
+.page-quran .search-surah-chip,
+.page-quran .hit-surah,
+.page-quran .continue-title,
+.page-home .continue-title{font-family:'Amiri Quran','Amiri',serif!important}

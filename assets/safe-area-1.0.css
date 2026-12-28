@@ -5,3 +5,9 @@
 @supports (padding-top: max(0px, 0px)) {
   :root { --sat-safe: max(env(safe-area-inset-top, 0px), var(--sat, 0px)); }
 }
+
+/* نفس الحكاية تحت: شريط التنقل في أندرويد بياخد ارتفاعه الحقيقي من الجسر. */
+:root { --sab-safe: env(safe-area-inset-bottom, 0px); }
+@supports (padding-bottom: max(0px, 0px)) {
+  :root { --sab-safe: max(env(safe-area-inset-bottom, 0px), var(--sab, 0px)); }
+}

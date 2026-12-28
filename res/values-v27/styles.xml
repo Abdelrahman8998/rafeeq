@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- من أندرويد ٨.١ بنسمح للصفحة ترسم جوه منطقة النوتش، عشان الهيدر يوصل لأول الشاشة. -->
+    <style name="AppTheme" parent="AppTheme.Base">
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>

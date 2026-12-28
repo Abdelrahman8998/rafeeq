@@ -3,77 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <script src="js/safe-area-1.0.js?v=4.5.7"></script>
+    <script src="js/safe-area-1.0.js?v=4.7.21"></script>
     <title>المصادر والتراخيص — رفيق المسلم</title>
     <script>try{if(localStorage.getItem('rafeeq.theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/icons.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=4.5.7">
-    <link rel="stylesheet" href="assets/app-2.0.css?v=4.5.7">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=4.5.7">
-    <link rel="stylesheet" href="assets/safe-area-1.0.css?v=4.5.7">
-    <script defer src="js/pwa-1.9.js?v=4.5.7"></script>
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=4.7.21">
+    <link rel="stylesheet" href="assets/app-2.0.css?v=4.7.21">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=4.7.21">
+    <link rel="stylesheet" href="assets/safe-area-1.0.css?v=4.7.21">
+    <script defer src="js/pwa-1.9.js?v=4.7.21"></script>
     <style>
         *{box-sizing:border-box}
-        body{margin:0;font-family:Cairo,sans-serif;background:#f6faf7;color:#1e332a;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+        body{margin:0;font-family:Cairo,sans-serif;background:#f6faf7;color:#1e332a;padding-bottom:calc(96px + var(--sab-safe, env(safe-area-inset-bottom,0px)))}
         .page-head{background:linear-gradient(135deg,#075c4d 0%,#0a7d64 100%);color:#fff;padding:calc(24px + var(--sat-safe,0px)) 18px 22px;border-radius:0 0 26px 26px;text-align:center}
         .page-head h1{margin:0;font-weight:850;font-size:1.28rem;font-family:Cairo,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px}
         .page-head p{margin:6px 0 0;font-weight:600;font-size:.78rem;font-family:Cairo,sans-serif;color:#d3ece0;line-height:1.7}
         .wrap{max-width:640px;margin:0 auto;padding:16px 16px 24px;display:flex;flex-direction:column;gap:14px}
-        .card{background:#fff;border:1px solid #e2ece6;border-radius:20px;padding:16px;box-shadow:0 6px 18px #123a2a0d}
+        .card{}
         .card h2{margin:0 0 8px;font-weight:850;font-size:1rem;font-family:Cairo,sans-serif;color:#0a6c58;display:flex;align-items:center;gap:8px}
         .card p{margin:0 0 8px;font-weight:600;font-size:.85rem;line-height:1.9;font-family:Cairo,sans-serif;color:#33574a}
         .card p:last-child{margin-bottom:0}
         .tag{display:inline-block;background:#eef5f0;border:1px solid #dfeae3;color:#0a6c58;border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:800;margin-inline-start:6px}
         a{color:#0a6c58;font-weight:800}
         html[data-theme="dark"] body{background:#0E1512;color:#d7e6dd}
-        html[data-theme="dark"] .card{background:#131d18;border-color:#24332b;box-shadow:none}
+        html[data-theme="dark"] .card{}
         html[data-theme="dark"] .card h2{color:#8ED0B4}
         html[data-theme="dark"] .card p{color:#b9cec4}
         html[data-theme="dark"] .tag{background:#131d18;border-color:#24332b;color:#8ED0B4}
         html[data-theme="dark"] a{color:#8ED0B4}
+        .tz-notice{direction:ltr;text-align:left;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.66rem;line-height:1.7;background:#f6faf8;border:1px solid #e6efe9;border-radius:12px;padding:10px 12px;color:#4a6357;margin:0 0 10px}
+        html[data-theme="dark"] .tz-notice{background:#131d18;border-color:#24332b;color:#a9c0b5}        .src-latin,bdi{unicode-bidi:isolate}
     </style>
+    <link rel="stylesheet" href="assets/ui-1.0.css?v=4.7.21">
 </head>
 <body>
-<header class="page-head">
+<header class="has-back page-head">
+    <a class="back-btn page-back" href="settings.html?v=4.7.21" aria-label="رجوع"><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
     <h1><i class="fas fa-book-open-reader" aria-hidden="true"></i> المصادر والتراخيص</h1>
     <p>من أين جاء كل محتوى في التطبيق، وبأي حق يُستخدم</p>
 </header>
 
 <main class="wrap">
-    <section class="card">
+    <section class="card modern-card">
         <h2><i class="fas fa-book-quran" aria-hidden="true"></i> نص المصحف</h2>
-        <p>النص العثماني مأخوذ من مشروع تنزيل (Tanzil.net)، ويُستخدم كما هو بدون تعديل، مع الإسناد إلى مصدره. النص نفسه لم يُغيَّر في التطبيق.</p>
+        <p>النص العثماني من مشروع تنزيل <bdi>Tanzil.net</bdi>، منسوخ حرفيًا بدون أي تعديل، ومطابق لنسخة <bdi>quran-uthmani</bdi> المنشورة عبر واجهة <bdi>api.alquran.cloud</bdi> (Islamic Network).</p>
+        <p>النص كامل: ١١٤ سورة و٦٢٣٦ آية، كلها من نسخة واحدة، مش مخلوط من مصادر مختلفة.</p>
         <p><a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a><span class="tag">إسناد وعدم تعديل</span></p>
+        <p>نص إشعار حقوق مشروع تنزيل كما هو منشور، ومرفق مع النسخة:</p>
+        <div class="tz-notice">Tanzil Quran Text
+Copyright (C) 2007-2021 Tanzil Project
+License: Creative Commons Attribution 3.0
+
+This copy of the Quran text is carefully produced, highly verified and continuously monitored by a group of specialists in Tanzil Project.
+
+TERMS OF USE:
+
+- Permission is granted to copy and distribute verbatim copies of this text, but CHANGING IT IS NOT ALLOWED.
+
+- This Quran text can be used in any website or application, provided that its source (Tanzil Project) is clearly indicated, and a link is made to tanzil.net to enable users to keep track of changes.
+
+- This copyright notice shall be included in all verbatim copies of the text, and shall be reproduced appropriately in all files derived from or containing substantial portion of this text.
+
+Please check updates at: http://tanzil.net/updates/</div>
     </section>
 
-    <section class="card">
+    <section class="card modern-card">
         <h2><i class="fas fa-feather" aria-hidden="true"></i> التفسير الميسر</h2>
-        <p>نص «التفسير الميسر» من إصدار مجمع الملك فهد لطباعة المصحف الشريف، منشور عبر مستودع <span dir="ltr">spa5k/tafsir_api</span>. التطبيق يعرض النص كما هو، وينسبه لصاحبه.</p>
+        <p>نص «التفسير الميسر» من إصدار مجمع الملك فهد لطباعة المصحف الشريف، منشور عبر مستودع <bdi>spa5k/tafsir_api</bdi> ومطابق لما تنشره <bdi>quran.com</bdi>. التطبيق يعرض النص كما هو، وينسبه لصاحبه.</p>
+        <p>الملفات محفوظة داخل التطبيق (١١٤ ملفًا، ٦٢٣٦ مدخلًا)، ولو احتاج ملف بيُجلب من <bdi>cdn.jsdelivr.net/gh/spa5k/tafsir_api</bdi>.</p>
+        <p>ملاحظة: أول آية في كل سورة مكان تفسيرها في هذا المصدر هو تعريف السورة (تسميتها ومقاصدها)، والتطبيق بيكتب عليه «تعريف السورة» عشان ميتقريش كأنه تفسير الآية.</p>
         <p><a href="https://github.com/spa5k/tafsir_api" target="_blank" rel="noopener">github.com/spa5k/tafsir_api</a></p>
     </section>
 
-    <section class="card">
+    <section class="card modern-card">
         <h2><i class="fas fa-hands-praying" aria-hidden="true"></i> الأذكار</h2>
         <p>نصوص الأذكار من كتاب «حصن المسلم من أذكار الكتاب والسنة» للشيخ سعيد بن علي بن وهف القحطاني، بالنص والتخريج كما في الكتاب.</p>
     </section>
 
-    <section class="card">
+    <section class="card modern-card">
         <h2><i class="fas fa-volume-high" aria-hidden="true"></i> تسجيلات الأذان</h2>
-        <p>التسجيلات بصوت: الشيخ محمد صديق المنشاوي، الشيخ مصطفى إسماعيل، الشيخ نصر الدين طوبار، الشيخ النقشبندي، الشيخ مشاري راشد العفاسي. كل تسجيل ملف مستقل داخل التطبيق، والحقوق محفوظة لأصحابها.</p>
-        <p>تسجيل أذان الشيخ مشاري راشد العفاسي مأخوذ من مكتبة <a href="https://aladhan.com/download-adhans" target="_blank" rel="noopener">aladhan.com</a> التابعة لشبكة Islamic Network، ويُستخدم الصوت وفق شروطها المنشورة.</p>
-        <p>ملفات التلاوات والراديو تُبثّ من خدمات خارجية: mp3quran.net وislamic.network وxecod.com، وتظل حقوقها لأصحابها.</p>
+        <p>ستة تسجيلات، كل واحد ملف مستقل داخل التطبيق، ولكل ملف سطر مصدر في <bdi>audio/adhan/LICENSES.md</bdi> بالناشر والرابط وتاريخ التحميل والبصمة والمدة.</p>
+        <p><b>من أرشيف موقع إسلام ويب</b> (<bdi>audio.islamweb.net</bdi>): أذان القاهرة بصوت الشيخ محمد رفعت، وأذان القاهرة بصوت الشيخ محمود خليل الحصري، وأذان مصر بصوت الشيخ محمد صديق المنشاوي.</p>
+        <p><b>من مجموعة aladhan.com المنشورة</b> (<bdi>cdn.aladhan.com</bdi>، Islamic Network): مشاري راشد العفاسي، أحمد النفيس، مصطفى أوزجان.</p>
+        <p>كل ملف اتقاس كامل من أوله لآخره قبل ما يتشحن، ومفيش ملف بينتهي وهو لسه شغال. الحقوق لأصحاب الأصوات وللناشرين.</p>
+        <p>ملفات التلاوات والراديو تُبثّ من خدمات خارجية: <bdi>cdn.mp3quran.net</bdi> (mp3quran.net) للتلاوة كاملة السورة، و<bdi>cdn.islamic.network</bdi> (Al Quran Cloud) للتلاوة آية بآية، و<bdi>backup.qurango.net</bdi> لمحطات mp3quran، وتظل حقوقها لأصحابها.</p>
     </section>
 
-    <section class="card">
+    <section class="card modern-card">
+        <h2><i class="fas fa-radio" aria-hidden="true"></i> الراديو</h2>
+        <p>«إذاعة القرآن الكريم» هي البث المباشر الرسمي للإذاعة من القاهرة، مأخوذة من الموقع الرسمي للهيئة الوطنية للإعلام <bdi>misrquran.gov.eg</bdi> (بث HLS).</p>
+        <p>باقي المحطات بث من شبكة mp3quran عبر <bdi>backup.qurango.net</bdi>، بأسمائها عندهم: العامة، تراتيل قصيرة، تلاوات خاشعة. مفيش محطة في التطبيق بتقدم نفسها على إنها حاجة تانية.</p>
+    </section>
+
+    <section class="card modern-card">
         <h2><i class="fas fa-font" aria-hidden="true"></i> الخطوط والأيقونات</h2>
-        <p>خط Cairo وخط Amiri Quran بترخيص SIL Open Font License 1.1.</p>
-        <p>أيقونات Font Awesome Free 6.4.0 — Fonticons, Inc.، بترخيص Font Awesome Free.</p>
-        <p>نصوص التراخيص الكاملة موجودة في مجلد <span dir="ltr">licenses</span> داخل المشروع.</p>
+        <p>خط Cairo وخط Amiri Quran بترخيص SIL Open Font License ١.١.</p>
+        <p>أيقونات Font Awesome Free ٦.٤.٠ — Fonticons, Inc.، بترخيص Font Awesome Free.</p>
+        <p>نصوص التراخيص الكاملة موجودة في مجلد <bdi>licenses</bdi> داخل المشروع.</p>
     </section>
 
-    <section class="card">
+    <section class="card modern-card">
         <h2><i class="fas fa-calculator" aria-hidden="true"></i> حساب المواقيت والقبلة</h2>
         <p>حساب المواقيت مبني على مكتبة prayer-calculator المفتوحة (Batoul Apps) بترخيص MIT. الحساب يجري على جهازك بالكامل.</p>
         <p>البحث عن المدن عبر خدمة Open-Meteo.</p>
@@ -82,11 +113,11 @@
 
 <nav aria-label="أقسام التطبيق" class="bottom-nav-fixed">
     <div class="nav-inner">
-        <a href="index.html?v=4.5.7" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
-        <a href="quran.html?v=4.5.7" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
-        <a href="azkar.html?v=4.5.7" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
-        <a href="prayer.html?v=4.5.7" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
-        <a href="more.html?v=4.5.7" class="nav-item-bottom"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
+        <a href="index.html?v=4.7.21" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+        <a href="quran.html?v=4.7.21" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+        <a href="azkar.html?v=4.7.21" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+        <a href="prayer.html?v=4.7.21" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
+        <a href="more.html?v=4.7.21" class="nav-item-bottom active" aria-current="page"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
     </div>
 </nav>
 </body>

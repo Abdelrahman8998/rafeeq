@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script src="js/safe-area-1.0.js?v=4.7.21"></script>
+    <title>تشغيل الأذان في الخلفية — رفيق المسلم</title>
+    <script>try{if(localStorage.getItem('rafeeq.theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+    <meta name="theme-color" content="#0a6c58">
+    <link rel="icon" href="icons/icon-192.png" type="image/png">
+    <link rel="stylesheet" href="assets/fa/css/icons.css">
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=4.7.21">
+    <link rel="stylesheet" href="assets/app-2.0.css?v=4.7.21">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=4.7.21">
+    <link rel="stylesheet" href="assets/safe-area-1.0.css?v=4.7.21">
+    <script defer src="js/pwa-1.9.js?v=4.7.21"></script>
+    <style>
+        *{box-sizing:border-box}
+        body{margin:0;font-family:Cairo,sans-serif;background:#f6faf7;color:#1e332a;padding-bottom:calc(96px + var(--sab-safe, env(safe-area-inset-bottom,0px)));-webkit-tap-highlight-color:transparent}
+        .page-head{background:linear-gradient(135deg,#075c4d 0%,#0a7d64 100%);color:#fff;padding:calc(24px + var(--sat-safe,0px)) 18px 22px;border-radius:0 0 26px 26px;box-shadow:0 10px 26px #0a6c5833;text-align:center}
+        .page-head h1{margin:0;font-weight:850;font-size:1.28rem;font-family:Cairo,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px}
+        .page-head p{margin:6px 0 0;font-weight:600;font-size:.78rem;font-family:Cairo,sans-serif;color:#d3ece0;line-height:1.7}
+        .wrap{max-width:640px;margin:0 auto;padding:16px 16px 24px;display:flex;flex-direction:column;gap:14px}
+        .card{}
+        .card h2{margin:0 0 8px;font-weight:850;font-size:1rem;font-family:Cairo,sans-serif;color:#0a6c58;display:flex;align-items:center;gap:8px}
+        .card p,.card li{margin:0 0 8px;font-weight:600;font-size:.86rem;line-height:1.9;font-family:Cairo,sans-serif;color:#33574a}
+        .card ol{margin:0;padding-inline-start:20px}
+        .card li{margin-bottom:8px}
+        .note{background:#eef5f0;border:1px solid #dfeae3;border-radius:16px;padding:12px 14px;font-weight:700;font-size:.82rem;line-height:1.9;color:#2c5142;font-family:Cairo,sans-serif}
+        .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;color:#fff;font-weight:850;font-size:.9rem;font-family:Cairo,sans-serif;cursor:pointer}
+        .btn.ghost{color:#0a6c58}
+        .btn[hidden]{display:none}
+        .tag{display:inline-block;padding:3px 10px;border-radius:999px;background:#e6f2ec;color:#0a6c58;font-size:.72rem;font-weight:850;margin-inline-start:6px}
+        a{color:#0a6c58;font-weight:800}
+        .back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#0a6c58;font-weight:800;font-size:.86rem;margin-top:2px}
+        html[data-theme="dark"] body{background:#0E1512;color:#d7e6dd}
+        html[data-theme="dark"] .card{}
+        html[data-theme="dark"] .card h2{color:#8ED0B4}
+        html[data-theme="dark"] .card p,html[data-theme="dark"] .card li{color:#b9cec4}
+        html[data-theme="dark"] .note{background:#131d18;border-color:#24332b;color:#a9c2b6}
+        html[data-theme="dark"] .btn.ghost{color:#8ED0B4}
+        html[data-theme="dark"] .tag{background:#1b2a23;color:#8ED0B4}</style>
+    <link rel="stylesheet" href="assets/ui-1.0.css?v=4.7.21">
+</head>
+<body>
+<header class="has-back page-head">
+    <a class="back-btn page-back" href="settings.html?v=4.7.21" aria-label="رجوع"><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    <h1><i class="fas fa-battery-half" aria-hidden="true"></i> تشغيل الأذان في الخلفية</h1>
+    <p>خطوات بسيطة عشان الأذان يوصل في وقته والموبايل مقفول</p>
+</header>
+
+<main class="wrap">
+    <div class="note">
+        أغلب الموبايلات بتقفل التطبيقات اللي في الخلفية عشان توفّر البطارية، وده بيخلّي الأذان يتأخر أو ميجيش خالص.
+        الخطوات تحت بتسمح لرفيق المسلم إنه يفضل شغّال. اعملها مرة واحدة بس.
+    </div>
+
+    <div class="card modern-card">
+        <h2><i class="fas fa-shield-halved" aria-hidden="true"></i> الأول: من التطبيق نفسه</h2>
+        <p>دوس الزرار ده ووافق على استثناء البطارية. لو الزرار مش ظاهر يبقى الاستثناء متفعّل خلاص.</p>
+        <button type="button" class="btn" id="askBattery" hidden>
+            <i class="fas fa-battery-half" aria-hidden="true"></i> اسمح بالعمل في الخلفية
+        </button>
+        <p id="batteryState" style="margin-top:10px"></p>
+    </div>
+
+    <div class="card modern-card" id="card-samsung">
+        <h2><i class="fas fa-mobile-screen" aria-hidden="true"></i> سامسونج <span class="tag">One UI</span></h2>
+        <ol>
+            <li>الإعدادات ← العناية بالجهاز والبطارية ← البطارية.</li>
+            <li>اختار «تقييد الاستخدام في الخلفية» وشيل رفيق المسلم من قائمة التطبيقات النائمة.</li>
+            <li>الإعدادات ← التطبيقات ← رفيق المسلم ← البطارية ← «غير مقيّد».</li>
+        </ol>
+    </div>
+
+    <div class="card modern-card" id="card-xiaomi">
+        <h2><i class="fas fa-mobile-screen" aria-hidden="true"></i> شاومي وريد مي <span class="tag">MIUI / HyperOS</span></h2>
+        <ol>
+            <li>الإعدادات ← التطبيقات ← إدارة التطبيقات ← رفيق المسلم.</li>
+            <li>فعّل «البدء التلقائي».</li>
+            <li>فعّل «التنبيهات التلقائية» (دي اللي بتخلي الإشعارات تظهر).</li>
+            <li>ادخل «توفير البطارية» واختار «بدون قيود».</li>
+        </ol>
+    </div>
+
+    <div class="card modern-card" id="card-oppo">
+        <h2><i class="fas fa-mobile-screen" aria-hidden="true"></i> أوبو وريلمي <span class="tag">ColorOS / realme UI</span></h2>
+        <ol>
+            <li>الإعدادات ← البطارية ← توفير الطاقة في الخلفية ← اسمح لرفيق المسلم.</li>
+            <li>الإعدادات ← التطبيقات ← إدارة التطبيقات ← رفيق المسلم ← استخدام البطارية ← «السماح بالعمل في الخلفية».</li>
+            <li>من قائمة التطبيقات الأخيرة: اسحب كارت رفيق المسلم لتحت واقفله (قفل)، عشان النظام ميقفلوش لوحده.</li>
+        </ol>
+    </div>
+
+    <div class="card modern-card" id="card-vivo">
+        <h2><i class="fas fa-mobile-screen" aria-hidden="true"></i> فيفو <span class="tag">Funtouch / OriginOS</span></h2>
+        <ol>
+            <li>الإعدادات ← البطارية ← استخدام البطارية في الخلفية ← رفيق المسلم ← «مرتفع».</li>
+            <li>افتح تطبيق i Manager ← إدارة التطبيقات ← البدء التلقائي ← فعّل رفيق المسلم.</li>
+        </ol>
+    </div>
+
+    <div class="card modern-card">
+        <h2><i class="fas fa-check" aria-hidden="true"></i> اتأكد إنه شغّال</h2>
+        <p>افتح صفحة المواقيت، واضغط «جرّب الأذان دلوقتي»، واقفل الشاشة. لو الصوت اشتغل والشاشة مقفولة يبقى كل حاجة مظبوطة.</p>
+        <a class="back" href="prayer.html?v=4.7.21"><i class="fas fa-arrow-right" aria-hidden="true"></i> روح لصفحة المواقيت</a>
+    </div>
+</main>
+
+<script>
+(function () {
+    'use strict';
+    // نظهر بطاقة الشركة المصنّعة الأول، عشان المستخدم يلاقي خطواته من غير تدوير.
+    try {
+        var ua = (navigator.userAgent || '').toLowerCase();
+        var order = ['samsung', 'xiaomi', 'oppo', 'vivo'];
+        var mine = /samsung|sm-/.test(ua) ? 'samsung'
+            : /xiaomi|redmi|poco|mi\s/.test(ua) ? 'xiaomi'
+            : /oppo|realme|cph\d|rmx\d/.test(ua) ? 'oppo'
+            : /vivo|iqoo/.test(ua) ? 'vivo' : null;
+        if (mine) {
+            var card = document.getElementById('card-' + mine);
+            if (card && card.parentNode) card.parentNode.insertBefore(card, card.parentNode.querySelector('.card'));
+        }
+    } catch (e) {}
+
+    var btn = document.getElementById('askBattery');
+    var state = document.getElementById('batteryState');
+    function paint() {
+        var exempt = null;
+        try { if (window.RafiqNative && RafiqNative.permissionState) exempt = RafiqNative.permissionState(); } catch (e) {}
+        var granted = false;
+        try {
+            var parsed = exempt ? JSON.parse(exempt) : null;
+            if (parsed && typeof parsed === 'object') {
+                granted = parsed.battery === 'granted' || parsed.battery === 0;
+            }
+        } catch (e) {}
+        if (btn) btn.hidden = granted;
+        if (state) state.textContent = granted
+            ? 'الاستثناء متفعّل، والتطبيق مسموح له يشتغل في الخلفية.'
+            : '';
+    }
+    if (btn) btn.addEventListener('click', function () {
+        try { if (window.RafiqNative && RafiqNative.requestBatteryExemption) RafiqNative.requestBatteryExemption(); } catch (e) {}
+        setTimeout(paint, 800);
+    });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) paint(); });
+    paint();
+})();
+</script>
+</body>
+</html>

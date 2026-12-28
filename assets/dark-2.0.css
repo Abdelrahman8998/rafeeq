@@ -376,6 +376,7 @@ html[data-theme="dark"] body.page-home{
   --home-accent:#7FD3B2;
   --home-gold:#DCC078;
 }
+/* شكل الكارت بقى من ui-1.0.css بس: مفيش ظل محلي في الرئيسية. */
 body.page-home .shell-card,
 body.page-home .modern-card,
 body.page-home .continue-card,
@@ -385,15 +386,6 @@ body.page-home .salawat-card{
   background:var(--home-card)!important;
   border-color:var(--home-line)!important;
   color:var(--home-text)!important;
-  box-shadow:0 2px 10px rgba(10,40,32,.06)!important;
-}
-html[data-theme="dark"] body.page-home .shell-card,
-html[data-theme="dark"] body.page-home .modern-card,
-html[data-theme="dark"] body.page-home .continue-card,
-html[data-theme="dark"] body.page-home .shortcut,
-html[data-theme="dark"] body.page-home .home-shortcut-grid a,
-html[data-theme="dark"] body.page-home .salawat-card{
-  box-shadow:0 2px 12px rgba(0,0,0,.35)!important;
 }
 body.page-home .salawat-box,
 body.page-home .count-chip,
@@ -437,3 +429,34 @@ html[data-theme="dark"] body.page-home .next-prayer-card .np-name,
 html[data-theme="dark"] body.page-home .next-prayer-card .np-time b{color:#F0F6F2!important}
 html[data-theme="dark"] body.page-home .next-prayer-card .np-time small{color:#C6B077!important}
 html[data-theme="dark"] body.page-home .next-prayer-card .np-icon{background:rgba(224,198,127,.14)!important;color:#E0C67F!important}
+
+/* ---------- ١٠) الشرائح والأوسمة: ممنوع سطح فاتح على كارت غامق ---------- */
+html[data-theme="dark"] .zikr-ref,
+html[data-theme="dark"] .note,
+html[data-theme="dark"] .dhikr-add,
+html[data-theme="dark"] .rp-trigger,
+html[data-theme="dark"] #fullAudioPlayer .close-player-btn{
+  background:var(--surface-3)!important;
+  border-color:var(--line)!important;
+  color:var(--text-2)!important;
+}
+html[data-theme="dark"] .zikr-ref b{color:var(--gold)!important}
+html[data-theme="dark"] .dhikr-add{color:var(--accent)!important;border-color:var(--line-strong)!important}
+html[data-theme="dark"] .rp-trigger{color:var(--text)!important;border-color:var(--line-strong)!important}
+html[data-theme="dark"] .rp-opt:active{background:var(--surface-3)!important}
+html[data-theme="dark"] #fullAudioPlayer .close-player-btn{color:var(--text-2)!important}
+
+/* ---------- ١٢) الأوراق والأقراص: ممنوع سطح فاتح على شاشة غامقة ---------- */
+html[data-theme="dark"] .sheet-close{background:var(--surface-3)!important;color:var(--text-2)!important}
+html[data-theme="dark"] .sheet-ayah{background:var(--surface-2)!important;color:var(--text)!important;border-color:var(--line)!important}
+html[data-theme="dark"] .jump-dialog{background:var(--surface-1)!important;border-color:var(--line)!important;color:var(--text)!important}
+html[data-theme="dark"] .jump-close{background:var(--surface-3)!important;color:var(--text-2)!important}
+html[data-theme="dark"] .reader-reciter-dialog{background:var(--surface-1)!important;border-color:var(--line)!important;color:var(--text)!important}
+html[data-theme="dark"] .reader-reciter-emblem{background:var(--surface-3)!important;color:var(--accent)!important}
+html[data-theme="dark"] .reader-reciter-close{background:var(--surface-3)!important;color:var(--text-2)!important}
+html[data-theme="dark"] .reader-reciter-option{background:var(--surface-2)!important;color:var(--text-2)!important}
+html[data-theme="dark"] .reader-reciter-option[aria-pressed="true"]{background:var(--surface-3)!important;color:var(--accent)!important}
+html[data-theme="dark"] .page-quran .mode-switcher .mode-btn.active{background:rgba(255,255,255,.22)!important;border-color:rgba(255,255,255,.45)!important;color:#F2FBF6!important;box-shadow:none!important}
+html[data-theme="dark"] .sheet-tafsir{color:var(--text-2)!important}
+html[data-theme="dark"] .sheet-tafsir .loading{color:#9FB5AA!important}
+html[data-theme="dark"] .reader-reciter-option{border:1px solid var(--line)!important}

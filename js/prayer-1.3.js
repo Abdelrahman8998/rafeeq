@@ -41,14 +41,16 @@
   let madhab = load('asr') === 'hanafi' ? 'hanafi' : 'shafi';
   let calendarKey = '', zoneKey = '', timeFmt, gregFmt, hijriFmt, dayFmt;
   let today = [], events = [], active = '', searched = [], placeRequest = 0, sunriseToday = NaN;
+  // ساعة واحدة لكل المواقيت: ١٢ ساعة بدون صفر في الأول، زي ما بيقرأها الناس.
+  function fmtTime(ms) { return timeFmt ? timeFmt.format(ms).replace(/^\u0660/, '') : ''; }
   function fmt(zone) {
     if (zoneKey === zone) return;
     zoneKey = zone;
-    timeFmt = new Intl.DateTimeFormat('ar-EG', {timeZone:zone, hour:'numeric', minute:'2-digit', hour12:true});
+    timeFmt = new Intl.DateTimeFormat('ar-EG', {timeZone:zone, hour:'2-digit', minute:'2-digit', hour12:true});
     dayFmt = new Intl.DateTimeFormat('en-GB', {timeZone:zone, year:'numeric', month:'2-digit', day:'2-digit'});
     const date = {timeZone:zone, day:'numeric', month:'short', year:'numeric'};
     gregFmt = new Intl.DateTimeFormat('ar-EG', date);
-    hijriFmt = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', date);
+    hijriFmt = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', date);
   }
   function autoMethod(zone) {
     return ({'Africa/Cairo':'Egyptian','Asia/Riyadh':'UmmAlQura','Asia/Dubai':'Dubai','Asia/Kuwait':'Kuwait','Asia/Qatar':'Qatar','Asia/Karachi':'Karachi','Asia/Singapore':'Singapore','Europe/Istanbul':'Turkey'})[zone] || (/^America\/(New_York|Chicago|Denver|Los_Angeles|Toronto|Vancouver|Edmonton|Phoenix|Detroit)$/.test(zone) ? 'NorthAmerica' : 'MuslimWorldLeague');
@@ -107,14 +109,14 @@
     });
     box.innerHTML = rows.map(({key,when}) => `<div class="prayer-item" id="prayer-${key}">
       <div class="prayer-name-group"><span class="prayer-icon" aria-hidden="true">${icons[key]}</span><span>${names[key]}</span></div>
-      <div class="time-control-group"><span class="prayer-time">${Number.isFinite(when) ? timeFmt.format(when) : 'غير متاح'}</span></div>
+      <div class="time-control-group"><span class="prayer-time">${Number.isFinite(when) ? fmtTime(when) : 'غير متاح'}</span></div>
     </div>`).join('');
   }
   function tick() {
     const now = new Date();
     const ms = +now;
     calendar(now);
-    const clockText = timeFmt.format(now);
+    const clockText = fmtTime(now);
     if ($('liveClock').textContent !== clockText) $('liveClock').textContent = clockText;
     const next = events.find(x => x.when > ms);
     const key = next ? next.key : '';
@@ -125,13 +127,14 @@
     }
     const nextDay = next && dayFmt.format(next.when) !== dayFmt.format(now);
     $('prayer-' + key)?.classList.toggle('active', !nextDay);
-    const nextDayText = next ? (nextDay ? 'غدًا • ' : '') + timeFmt.format(next.when) : '';
+    const nextDayText = next ? (nextDay ? 'غدًا • ' : '') + fmtTime(next.when) : '';
     if ($('next-day').textContent !== nextDayText) $('next-day').textContent = nextDayText;
     let seconds = next ? Math.ceil((next.when - ms) / 1000) : 0;
     const parts = [Math.floor(seconds / 3600),Math.floor(seconds / 60)%60,seconds%60];
     ['count-hours','count-minutes','count-seconds'].forEach((id,i) => {
       const target=$(id);
-      const text=next?String(parts[i]).padStart(2,'0').replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]):'––';
+      // من غير صفر في الأول: الصفر العربي بيتقري نقطة على الشمال
+      const text=next?String(parts[i]).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]):'––';
       if(target.textContent!==text) target.textContent=text;
     });
   }

@@ -8,16 +8,18 @@
   const $ = (id) => document.getElementById(id);
   const STORE = 'rafiq.adhan';
   const PLAYED = 'rafiq.adhan.played';
-  // الأذانات الستة: تسجيلات كاملة من إذاعة القرآن الكريم (المنشاوي، رفعت،
-  // مصطفى إسماعيل، النقشبندي، الحصري) ومن تسجيل الشيخ طوبار. كل ملف اتظبط
-  // على نفس الجهارة (-18 LUFS) وبنفس الصيغة اللي التطبيق بيشغلها.
+  // الأذانات الستة بمصادرها المسجلة في audio/adhan/LICENSES.md:
+  // ثلاثة منها من أرشيف موقع إسلام ويب (islamweb.net): محمد رفعت ومحمود خليل
+  // الحصري (أذان القاهرة) ومحمد صديق المنشاوي (أذان مصر)، وثلاثة من مجموعة
+  // aladhan.com المنشورة: مشاري العفاسي وأحمد النفيس ومصطفى أوزجان.
+  // كل ملف اتقاس مدته واتأكد إنه بيكمل لآخره قبل ما يتشحن.
   const TRACKS = [
-    {id:'minshawi', name:'محمد صديق المنشاوي', dur:'٢:٤٤', file:'audio/adhan/adhan-minshawi.mp3'},
-    {id:'refat', name:'محمد رفعت', dur:'٣:١٤', file:'audio/adhan/adhan-refat.mp3'},
-    {id:'ismail', name:'مصطفى إسماعيل', dur:'٣:٠٨', file:'audio/adhan/adhan-ismail.mp3'},
-    {id:'toubar', name:'نصر الدين طوبار', dur:'٤:٢٤', file:'audio/adhan/adhan-toubar.mp3'},
-    {id:'naqshabandy', name:'سيد النقشبندي', dur:'٢:٤٣', file:'audio/adhan/adhan-naqshabandy.mp3'},
-    {id:'husary', name:'محمود خليل الحصري', dur:'٢:٥٩', file:'audio/adhan/adhan-husary.mp3'}
+    {id:'minshawi', name:'محمد صديق المنشاوي', dur:'٤:١٢', file:'audio/adhan/adhan-minshawi.mp3'},
+    {id:'refat', name:'محمد رفعت', dur:'٣:٢٤', file:'audio/adhan/adhan-refat.mp3'},
+    {id:'husary', name:'محمود خليل الحصري', dur:'٢:٠٨', file:'audio/adhan/adhan-husary.mp3'},
+    {id:'alafasy', name:'مشاري راشد العفاسي', dur:'٤:١٧', file:'audio/adhan/adhan-alafasy.mp3'},
+    {id:'nafees', name:'أحمد النفيس', dur:'٣:٣٤', file:'audio/adhan/adhan-nafees.mp3'},
+    {id:'ozcan', name:'مصطفى أوزجان', dur:'٣:٥٨', file:'audio/adhan/adhan-ozcan.mp3'}
   ];
   const NAMES = {fajr:'الفجر', dhuhr:'الظهر', asr:'العصر', maghrib:'المغرب', isha:'العشاء'};
 
@@ -28,10 +30,11 @@
   const store = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} };
 
   const PRAYERS = ['fajr','dhuhr','asr','maghrib','isha'];
-  const settings = Object.assign({master:true, on:false, pick:'minshawi', pre:0, notify:false, adhkar:true, me:true, fasting:false, white:false, qiyam:false, salawat:false, salawatEvery:120, kahf:false, duha:false, witr:false, prayers:{}}, load(STORE, {}));
+  const settings = Object.assign({master:true, on:false, pick:'minshawi', iqama:0, pre:0, notify:false, adhkar:true, me:true, fasting:false, white:false, qiyam:false, salawat:false, salawatEvery:120, kahf:false, duha:false, witr:false, prayers:{}}, load(STORE, {}));
   if (!settings.prayers || typeof settings.prayers !== 'object') settings.prayers = {};
   PRAYERS.forEach(k => { if (settings.prayers[k] === undefined) settings.prayers[k] = true; });
   if (!TRACKS.some(t => t.id === settings.pick)) settings.pick = 'minshawi';
+  if (![0,5,10,15,20,25,30].includes(Number(settings.iqama))) settings.iqama = 0;
   if (![0,5,10,15].includes(Number(settings.pre))) settings.pre = 0;
 
   let audio = null;
@@ -71,13 +74,16 @@
     setTimeout(openSettingsFromUrl, 900);
   });
 
+  // أرقام عربية في أي نص بيظهر للمستخدم (تنبيه قبل الأذان مثلاً)
+  const arDigits = (value) => String(value).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+
   function paintSummary() {
     const el = $('adhan-summary');
     if (!el) return;
     if (settings.master === false) { el.textContent = 'كل الإشعارات متوقفة'; return; }
     const parts = [];
     if (settings.on) parts.push('الأذان: ' + track(settings.pick).name);
-    if (Number(settings.pre) > 0) parts.push('تنبيه قبل ' + settings.pre + ' دقائق');
+    if (Number(settings.pre) > 0) parts.push('تنبيه قبل ' + arDigits(settings.pre) + ' دقائق');
     if (settings.adhkar !== false) parts.push('أذكار بعد الصلاة');
     if (settings.me !== false) parts.push('أذكار الصباح والمساء');
     el.textContent = parts.length ? parts.join(' • ') : 'مفيش إشعار شغال — اضغط للاختيار';
@@ -279,6 +285,8 @@
           master: settings.master !== false,
           on: !!settings.on,
           pick: settings.pick,
+          iqama: Number(settings.iqama) || 0,
+          silent: !!settings.silent,
           pre: Number(settings.pre) || 0,
           adhkar: settings.adhkar !== false,
           me: settings.me !== false,
@@ -345,12 +353,12 @@
     };
     const H = 3600000;
 
-    // ١) الصلاة على النبي ﷺ كل مدة يختارها المستخدم
+    // ١) الصلاة على النبي كل مدة يختارها المستخدم
     if (settings.salawat) {
       const every = Math.max(15, Number(settings.salawatEvery) || 120) * 60000;
       const limit = now + 36 * H;
       for (let t = Math.ceil(now / every) * every; t < limit; t += every) {
-        push(t, 'salawat', 'الصلاة على النبي ﷺ', SALAWAT_TEXT);
+        push(t, 'salawat', 'الصلاة على النبي صلى الله عليه وسلم', SALAWAT_TEXT);
       }
     }
 
@@ -431,7 +439,7 @@
           const played = playedSet();
           if (!played.has(preKey)) {
             markPlayed(preKey);
-            notify('قرب وقت ' + (NAMES[ev.key] || 'الصلاة'), 'فاضل ' + settings.pre + ' دقيقة على ' + (NAMES[ev.key] || 'الصلاة') + '.');
+            notify('قرب وقت ' + (NAMES[ev.key] || 'الصلاة'), 'فاضل ' + arDigits(settings.pre) + ' دقيقة على ' + (NAMES[ev.key] || 'الصلاة') + '.');
           }
         }
       }
@@ -545,7 +553,8 @@
 
     bind($('adhan-on'), 'change', (e) => {
       settings.on = e.target.checked;
-      if (settings.on) { ensureNotify(); askNative('requestExactAlarm'); }
+      // إذن واحد بس في اللحظة دي: الإشعارات. المنبهات الدقيقة ليها سطرها جوه الشيت.
+      if (settings.on) { ensureNotify(); refreshPerms(); }
       saveSettings();
       say(settings.on ? 'الأذان هشتغل تلقائيًا عند دخول الوقت.' : 'الأذان متوقف.');
       if (!settings.on) stop();
@@ -555,7 +564,7 @@
     if (preEl) preEl.addEventListener('change', (e) => {
       settings.pre = Number(e.target.value) || 0;
       saveSettings();
-      say(settings.pre ? 'هيوصلك تنبيه قبل الوقت بـ ' + settings.pre + ' دقائق.' : 'التنبيه قبل الوقت متوقف.');
+      say(settings.pre ? 'هيوصلك تنبيه قبل الوقت بـ ' + arDigits(settings.pre) + ' دقائق.' : 'التنبيه قبل الوقت متوقف.');
     });
 
     const opener = $('adhan-open');

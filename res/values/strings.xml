@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">رفيق المسلم</string>
+    <string name="channel_adhan">الأذان</string>
+    <string name="channel_adhan_desc">صوت الأذان عند دخول وقت الصلاة</string>
+    <string name="channel_alert">تنبيهات المواقيت</string>
+    <string name="channel_alert_desc">تنبيه قبل دخول وقت الصلاة</string>
+    <string name="widget_label_compact">رفيق المسلم — مصغّر</string>
+    <string name="widget_label_tall">رفيق المسلم — كبير</string>
+    <string name="widget_desc">مواقيت الصلاة والصلاة القادمة على الشاشة الرئيسية</string>
+    <string name="w_wday_desc">يوم الأسبوع</string>
+</resources>

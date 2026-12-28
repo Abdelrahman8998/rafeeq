@@ -1,0 +1,22 @@
+# مخرجات البناء والملفات المولَّدة
+build/
+*.apk
+*.aab
+*.apks
+*.idsig
+*.log
+
+# مفاتيح التوقيع وأي مواد سرية — لا تدخل المستودع أبدًا
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+keystore.properties
+*.pass
+
+# أدوات الاختبار المحلية
+__m/
+*.pyc
+.DS_Store
+node_modules/

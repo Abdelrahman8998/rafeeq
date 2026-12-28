@@ -62,7 +62,8 @@
     sel.classList.add('rp-native');
     sync(sel, btn);
     btn.addEventListener('click', () => open(sel, btn));
-    // لو الكود غيّر القيمة برمجيًا، السطر بيتحدّث أول ما المستخدم يفتح القائمة
+    // لو الكود غيّر القيمة برمجيًا (زي قائمة الانتقال لآية)، السطر يتحدّث فورًا
+    sel.addEventListener('change', () => sync(sel, btn));
     btn.addEventListener('focus', () => sync(sel, btn));
   }
 
@@ -74,7 +75,11 @@
   sheet.querySelector('.rp-cancel').addEventListener('click', close);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) close(); });
 
-  window.RafiqPicker = {scan, close};
+  window.RafiqPicker = {scan, close, refresh: (sel) => {
+    if (!sel || !sel.parentNode) return;
+    const btn = sel.parentNode.querySelector('.rp-trigger');
+    if (btn) sync(sel, btn);
+  }};
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', scan);

@@ -5,11 +5,12 @@
 (function () {
   var root = document.documentElement;
 
-  function bridgeInset() {
+  function bridgeInset(kind) {
     var b = window.RafeeqNative || window.AndroidBridge || window.Android;
     if (!b) return 0;
     try {
-      var v = typeof b.getStatusBarHeight === 'function' ? b.getStatusBarHeight() : b.statusBarHeight;
+      var fn = kind === 'bottom' ? 'getNavBarHeight' : 'getStatusBarHeight';
+      var v = typeof b[fn] === 'function' ? b[fn]() : b.statusBarHeight;
       v = parseFloat(v);
       if (isFinite(v) && v > 0 && v < 200) return v;
     } catch (e) {}
@@ -17,15 +18,32 @@
   }
 
   function apply() {
-    var inset = bridgeInset();
+    var inset = bridgeInset('top');
     if (inset > 0) root.style.setProperty('--sat', inset + 'px');
     else root.style.removeProperty('--sat');
+    var bottom = bridgeInset('bottom');
+    if (bottom > 0) root.style.setProperty('--sab', bottom + 'px');
+    else root.style.removeProperty('--sab');
   }
 
-  apply();
-  window.addEventListener('resize', apply, { passive: true });
-  window.addEventListener('orientationchange', apply, { passive: true });
-  window.addEventListener('pageshow', apply, { passive: true });
-  document.addEventListener('visibilitychange', apply, { passive: true });
-  window.RafeeqSafeArea = { refresh: apply };
+  /* ارتفاع الشريط السفلي الحقيقي، عشان آخر كارت في أي صفحة يعدّي من فوقه
+     كامل ومتقصّش. الشريط ثابت (fixed) فمش بيدخل في طول الصفحة لوحده. */
+  function applyNav() {
+    try {
+      var nav = document.querySelector('.bottom-nav-fixed, .bottom-nav');
+      if (!nav) { root.style.removeProperty('--nav-h'); return; }
+      var h = nav.getBoundingClientRect().height;
+      if (h > 20 && h < 200) root.style.setProperty('--nav-h', Math.round(h) + 'px');
+    } catch (e) {}
+  }
+
+  function applyAll() { apply(); applyNav(); }
+
+  applyAll();
+  window.addEventListener('load', applyAll, { passive: true });
+  window.addEventListener('resize', applyAll, { passive: true });
+  window.addEventListener('orientationchange', applyAll, { passive: true });
+  window.addEventListener('pageshow', applyAll, { passive: true });
+  document.addEventListener('visibilitychange', applyAll, { passive: true });
+  window.RafeeqSafeArea = { refresh: applyAll };
 })();

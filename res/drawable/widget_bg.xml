@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- خلفية الويدجت النهارية: زمردي باهت مع لمعة بيضا من فوق ونقشة خفيفة وحرف دهبي رفيع. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="22dp" />
+            <gradient
+                android:angle="315"
+                android:startColor="#F7FAF5"
+                android:centerColor="#EAF2E9"
+                android:endColor="#DCE9DF" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.5"
+                android:centerY="0.28"
+                android:gradientRadius="240dp"
+                android:startColor="#3AFFFFFF"
+                android:endColor="#00FFFFFF" />
+        </shape>
+    </item>
+    <item android:left="20dp" android:right="20dp" android:top="20dp" android:bottom="20dp"
+        android:drawable="@drawable/widget_bg_lattice" />
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="22dp" />
+            <solid android:color="#00000000" />
+            <stroke android:width="1dp" android:color="#4DA37E22" />
+        </shape>
+    </item>
+</layer-list>

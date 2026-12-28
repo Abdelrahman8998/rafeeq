@@ -3,34 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <script src="js/safe-area-1.0.js?v=4.5.4"></script>
+    <script src="js/safe-area-1.0.js?v=4.7.21"></script>
     <title>المزيد</title>
     <script>try{if(localStorage.getItem('rafeeq.theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/icons.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=4.5.4">
-    <link rel="stylesheet" href="assets/app-2.0.css?v=4.5.4">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=4.5.4">
-    <link rel="stylesheet" href="assets/safe-area-1.0.css?v=4.5.4">
-    <script defer src="js/pwa-1.9.js?v=4.5.4"></script>
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=4.7.21">
+    <link rel="stylesheet" href="assets/app-2.0.css?v=4.7.21">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=4.7.21">
+    <link rel="stylesheet" href="assets/safe-area-1.0.css?v=4.7.21">
+    <script defer src="js/pwa-1.9.js?v=4.7.21"></script>
     <style>
         *{box-sizing:border-box}
-        body{margin:0;font-family:Cairo,sans-serif;background:#f5f8f6;color:#1e332a;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
-        .page-head{background:linear-gradient(132deg,#095b4e 0%,#087762 100%);color:#fff;padding:calc(24px + var(--sat-safe,0px)) 18px 26px;border-radius:0 0 28px 28px;box-shadow:0 10px 24px #0a6c5833;text-align:center;position:relative}
+        body{margin:0;font-family:Cairo,sans-serif;background:#f5f8f6;color:#1e332a;padding-bottom:calc(92px + var(--sab-safe, env(safe-area-inset-bottom,0px)));-webkit-tap-highlight-color:transparent}
+        .page-head{background:linear-gradient(132deg,#095b4e 0%,#087762 100%);color:#fff;padding:calc(18px + var(--sat-safe,0px)) 18px 20px;border-radius:0 0 28px 28px;box-shadow:0 10px 24px #0a6c5833;text-align:center;position:relative}
         .page-head h1{margin:0;font-weight:850;font-size:1.32rem;font-family:Cairo,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px}
         .page-head p{margin:6px 0 0;font-weight:600;font-size:.78rem;font-family:Cairo,sans-serif;color:#d6ece2}
-        .theme-toggle{position:absolute;top:calc(14px + var(--sat-safe,0px));inset-inline-start:14px;width:40px;height:40px;border-radius:13px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);color:#fff;font-size:.92rem;display:grid;place-items:center;cursor:pointer}
-        .page-wrap{max-width:760px;margin:0 auto;padding:18px 14px 26px}
-        .group{margin-bottom:20px}
+        .theme-toggle{position:absolute;top:calc(14px + var(--sat-safe,0px));inset-inline-start:14px;width:40px;height:40px;color:#fff;font-size:.92rem;display:grid;place-items:center;cursor:pointer}
+        .page-wrap{max-width:760px;margin:0 auto;padding:14px 14px 24px}
+        .group{margin-bottom:16px}
         .group-head{display:flex;align-items:center;gap:10px;margin:0 4px 10px}
         .group-head h2{margin:0;font-weight:850;font-size:.82rem;font-family:Cairo,sans-serif;color:#4f6f60;letter-spacing:.2px}
-        .group-body{display:flex;flex-direction:column;gap:9px;background:#fff;border:1px solid #e2ece6;border-radius:20px;padding:7px;box-shadow:0 4px 16px rgba(18,58,42,.05)}
-        .row{display:flex;align-items:center;gap:13px;padding:12px 12px;text-decoration:none;min-height:64px;border-radius:15px;background:transparent;border:0;width:100%;text-align:start;text-decoration:none;color:#123f34;font-family:Cairo,sans-serif;cursor:pointer;transition:background .15s ease}
-        .row:active{background:#f1f7f3}
-        .row-icon{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:1.02rem;color:#0a6c58;background:linear-gradient(145deg,#e8f4ee,#d8ebe1)}
-        .row-icon.gold{color:#8a6d1f;background:linear-gradient(145deg,#fbf2d8,#f3e6bf)}
-        .row-icon.blue{color:#1f5f80;background:linear-gradient(145deg,#e4f0f7,#d3e7f2)}
+        .group-body{display:flex;flex-direction:column;gap:9px}
+        /* نفس كارت الرئيسية بالحرف: .modern-card هي المكوّن المشترك، ومفيش أي
+           شكل محلي هنا. الصف مجرد ترتيب داخلي (أيقونة + نص + سهم). */
+        .row{display:flex;align-items:center;gap:12px;padding:15px 14px;text-decoration:none;min-height:64px;width:100%;text-align:start;color:#123f34;font-family:Cairo,sans-serif;cursor:pointer}
+        .row-chevron{margin-inline-start:4px}
+        .row-icon{flex:none;width:44px;height:44px;display:grid;place-items:center;font-size:1.02rem;color:#0a6c58}
+        .row-icon.gold{color:#8a6d1f}
+        .row-icon.blue{color:#1f5f80}
         .row-body{display:flex;flex-direction:column;gap:3px;flex:1 1 auto;min-width:0}
         .row-title{font-weight:850;font-size:.95rem;font-family:Cairo,sans-serif;color:#123f34}
         .row-desc{font-weight:600;font-size:.75rem;line-height:1.6;font-family:Cairo,sans-serif;color:#5d7a6d}
@@ -43,33 +45,28 @@
         /* الأقسام بتتقرأ كأزرار/بطاقات مش كصفوف إعدادات: شبكة كروت مستقلة،
            كل واحد على خلفية الصفحة زي كروت الرئيسية. */
         .section-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-        .section-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:15px 14px 14px;border-radius:20px;background:#fff;border:1px solid #e2ece6;box-shadow:0 4px 16px rgba(18,58,42,.05);text-decoration:none;color:inherit;min-height:118px}
-        .section-card:active{background:#f4faf6}
+        .section-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;text-decoration:none;color:inherit;min-height:118px}
         .section-card .row-icon{width:42px;height:42px}
         .section-title{font-weight:850;font-size:.92rem;line-height:1.3}
         .section-desc{font-weight:600;font-size:.72rem;line-height:1.55;color:#6a887a}
-        html[data-theme="dark"] .section-card{background:#151E19;border-color:#24332b;box-shadow:none}
-        html[data-theme="dark"] .section-card:active{background:#1a2620}
         html[data-theme="dark"] .section-desc{color:#9DB4A8}
         html[data-theme="dark"] body{background:#0E1512;color:#E7EFE9}
         html[data-theme="dark"] .group-head h2{color:#8FA79C}
-        html[data-theme="dark"] .group-body{background:#141E19;border-color:#24332b;box-shadow:none}
         html[data-theme="dark"] .row{color:#D6E9DE}
-        html[data-theme="dark"] .row:active{background:#1a2620}
-        html[data-theme="dark"] .row-icon{color:#8ED0B4;background:linear-gradient(145deg,#1d2b24,#18241e)}
-        html[data-theme="dark"] .row-icon.gold{color:#e0c374;background:linear-gradient(145deg,#2a2418,#221d13)}
-        html[data-theme="dark"] .row-icon.blue{color:#8ec2df;background:linear-gradient(145deg,#16242e,#131f27)}
+        html[data-theme="dark"] .row-icon{color:#8ED0B4}
+        html[data-theme="dark"] .row-icon.gold{color:#e0c374}
+        html[data-theme="dark"] .row-icon.blue{color:#8ec2df}
         html[data-theme="dark"] .row-title{color:#D6E9DE}
         html[data-theme="dark"] .row-desc{color:#8FA79C}
         html[data-theme="dark"] .row-chevron{color:#5f7a6d}
         html[data-theme="dark"] .switch-track{background:#24332b}
         html[data-theme="dark"] .switch-track.on{background:#2f8f72}
         html[data-theme="dark"] .more-note{color:#8FA79C}
-            .row, .row:hover, .row:focus{text-decoration:none!important}
-    </style>
+            .row, .row:hover, .row:focus{text-decoration:none!important}</style>
+    <link rel="stylesheet" href="assets/ui-1.0.css?v=4.7.21">
 </head>
 <body class="page-more">
-<script src="js/boot-1.0.js?v=4.5.4"></script>
+<script src="js/boot-1.0.js?v=4.7.21"></script>
 
 <header class="page-head">
     <h1><i class="fas fa-ellipsis" aria-hidden="true"></i> المزيد</h1>
@@ -80,22 +77,22 @@
     <section class="group">
         <div class="group-head"><h2>الأقسام</h2></div>
         <div class="section-grid">
-            <a class="section-card" href="names.html?v=4.5.4">
+            <a class="modern-card section-card" href="names.html?v=4.7.21">
                 <span class="row-icon gold"><i class="fas fa-star-and-crescent" aria-hidden="true"></i></span>
                 <span class="section-title">أسماء الله الحسنى</span>
                 <span class="section-desc">٩٩ اسمًا بالتشكيل مع معنى كل اسم</span>
             </a>
-            <a class="section-card" href="tasbih.html?v=4.5.4">
+            <a class="modern-card section-card" href="tasbih.html?v=4.7.21">
                 <span class="row-icon"><i class="fas fa-circle-nodes" aria-hidden="true"></i></span>
                 <span class="section-title">التسبيح</span>
-                <span class="section-desc">عدّاد بأهداف ٣٣ و٩٩ و١٠٠٠ مع حفظ التقدم</span>
+                <span class="section-desc">عدّاد تسبيح بأهداف تحددها، مع حفظ التقدم</span>
             </a>
-            <a class="section-card" href="qibla.html?v=4.5.4">
+            <a class="modern-card section-card" href="qibla.html?v=4.7.21">
                 <span class="row-icon blue"><i class="fas fa-compass" aria-hidden="true"></i></span>
                 <span class="section-title">القبلة</span>
                 <span class="section-desc">بوصلة باتجاه الكعبة مع معايرة وقراءة دقة</span>
             </a>
-            <a class="section-card" href="radio.html?v=4.5.4">
+            <a class="modern-card section-card" href="radio.html?v=4.7.21">
                 <span class="row-icon blue"><i class="fas fa-radio" aria-hidden="true"></i></span>
                 <span class="section-title">الراديو</span>
                 <span class="section-desc">إذاعة القرآن الكريم من القاهرة</span>
@@ -106,39 +103,50 @@
     <section class="group">
         <div class="group-head"><h2>الإعدادات</h2></div>
         <div class="group-body">
-            <a class="row" href="settings.html?v=4.5.4">
+            <a class="modern-card row" href="settings.html?v=4.7.21">
                 <span class="row-icon"><i class="fas fa-sliders" aria-hidden="true"></i></span>
                 <span class="row-body">
                     <span class="row-title">إعدادات التطبيق</span>
-                    <span class="row-desc">الأذان وأذكار الصلاة والصيام والوتر والصلاة على النبي</span>
+                    <span class="row-desc">الأذان وأذكار الصلاة والصيام والوتر</span>
                 </span>
                 <i class="fas fa-chevron-left row-chevron" aria-hidden="true"></i>
             </a>
-            <a class="row" href="privacy.html?v=4.5.4">
-                <span class="row-icon"><i class="fas fa-user-shield" aria-hidden="true"></i></span>
+            <a class="modern-card row" href="about.html?v=4.7.21">
+                <span class="row-icon"><i class="fas fa-mobile-screen" aria-hidden="true"></i></span>
                 <span class="row-body">
-                    <span class="row-title">سياسة الخصوصية</span>
-                    <span class="row-desc">إيه اللي بيتحفظ على جهازك وإيه اللي مبيتجمّعش</span>
+                    <span class="row-title">عن التطبيق</span>
+                    <span class="row-desc">الإصدار ووسايل التواصل</span>
                 </span>
                 <i class="fas fa-chevron-left row-chevron" aria-hidden="true"></i>
             </a>
         </div>
     </section>
-
-    <p class="more-note">رفيق المسلم • النسخة ٢.٩.١٠</p>
+<script>
+(function () {
+  try {
+    var b = window.RafiqNative;
+    if (!b || !b.version) return;
+    var v = b.version();
+    if (!v) return;
+    var el = document.getElementById('appVer');
+    if (!el) return;
+    el.textContent = String(v).replace(/[0-9]/g, function (d) { return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.charAt(+d); });
+  } catch (e) {}
+})();
+</script>
 </main>
 
 <nav aria-label="أقسام التطبيق" class="bottom-nav-fixed">
     <div class="nav-inner">
-        <a href="index.html?v=4.5.4" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
-        <a href="quran.html?v=4.5.4" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
-        <a href="azkar.html?v=4.5.4" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
-        <a href="prayer.html?v=4.5.4" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
-        <a href="more.html?v=4.5.4" class="nav-item-bottom active" aria-current="page"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
+        <a href="index.html?v=4.7.21" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+        <a href="quran.html?v=4.7.21" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+        <a href="azkar.html?v=4.7.21" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+        <a href="prayer.html?v=4.7.21" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
+        <a href="more.html?v=4.7.21" class="nav-item-bottom active" aria-current="page"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
     </div>
 </nav>
 
-<script src="js/theme-2.0.js?v=4.5.4"></script>
+<script src="js/theme-2.0.js?v=4.7.21"></script>
 <script>
     function syncThemeRow() {}
     document.addEventListener('DOMContentLoaded', syncThemeRow);

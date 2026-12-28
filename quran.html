@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <script src="js/safe-area-1.0.js?v=4.5.7"></script>
+    <script src="js/safe-area-1.0.js?v=4.7.21"></script>
     <title>القرآن الكريم</title>
 
 
@@ -13,7 +13,7 @@
         // بيانات المصحف بتتحمّل كـJSON بدل ملف جافاسكريبت: نفس البيانات بالظبط،
         // بس JSON.parse أسرع من تجهيز سكريبت بالحجم ده، ومش بيقفل الـmain thread
         // في أول الصفحة قبل ما الهيدر يترسم.
-        window.quranDataReady = fetch('quran.json?v=4.5.7').then(function (r) { return r.json(); })
+        window.quranDataReady = fetch('quran.json?v=4.7.21').then(function (r) { return r.json(); })
             .then(function (d) { window.quranDb = d; return d; })
             .catch(function () { return null; });
     </script>
@@ -116,7 +116,7 @@
             padding: 16px 50px 16px 20px;
             border-radius: 18px;
             border: 2px solid transparent;
-            background: rgba(255, 255, 255, 0.95);
+            background: #FFFFFF;
             font-family: 'Cairo', sans-serif;
             font-size: 0.95rem;
             color: var(--text-dark);
@@ -149,31 +149,20 @@
             flex-wrap: wrap;
         }
         
-        .mode-btn {
-            background: rgba(255, 255, 255, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 10px 28px;
-            border-radius: 20px;
-            font-family: 'Cairo', sans-serif;
-            font-weight: 700;
-            font-size: 0.95rem;
-            color: #FFFFFF;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            backdrop-filter: blur(5px);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+        .mode-btn {font-family: 'Cairo', sans-serif;font-weight: 700;font-size: 0.95rem;color: #FFFFFF;cursor: pointer;display: flex;align-items: center;gap: 8px;transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1)}
 
-        .mode-btn:active { transform: scale(0.95); }
+        .mode-btn:active {transform: scale(0.95)}
         
-        .mode-btn.active {
-            background: #FFFFFF;
-            color: var(--primary);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-            border-color: #FFFFFF;
-        }
+        .mode-btn.active {color: var(--primary)}
+        /* الشريحة المفتوحة هي اللي بتحمل الحبة البيضاء البارزة، والمقفولة شفافة.
+           قبل كده كانت المفتوحة بتاخد نفس لون الهيدر فتختفي، والمقفولة كانت
+           بتاخد شيب فاتح فتبان هي المختارة. */
+        .page-quran .mode-switcher .mode-btn{background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.30)!important;color:#FFFFFF!important;box-shadow:none!important}
+        .page-quran .mode-switcher .mode-btn.active{background:#FFFFFF!important;border-color:#FFFFFF!important;color:#0A6C58!important;box-shadow:0 4px 14px rgba(4,32,25,.35)!important}
+        html[data-theme="dark"] .page-quran .mode-switcher .mode-btn,
+        body.dark-mode .page-quran .mode-switcher .mode-btn{background:rgba(255,255,255,.10)!important;border-color:rgba(255,255,255,.28)!important;color:#EAF5EF!important;box-shadow:none!important}
+        html[data-theme="dark"] .page-quran .mode-switcher .mode-btn.active,
+        body.dark-mode .page-quran .mode-switcher .mode-btn.active{background:rgba(255,255,255,.22)!important;border-color:rgba(255,255,255,.45)!important;color:#F2FBF6!important;box-shadow:none!important}
 
         /* شبكة السور (البطاقات) */
         .surah-grid {
@@ -261,8 +250,13 @@
             color: var(--primary);
             text-align: center;
             flex-grow: 1;
-            background: url('data:image/svg+xml;utf8,<svg width="100" height="20" xmlns="http://www.w3.org/2000/svg"><path d="M50 10 Q 75 0, 100 10 Q 75 20, 50 10 Q 25 0, 0 10 Q 25 20, 50 10 Z" fill="%23D4AF37" opacity="0.3"/></svg>') bottom center no-repeat;
-            padding-bottom: 15px;
+            background: url('data:image/svg+xml;utf8,<svg width="100" height="20" xmlns="http://www.w3.org/2000/svg"><path d="M50 10 Q 75 0, 100 10 Q 75 20, 50 10 Q 25 0, 0 10 Q 25 20, 50 10 Z" fill="%23D4AF37" opacity="0.3"/></svg>') center bottom 6px no-repeat;
+            background-size: 96px 19px;
+            background-origin: border-box;
+            background-clip: border-box;
+            padding-bottom: 34px;
+            overflow: visible;
+            line-height: 1.35;
         }
 
         .viewer-header {
@@ -284,9 +278,7 @@
             transform: translateX(-50%) translateY(-20px);
             width: 95%;
             max-width: 700px;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: #FFFFFF;
             padding: 12px 16px;
             border-radius: 20px;
             box-shadow: var(--shadow-float);
@@ -422,8 +414,7 @@
             transform: translateX(-50%) translateY(100px);
             width: 90%;
             max-width: 600px;
-            background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(10px);
+            background: #FFFFFF;
             border-radius: 24px;
             border: 1px solid var(--border-color);
             padding: 14px 20px;
@@ -499,9 +490,7 @@
         .bottom-nav-fixed {
             position: fixed;
             bottom: 0; left: 0; width: 100%;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(12px); 
-            -webkit-backdrop-filter: blur(12px);
+            background: #FFFFFF;
             border-top: 1px solid var(--border-color);
             box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.03);
             z-index: 9999; 
@@ -590,7 +579,7 @@
         .fav-item span { font-family: 'Amiri Quran','Amiri',serif; font-size: 1rem; color: #24382F; line-height: 1.9; display: block; }
         .fav-empty { color: #6B8579; font-size: .85rem; text-align: center; padding: 14px; }
         .ayah-number { cursor: pointer; }
-        .fav-entry { width: 100%; display: flex; align-items: center; gap: 10px; border: 1px solid #E4EDE8; background: #fff; border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; cursor: pointer; font-family: inherit; color: #234C3E; }
+        .fav-entry {width: 100%;display: flex;align-items: center;gap: 10px;margin-bottom: 12px;cursor: pointer;font-family: inherit;color: #234C3E}
         .fav-entry i:first-child { color: #D4AF37; }
         .fav-entry span { flex: 1; text-align: start; font-size: .87rem; font-weight: 800; }
         .fav-entry b { background: #E7F2EC; color: #0A6C58; border-radius: 9px; padding: 2px 9px; font-size: .78rem; }
@@ -599,8 +588,7 @@
         .share-preview img { width: 100%; border-radius: 16px; display: block; border: 1px solid #E4EDE8; }
         .share-preview .share-actions { display: flex; gap: 8px; margin-top: 8px; }
         .share-preview .share-actions button { flex: 1; min-height: 42px; border-radius: 12px; border: 1px solid #D7E3DC; background: #fff; color: #234C3E; font-weight:800;font-size:.82rem;font-family:Cairo, sans-serif; cursor: pointer; }
-        .share-preview .share-actions button.primary { background: #0A6C58; border-color: #0A6C58; color: #fff; }
-</style>
+        .share-preview .share-actions button.primary { background: #0A6C58; border-color: #0A6C58; color: #fff; }</style>
     <style>
         /* v1.8: متابعة القراءة، البحث الذكي، حجم الخط، الوضع الليلي */
         .search-row{display:flex;align-items:stretch;gap:8px;max-width:520px;margin:0 auto 12px}
@@ -653,8 +641,26 @@
         .jump-close{width:34px;height:34px;border:0;border-radius:11px;background:#f3f6f2;color:#35493e;font-size:1rem;cursor:pointer}
         .jump-field{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:.82rem;font-family:Cairo,sans-serif;color:#3d5b4f}
         .jump-field select,.jump-field input{min-height:44px;border:1px solid #c6dbd0;border-radius:12px;background:#fff;color:#173d31;font-weight:700;font-size:.92rem;font-family:Cairo,sans-serif;padding:0 10px}
+        #jumpSurah{appearance:auto;-webkit-appearance:auto;background-color:#fff!important;color:#173d31!important;font-weight:700;text-align:right;padding-inline:10px 30px;background-image:none}
+        #jumpSurah option{background:#fff;color:#173d31;font-weight:700}
+        .jump-close:focus,.jump-close:focus-visible{outline:0;box-shadow:none}
+        /* خلي قايمة السورة بنفس شكل خانة رقم الآية بالظبط */
+        .jump-field .rp-trigger{inline-size:100%;min-height:44px;justify-content:space-between;background:#fff;border:1px solid #c6dbd0;border-radius:12px;color:#173d31;font-size:.92rem;padding:0 10px}
+        body.dark-mode .jump-field .rp-trigger{background:#1B2621;border-color:#2c3d34;color:#E7EFE9}
         .jump-hint{margin:0;font-weight:600;font-size:.76rem;font-family:Cairo,sans-serif;color:#6b8478;line-height:1.6}
         .jump-go{min-height:46px;border:0;border-radius:13px;background:#0a6c58;color:#fff;font-weight:800;font-size:.92rem;font-family:Cairo,sans-serif;cursor:pointer}
+        /* قائمة السورة جوه النافذة نفسها: لها تمريرها الخاص، والنافذة مابتتمررش.
+           شيت picker-1.0.js بيتفتح بره الـ<dialog> فالنافذة (top-layer) كانت بتغطيه. */
+        .jump-sheet{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:hidden}
+        .jump-surah-field{flex:0 1 auto;min-height:0}
+        .jump-label{font-weight:700;font-size:.82rem;font-family:Cairo,sans-serif;color:#3d5b4f}
+        .jump-surah-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;inline-size:100%;min-height:44px;border:1px solid #c6dbd0;border-radius:12px;background:#fff;color:#173d31;font-family:Cairo,sans-serif;font-weight:700;font-size:.92rem;padding:0 10px;cursor:pointer;text-align:start}
+        .jump-surah-trigger i{font-size:.72rem;color:#5c7a6c;transition:transform .18s ease}
+        .jump-surah-trigger[aria-expanded="true"] i{transform:rotate(180deg)}
+        .jump-surah-list{position:relative;flex:0 1 auto;min-height:0;max-height:min(34vh,240px);max-height:min(34dvh,240px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:1px solid #c6dbd0;border-radius:12px;background:#fff;padding:4px}
+        .jump-surah-opt{display:flex;align-items:center;gap:8px;inline-size:100%;min-height:42px;border:0;border-radius:9px;background:transparent;color:#173d31;font-family:Cairo,sans-serif;font-weight:700;font-size:.88rem;text-align:start;padding:0 10px;cursor:pointer}
+        .jump-surah-opt.is-current{background:#e7f3ec;color:#0a6c58}
+        .jump-surah-opt.is-current::after{content:"\2713";margin-inline-start:auto;font-size:.85rem}
 
         /* الوضع الليلي */
         body.dark-mode{--bg-color:#0E1512;--card-bg:#151E19;--text-dark:#E7EFE9;--text-muted:#9CB0A6;--border-color:#25332C;--primary-light:#1C3A31;background:#0E1512;color:#E7EFE9}
@@ -671,8 +677,8 @@
         body.dark-mode .search-box i{color:#9fd0b9}
         body.dark-mode .action-btn{background:#1B2621;border-color:#2c3d34;color:#DCE8E1}
         body.dark-mode .action-btn:hover{background:#22302A}
-        body.dark-mode .floating-header{background:rgba(16,23,19,.96);border-color:#26332c}
-        body.dark-mode .bottom-nav-fixed{background:rgba(13,19,16,.97);border-color:#1f2b25}
+        body.dark-mode .floating-header{background:#101713;border-color:#26332c}
+        body.dark-mode .bottom-nav-fixed{background:#0D1310;border-color:#1f2b25}
         body.dark-mode .nav-item-bottom{color:#9CB0A6}
         body.dark-mode .nav-item-bottom.active{color:#8ED0B4}
         body.dark-mode .search-hit{background:#151E19;border-color:#25332C}
@@ -696,7 +702,15 @@
         body.dark-mode .jump-head h2{color:#BFE4D3}
         body.dark-mode .jump-field{color:#A9C0B5}
         body.dark-mode .jump-field select,body.dark-mode .jump-field input{background:#1B2621;border-color:#2c3d34;color:#E7EFE9}
+        body.dark-mode #jumpSurah{background-color:#1B2621!important;color:#E7EFE9!important}
+        body.dark-mode #jumpSurah option{background:#1B2621;color:#E7EFE9}
         body.dark-mode .jump-close{background:#1B2621;color:#C7DCD2}
+        body.dark-mode .jump-label,html[data-theme="dark"] .jump-label{color:#A9C0B5}
+        body.dark-mode .jump-surah-trigger,html[data-theme="dark"] .jump-surah-trigger{background:#1B2621;border-color:#2c3d34;color:#E7EFE9}
+        body.dark-mode .jump-surah-trigger i,html[data-theme="dark"] .jump-surah-trigger i{color:#9fb8ab}
+        body.dark-mode .jump-surah-list,html[data-theme="dark"] .jump-surah-list{background:#1B2621;border-color:#2c3d34}
+        body.dark-mode .jump-surah-opt,html[data-theme="dark"] .jump-surah-opt{color:#E7EFE9}
+        body.dark-mode .jump-surah-opt.is-current,html[data-theme="dark"] .jump-surah-opt.is-current{background:#20362c;color:#BFE4D3}
         body.dark-mode .full-audio-player{background:rgba(18,26,22,.98);border-color:#25332C}
         body.dark-mode #loader-overlay{background:#0E1512}
         @media (max-width:480px){
@@ -708,18 +722,18 @@
             .quran-header { margin-left: 0; margin-right: 0; margin-top: -30px; padding: 32px 26px 30px !important; border-radius: 0 0 30px 30px !important; }
             .quran-header h1 { font-size: 2rem; margin-bottom: 18px; }
             .search-row { max-width: 620px; }
-        }
-    </style>
+        }</style>
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/icons.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=4.5.7">
-    <link rel="stylesheet" href="assets/refinements-1.4.css?v=4.5.7">
-    <script defer src="js/pwa-1.9.js?v=4.5.7"></script>
-    <link rel="stylesheet" href="assets/app-2.0.css?v=4.5.7">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=4.5.7">
-    <link rel="stylesheet" href="assets/safe-area-1.0.css?v=4.5.7">
-    <link rel="stylesheet" href="assets/picker-1.0.css?v=4.5.7">
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=4.7.21">
+    <link rel="stylesheet" href="assets/refinements-1.4.css?v=4.7.21">
+    <script defer src="js/pwa-1.9.js?v=4.7.21"></script>
+    <link rel="stylesheet" href="assets/app-2.0.css?v=4.7.21">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=4.7.21">
+    <link rel="stylesheet" href="assets/safe-area-1.0.css?v=4.7.21">
+    <link rel="stylesheet" href="assets/picker-1.0.css?v=4.7.21">
+    <link rel="stylesheet" href="assets/ui-1.0.css?v=4.7.21">
 </head>
 <body class="page-quran">
 
@@ -734,8 +748,8 @@
     
     <!-- الهيدر العائم المستقل (يظهر عند النزول لاسفل فقط) -->
     <div id="floatingHeader" class="floating-header">
-        <button class="action-btn" onclick="closeViewer()"><i class="fas fa-arrow-right"></i> <span class="hide-mobile-float">الرجوع</span></button>
         <div class="controls-group">
+            <button class="action-btn float-back" onclick="closeViewer()" aria-label="رجوع"><span class="fb-arrow" aria-hidden="true">&#8594;</span> <span class="hide-mobile-float">الرجوع</span></button>
             <button id="floatReciterButton" type="button" class="reader-reciter-trigger" aria-haspopup="dialog" aria-controls="readerReciterDialog" aria-expanded="false" aria-label="قارئ الآيات: الحصري">
                         <i class="fas fa-headphones" aria-hidden="true"></i><span data-reader-reciter>الحصري</span><i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
@@ -766,7 +780,7 @@
 
     <div id="readSection">
         </button>
-        <button type="button" class="fav-entry" id="favEntry" onclick="openFavs()">
+        <button type="button" class="fav-entry modern-card" id="favEntry" onclick="openFavs()">
             <i class="fas fa-star" aria-hidden="true"></i>
             <span>الآيات المفضلة</span>
             <b id="favCount">٠</b>
@@ -831,7 +845,7 @@
         </div>
         <div class="recitation-timeline" dir="ltr">
             <input id="fullAudioSeek" aria-label="موضع التلاوة" type="range" min="0" max="1" step="0.1" value="0" disabled>
-            <div class="recitation-times"><time id="fullAudioElapsed">0:00</time><time id="fullAudioDuration">0:00</time></div>
+            <div class="recitation-times"><time id="fullAudioElapsed">٠:٠٠</time><time id="fullAudioDuration">٠:٠٠</time></div>
         </div>
         <p id="fullAudioStatus" class="recitation-status" role="status"></p>
         <audio id="mainFullAudio" preload="metadata"></audio>
@@ -882,11 +896,17 @@
             <h2 id="jumpTitle">انتقال إلى آية</h2>
             <button type="button" class="jump-close" onclick="document.getElementById('jumpDialog').close()" aria-label="إغلاق"><i class="fas fa-xmark"></i></button>
         </header>
-        <label class="jump-field">السورة
-            <select id="jumpSurah"></select>
-        </label>
+        <div class="jump-field jump-surah-field">
+            <span class="jump-label">السورة</span>
+            <button type="button" class="jump-surah-trigger" id="jumpSurahBtn" aria-expanded="false" aria-controls="jumpSurahList">
+                <span id="jumpSurahValue"></span>
+                <i class="fas fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="jump-surah-list" id="jumpSurahList" role="listbox" aria-label="اختيار السورة" hidden></div>
+            <select id="jumpSurah" class="rp-native" tabindex="-1" aria-hidden="true"></select>
+        </div>
         <label class="jump-field">رقم الآية
-            <input id="jumpAyah" type="number" inputmode="numeric" min="1" step="1" value="1">
+            <input id="jumpAyah" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="go" pattern="[0-9٠-٩]*" value="١">
         </label>
         <p class="jump-hint" id="jumpHint"></p>
         <button type="button" class="jump-go" onclick="doJump()">انتقال</button>
@@ -910,16 +930,16 @@
 
 <nav aria-label="أقسام التطبيق" class="bottom-nav-fixed">
     <div class="nav-inner">
-        <a href="index.html?v=4.5.7" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
-        <a href="quran.html?v=4.5.7" class="nav-item-bottom active" aria-current="page"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
-        <a href="azkar.html?v=4.5.7" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
-        <a href="prayer.html?v=4.5.7" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
-        <a href="more.html?v=4.5.7" class="nav-item-bottom"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
+        <a href="index.html?v=4.7.21" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+        <a href="quran.html?v=4.7.21" class="nav-item-bottom active" aria-current="page"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+        <a href="azkar.html?v=4.7.21" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+        <a href="prayer.html?v=4.7.21" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
+        <a href="more.html?v=4.7.21" class="nav-item-bottom"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
     </div>
 </nav>
 
-<script src="js/num-1.0.js?v=4.5.7"></script>
-<script src="js/reading-1.8.js?v=4.5.7"></script>
+<script src="js/num-1.0.js?v=4.7.21"></script>
+<script src="js/reading-1.8.js?v=4.7.21"></script>
 <script>
     let fullQuranData = [];
     let currentMode = 'read'; 
@@ -1049,7 +1069,8 @@
         updateReaderChoice();
         readerDialog.showModal();
         button.setAttribute('aria-expanded','true');
-        readerOptions.find(x=>x.dataset.ayahReciter===currentReciter)?.focus({preventScroll:true});
+        readerDialog.setAttribute('tabindex','-1');
+        readerDialog.focus({preventScroll:true});
     });
     for (const button of readerOptions) button.addEventListener('click',()=>{
         const value=button.dataset.ayahReciter;
@@ -1131,6 +1152,7 @@
         
         const viewer = document.getElementById('quranViewer');
         viewer.style.display = 'block';
+        document.body.classList.add('reading');
         
         viewer.classList.remove('fade-up');
         void viewer.offsetWidth;
@@ -1239,6 +1261,7 @@
         stopAudio();
         document.getElementById('floatingHeader').classList.remove('show');
         document.getElementById('quranViewer').style.display = 'none';
+        document.body.classList.remove('reading');
         document.getElementById('surahGrid').style.display = 'grid';
         updateResumeBanner(false);
         updateSurahCardMark(currentSurahNumber);
@@ -1267,7 +1290,8 @@
         updateFullReciter();
         fullReciterDialog.showModal();
         fullReciterButton.setAttribute('aria-expanded','true');
-        fullReciterOptions.find(x=>x.dataset.fullStream===fullReciterStream)?.focus({preventScroll:true});
+        fullReciterDialog.setAttribute('tabindex','-1');
+        fullReciterDialog.focus({preventScroll:true});
     });
     for (const option of fullReciterOptions) option.addEventListener('click',()=>{
         const changed=option.dataset.fullStream!==fullReciterStream;
@@ -1291,6 +1315,8 @@
         const minutes = Math.floor(seconds / 60) % 60;
         return (hours ? hours + ':' + String(minutes).padStart(2,'0') : minutes) + ':' + String(seconds % 60).padStart(2,'0');
     }
+    // أرقام المشغّل عربية زي باقي التطبيق
+    const arDigits = (value) => String(value).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
     function seekUI() {
         const duration=fullAudio.duration;
         const known=Number.isFinite(duration) && duration>0;
@@ -1299,9 +1325,9 @@
         seek.disabled = !known;
         const offset=Number(seek.value);
         seek.style.setProperty('--fill', (known ? 100*offset/duration : 0) + '%');
-        seek.setAttribute('aria-valuetext', stamp(offset) + ' من ' + stamp(duration));
-        document.getElementById('fullAudioElapsed').textContent=stamp(offset);
-        document.getElementById('fullAudioDuration').textContent=stamp(duration);
+        seek.setAttribute('aria-valuetext', arDigits(stamp(offset)) + ' من ' + arDigits(stamp(duration)));
+        document.getElementById('fullAudioElapsed').textContent=arDigits(stamp(offset));
+        document.getElementById('fullAudioDuration').textContent=arDigits(stamp(duration));
     }
     seek.addEventListener('pointerdown',()=>{scrubbing=true;});
     seek.addEventListener('input',()=>{scrubbing=true;seekUI();});
@@ -1415,11 +1441,28 @@
         }, 240);
         searchInput.addEventListener('input', handle);
         searchInput.addEventListener('search', handle);
-        document.getElementById('jumpSurah').addEventListener('change', updateJumpHint);
+        document.getElementById('jumpSurah').addEventListener('change', () => { updateJumpHint(); paintJumpValidity(); paintJumpSurah(); });
+        document.getElementById('jumpSurahBtn').addEventListener('click', () => {
+            setJumpSurahOpen(document.getElementById('jumpSurahList').hidden);
+        });
+        document.getElementById('jumpSurahList').addEventListener('click', (e) => {
+            const item = e.target.closest('.jump-surah-opt');
+            if (!item) return;
+            const select = document.getElementById('jumpSurah');
+            select.value = item.dataset.value;
+            select.dispatchEvent(new Event('change', {bubbles: true}));
+            setJumpSurahOpen(false);
+        });
+        document.getElementById('jumpAyah').addEventListener('focus', () => setJumpSurahOpen(false));
+        document.getElementById('jumpDialog').addEventListener('close', () => setJumpSurahOpen(false));
         document.getElementById('jumpAyah').addEventListener('input', () => {
             const input = document.getElementById('jumpAyah');
-            const max = parseInt(input.max, 10);
-            if (max && input.value && parseInt(input.value, 10) > max) input.value = String(max);
+            // الأرقام العربية والإنجليزية الاتنين مقبولين، واللي بيتعرض عربي زي باقي التطبيق.
+            let digits = jumpNum(input.value) ? String(jumpNum(input.value)) : '';
+            const max = parseInt(input.max, 10) || 0;
+            if (max && digits && parseInt(digits, 10) > max) digits = String(max);
+            input.value = digits ? toArabicNum(parseInt(digits, 10)) : '';
+            paintJumpValidity();
         });
     }
 
@@ -1615,13 +1658,89 @@
                 select.appendChild(option);
             });
         }
-        select.value = String(currentSurahNumber || 1);
+        // السورة الافتراضية: اللي هو واقف عليها في القايمة، أو آخر سورة فتحها.
+        let target = currentSurahNumber || 0;
+        if (!target) {
+            const cards = Array.from(document.querySelectorAll('#surahGrid .surah-card'));
+            const visible = cards.find(function (c) {
+                const r = c.getBoundingClientRect();
+                return r.bottom > 90 && r.top < window.innerHeight * 0.65;
+            });
+            if (visible) target = Number(visible.dataset.surah) || 0;
+        }
+        if (!target && window.RafeeqReading && window.RafeeqReading.lastSurah) target = Number(window.RafeeqReading.lastSurah) || 0;
+        select.value = String(target || 1);
+        if (select.selectedIndex < 0) select.selectedIndex = 0;
+        // القائمة المخفية اللي بترسمها picker-1.0.js كانت بتفضل فاضية لو الأوبشنز اتضافت بعد ما الصفحة حملت
+        if (window.RafiqPicker && window.RafiqPicker.refresh) window.RafiqPicker.refresh(select);
+        paintJumpSurah();
+        setJumpSurahOpen(false);
         const input = document.getElementById('jumpAyah');
         const mark = window.RafeeqReading ? window.RafeeqReading.forSurah(select.value) : 0;
-        input.value = String(mark || 1);
+        input.value = toArabicNum(mark || 1);
         updateJumpHint();
+        paintJumpValidity();
         if (typeof dialog.showModal === 'function') dialog.showModal();
         else dialog.setAttribute('open', '');
+        input.focus();
+        input.select();
+    }
+
+    /* قائمة السورة: عناصر جوه النافذة بدل شيت picker اللي كان بيطلع براها */
+    function paintJumpSurah() {
+        const select = document.getElementById('jumpSurah');
+        const list = document.getElementById('jumpSurahList');
+        const valueEl = document.getElementById('jumpSurahValue');
+        if (!select || !list || !valueEl) return;
+        const current = select.value;
+        const chosen = select.options[select.selectedIndex];
+        valueEl.textContent = chosen ? chosen.textContent : '';
+        const frag = document.createDocumentFragment();
+        Array.prototype.forEach.call(select.options, function (option) {
+            const item = document.createElement('button');
+            item.type = 'button';
+            item.className = 'jump-surah-opt' + (option.value === current ? ' is-current' : '');
+            item.setAttribute('role', 'option');
+            item.setAttribute('aria-selected', option.value === current ? 'true' : 'false');
+            item.dataset.value = option.value;
+            item.textContent = option.textContent;
+            frag.appendChild(item);
+        });
+        list.replaceChildren(frag);
+    }
+
+    function setJumpSurahOpen(open) {
+        const list = document.getElementById('jumpSurahList');
+        const btn = document.getElementById('jumpSurahBtn');
+        if (!list || !btn) return;
+        list.hidden = !open;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open) return;
+        // الكيبورد بيتقفل والقائمة بتفتح، عشان تلاقي طول الشاشة كله
+        const ayah = document.getElementById('jumpAyah');
+        if (ayah && document.activeElement === ayah) ayah.blur();
+        const current = list.querySelector('.jump-surah-opt.is-current');
+        // التمرير جوه القائمة بس، مش جوه النافذة ولا الصفحة
+        if (current) list.scrollTop = current.offsetTop - list.clientHeight / 2 + current.offsetHeight / 2;
+    }
+
+    function jumpNum(v) {
+        return parseInt(String(v || '')
+            .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+            .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+            .replace(/[^0-9]/g, ''), 10) || 0;
+    }
+
+    function paintJumpValidity() {
+        const input = document.getElementById('jumpAyah');
+        const go = document.querySelector('.jump-go');
+        if (!input || !go) return;
+        const max = parseInt(input.max, 10) || 0;
+        const val = jumpNum(input.value);
+        const ok = !!val && val >= 1 && (!max || val <= max);
+        go.disabled = !ok;
+        go.setAttribute('aria-disabled', ok ? 'false' : 'true');
+        if (go) go.style.opacity = ok ? '1' : '.5';
     }
 
     function updateJumpHint() {
@@ -1641,7 +1760,8 @@
         const s = parseInt(select.value, 10);
         const surah = surahByNumber[s];
         if (!surah) return;
-        let a = parseInt(input.value, 10);
+        const raw = String(input.value || '').replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[^0-9]/g, '');
+        let a = parseInt(raw, 10);
         if (!(a >= 1)) a = 1;
         if (a > surah.ayahs.length) a = surah.ayahs.length;
         const dialog = document.getElementById('jumpDialog');
@@ -2013,7 +2133,16 @@
         var surah = surahByNumber[s];
         if (surah && surah.ayahs) {
             var found = surah.ayahs.filter(function (x) { return x.numberInSurah === a; })[0];
-            if (found && found.text) return found.text;
+            if (found && found.text) {
+                var t = String(found.text).replace(/^\uFEFF/, '').trim();
+                // البسملة ملزوقة بأول آية في المصدر، وبنشيلها هنا زي شاشة القراءة
+                // عشان بطاقة الآية متعرضش بسملة جوّه الآية نفسها.
+                if (a === 1 && s !== 1 && s !== 9) {
+                    var w = t.split(' ');
+                    if (w.length > 4) t = w.slice(4).join(' ');
+                }
+                return t;
+            }
         }
         var el = document.querySelector('#ayahsContainer .playable-ayah[data-ayah="' + a + '"]');
         return el ? el.textContent.replace(/\uFEFF/g, '').trim() : '';
@@ -2085,12 +2214,16 @@
         loadTafsir.token = token;
         function show(text) {
             if (loadTafsir.token !== token) return;
-            body.innerHTML = '<h3>التفسير الميسر</h3><p>' + text + '</p>';
+            // أول آية في كل سورة مكان تفسيرها في المصدر هو تعريف السورة،
+            // فبنكتب عليه «تعريف السورة» بدل ما يتقري كأنه تفسير الآية.
+            var isSurahIntro = a === 1 && /تسمية السورة|مقاصد السورة/.test(String(text).slice(0, 200));
+            var heading = isSurahIntro ? 'تعريف السورة' : 'التفسير الميسر';
+            body.innerHTML = '<h3>' + heading + '</h3><p>' + text + '</p>';
         }
         if (tafsirCache[s] && tafsirCache[s][a]) { show(tafsirCache[s][a]); return; }
         body.innerHTML = '<p class="loading">بنجيب التفسير…</p>';
         var url = 'https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/ar-tafsir-muyassar/' + s + '/' + a + '.json';
-        var localUrl = 'data/tafsir/' + s + '.json?v=4.5.7';
+        var localUrl = 'data/tafsir/' + s + '.json?v=4.7.21';
         function run(attempt) {
             // من غير إنترنت: منستناش محاولات هتفشل، نقول له على طول.
             if (typeof navigator !== 'undefined' && navigator.onLine === false) {
@@ -2197,7 +2330,7 @@
     function refreshFavCount() {
         var counter = document.getElementById('favCount');
         var n = favsList().length;
-        if (counter) counter.innerHTML = window.rafeeqNum ? rafeeqNum(n) : toArabicNum(n);
+        if (counter) { counter.innerHTML = window.rafeeqNum ? rafeeqNum(n) : toArabicNum(n); counter.hidden = !n; }
     }
 
     document.addEventListener('keydown', function (e) {
@@ -2210,8 +2343,8 @@
     refreshFavCount();
 
 </script>
-<script src="js/theme-2.0.js?v=4.5.7">
+<script src="js/theme-2.0.js?v=4.7.21">
 </script>
-    <script defer src="js/picker-1.0.js?v=4.5.7"></script>
+    <script defer src="js/picker-1.0.js?v=4.7.21"></script>
 </body>
 </html>

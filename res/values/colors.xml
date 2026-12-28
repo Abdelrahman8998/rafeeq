@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ألوان الويدجت: نص فاتح وظل غامق دايمًا، عشان يبان على أي خلفية.
+     جرّبنا نقلب الألوان حسب وضع النظام، وطلع إن الوضع مش دليل على لون الخلفية:
+     تليفونه وضع فاتح وخلفيته سودا، فالنص الغامق كان بيختفي تمامًا. -->
+<resources>
+    <color name="w_head">#D6E4DD</color>
+    <color name="w_name">#E2EDE7</color>
+    <color name="w_time">#FFFFFF</color>
+    <color name="w_next_name">#E0C67F</color>
+    <color name="w_on_gold">#10241E</color>
+    <color name="w_shadow">#FF000000</color>
+    <color name="w_pill_gold">#E0C67F</color>
+    <color name="w_sep">#C9A961</color>
+</resources>

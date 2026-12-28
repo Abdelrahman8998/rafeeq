@@ -1,0 +1,513 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ويدجت رفيق المسلم — الخانة الطويلة (٢٣٠dp وأكتر).
+  نفس معرّفات widget_rafeeq.xml بالظبط، والفرق إن الشريط الطويل بيتعبّى
+  بمحتوى حقيقي مش بفراغ:
+    • التاريخ فوق، بمقاس أكبر لأن الخانة عريضة كفاية.
+    • البطل في النص (يوم الأسبوع والساعة سطر واحد بنفس المقاس)، وتحته
+      سطر العدّاد: «باقي ٢س ١٥د على المغرب» بارتفاع ثابت عشان أرقامه لما
+      يتغير عرضها ميزّقش اللي فوقه ولا اللي تحته.
+    • المواقيت تحت في تلات أعمدة على سطرين: العمود بقى ضعف العرض فالاسم
+      والوقت بيكبروا، والصف بيملا الشريط السفلي بدل ما يبقى فراغ.
+  مهم: ممنوع أي <View> هنا — الـRemoteViews بيرفض الكلاس ده وبيعمل مربع خطأ.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:layoutDirection="rtl"
+    android:background="@drawable/widget_bg_grad"
+    android:paddingStart="10dp"
+    android:paddingEnd="10dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="12dp">
+
+    <!-- شريط التاريخ: فوق خالص بمقاس محتواه -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="top">
+
+        <LinearLayout
+            android:id="@+id/w_head_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="2dp"
+            android:orientation="horizontal"
+            android:layoutDirection="ltr"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/w_head_hijri"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/cairo_bold"
+                android:includeFontPadding="false"
+                android:textSize="12sp"
+                android:gravity="start"
+                android:maxLines="1"
+                android:shadowColor="@color/w_shadow"
+                android:shadowRadius="3"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:textColor="@color/w_head"
+                android:text="" />
+
+            <TextView
+                android:id="@+id/w_head_sep"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
+                android:fontFamily="@font/cairo_bold"
+                android:includeFontPadding="false"
+                android:textSize="12sp"
+                android:gravity="center"
+                android:maxLines="1"
+                android:shadowColor="@color/w_shadow"
+                android:shadowRadius="3"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:textColor="@color/w_sep"
+                android:text="|" />
+
+            <TextView
+                android:id="@+id/w_head_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/cairo_bold"
+                android:includeFontPadding="false"
+                android:textSize="12sp"
+                android:gravity="end"
+                android:maxLines="1"
+                android:shadowColor="@color/w_shadow"
+                android:shadowRadius="3"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:textColor="@color/w_head"
+                android:text="" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- فراغ موزّع بالوزن بين الشرائط، عشان الشرائط نفسها تفضل بمقاس محتواها -->
+    <TextView
+        android:layout_width="1dp"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- شريط البطل: الساعة والكلمة في النص، وتحتهما سطر العدّاد -->
+    <LinearLayout
+        android:id="@+id/w_hero_band"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <LinearLayout
+            android:id="@+id/w_hero_box"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layoutDirection="rtl">
+
+            <TextView
+                android:id="@+id/w_wday"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/katibeh"
+                android:includeFontPadding="true"
+                android:maxLines="1"
+                android:shadowColor="@color/w_shadow"
+                android:shadowRadius="3"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:textColor="@color/w_next_name"
+                android:text="الأحد" />
+
+            <TextView
+                android:id="@+id/w_hero_gap"
+                android:layout_width="10dp"
+                android:layout_height="1dp" />
+
+            <TextView
+                android:id="@+id/w_next_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="true"
+                android:fontFamily="@font/cairo_black"
+                android:textSize="62sp"
+                android:maxLines="1"
+                android:shadowColor="@color/w_shadow"
+                android:shadowRadius="3"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:textColor="@color/w_time"
+                android:text="—" />
+        </LinearLayout>
+
+        <!-- العدّاد: ارتفاعه ثابت ٢٦dp، فأرقامه لما يتغير عرضها مش بتحرّك
+             البطل ولا صف المواقيت. -->
+        <TextView
+            android:id="@+id/w_count"
+            android:layout_width="match_parent"
+            android:layout_height="26dp"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/cairo_bold"
+            android:includeFontPadding="false"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textSize="15sp"
+            android:shadowColor="@color/w_shadow"
+            android:shadowRadius="3"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:textColor="@color/w_sep"
+            android:text="" />
+    </LinearLayout>
+
+    <!-- فراغ موزّع بالوزن بين الشرائط، عشان الشرائط نفسها تفضل بمقاس محتواها -->
+    <TextView
+        android:layout_width="1dp"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- شريط المواقيت: تحت خالص، عمودين على تلات سطور -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="bottom">
+
+        <LinearLayout
+            android:id="@+id/w_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="vertical">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+        <LinearLayout
+            android:id="@+id/w_cell1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:id="@+id/w_dot1"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/w_name1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/cairo_bold"
+                android:includeFontPadding="true"
+                android:textSize="11sp"
+                android:maxLines="1"
+                android:shadowColor="@color/w_shadow"
+                android:shadowRadius="3"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:textColor="@color/w_name"
+                android:text="الفجر" />
+
+            <TextView
+                android:id="@+id/w_time1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:paddingStart="7dp"
+                android:paddingEnd="7dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:fontFamily="@font/cairo_bold"
+                android:includeFontPadding="true"
+                android:textSize="12sp"
+                android:maxLines="1"
+                android:shadowColor="@color/w_shadow"
+                android:shadowRadius="3"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:textColor="@color/w_time"
+                android:text="—" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/w_cell2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:id="@+id/w_dot2"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/w_name2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/cairo_bold"
+                android:includeFontPadding="true"
+                android:textSize="11sp"
+                android:maxLines="1"
+                android:shadowColor="@color/w_shadow"
+                android:shadowRadius="3"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:textColor="@color/w_name"
+                android:text="الشروق" />
+
+            <TextView
+                android:id="@+id/w_time2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:paddingStart="7dp"
+                android:paddingEnd="7dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:fontFamily="@font/cairo_bold"
+                android:includeFontPadding="true"
+                android:textSize="12sp"
+                android:maxLines="1"
+                android:shadowColor="@color/w_shadow"
+                android:shadowRadius="3"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:textColor="@color/w_time"
+                android:text="—" />
+        </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+        <LinearLayout
+            android:id="@+id/w_cell3"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:id="@+id/w_dot3"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/w_name3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/cairo_bold"
+                android:includeFontPadding="true"
+                android:textSize="11sp"
+                android:maxLines="1"
+                android:shadowColor="@color/w_shadow"
+                android:shadowRadius="3"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:textColor="@color/w_name"
+                android:text="الظهر" />
+
+            <TextView
+                android:id="@+id/w_time3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:paddingStart="7dp"
+                android:paddingEnd="7dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:fontFamily="@font/cairo_bold"
+                android:includeFontPadding="true"
+                android:textSize="12sp"
+                android:maxLines="1"
+                android:shadowColor="@color/w_shadow"
+                android:shadowRadius="3"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:textColor="@color/w_time"
+                android:text="—" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/w_cell4"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:id="@+id/w_dot4"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/w_name4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/cairo_bold"
+                android:includeFontPadding="true"
+                android:textSize="11sp"
+                android:maxLines="1"
+                android:shadowColor="@color/w_shadow"
+                android:shadowRadius="3"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:textColor="@color/w_name"
+                android:text="العصر" />
+
+            <TextView
+                android:id="@+id/w_time4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:paddingStart="7dp"
+                android:paddingEnd="7dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:fontFamily="@font/cairo_bold"
+                android:includeFontPadding="true"
+                android:textSize="12sp"
+                android:maxLines="1"
+                android:shadowColor="@color/w_shadow"
+                android:shadowRadius="3"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:textColor="@color/w_time"
+                android:text="—" />
+        </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+        <LinearLayout
+            android:id="@+id/w_cell5"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:id="@+id/w_dot5"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/w_name5"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/cairo_bold"
+                android:includeFontPadding="true"
+                android:textSize="11sp"
+                android:maxLines="1"
+                android:shadowColor="@color/w_shadow"
+                android:shadowRadius="3"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:textColor="@color/w_name"
+                android:text="المغرب" />
+
+            <TextView
+                android:id="@+id/w_time5"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:paddingStart="7dp"
+                android:paddingEnd="7dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:fontFamily="@font/cairo_bold"
+                android:includeFontPadding="true"
+                android:textSize="12sp"
+                android:maxLines="1"
+                android:shadowColor="@color/w_shadow"
+                android:shadowRadius="3"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:textColor="@color/w_time"
+                android:text="—" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/w_cell6"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:id="@+id/w_dot6"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/w_name6"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/cairo_bold"
+                android:includeFontPadding="true"
+                android:textSize="11sp"
+                android:maxLines="1"
+                android:shadowColor="@color/w_shadow"
+                android:shadowRadius="3"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:textColor="@color/w_name"
+                android:text="العشاء" />
+
+            <TextView
+                android:id="@+id/w_time6"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:paddingStart="7dp"
+                android:paddingEnd="7dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:fontFamily="@font/cairo_bold"
+                android:includeFontPadding="true"
+                android:textSize="12sp"
+                android:maxLines="1"
+                android:shadowColor="@color/w_shadow"
+                android:shadowRadius="3"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:textColor="@color/w_time"
+                android:text="—" />
+        </LinearLayout>
+        </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <script src="js/safe-area-1.0.js?v=4.5.7"></script>
+    <script src="js/safe-area-1.0.js?v=4.7.21"></script>
     <title>أسماء الله الحسنى</title>
     <script>try{if(localStorage.getItem('rafeeq.theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/icons.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=4.5.7">
-    <link rel="stylesheet" href="assets/app-2.0.css?v=4.5.7">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=4.5.7">
-    <link rel="stylesheet" href="assets/safe-area-1.0.css?v=4.5.7">
-    <script defer src="js/pwa-1.9.js?v=4.5.7"></script>
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=4.7.21">
+    <link rel="stylesheet" href="assets/app-2.0.css?v=4.7.21">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=4.7.21">
+    <link rel="stylesheet" href="assets/safe-area-1.0.css?v=4.7.21">
+    <script defer src="js/pwa-1.9.js?v=4.7.21"></script>
     <style>
         *{box-sizing:border-box}
-        body{margin:0;font-family:Cairo,sans-serif;background:#f6faf7;color:#1e332a;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
+        body{margin:0;font-family:Cairo,sans-serif;background:#f6faf7;color:#1e332a;padding-bottom:calc(96px + var(--sab-safe, env(safe-area-inset-bottom,0px)));-webkit-tap-highlight-color:transparent}
         .names-head{background:linear-gradient(150deg,#075c4d 0%,#0a7d64 55%,#0f8f72 100%);color:#fff;padding:calc(22px + var(--sat-safe,0px)) 18px 54px;border-radius:0 0 30px 30px;text-align:center;position:relative;overflow:hidden}
         .names-head::after{content:"";position:absolute;inset:auto -40px -70px auto;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.06)}
         .names-head h1{margin:0;font-weight:850;font-size:1.34rem;font-family:Cairo,sans-serif;display:flex;align-items:center;justify-content:center;gap:9px}
@@ -27,7 +27,7 @@
         .names-search input:focus{outline:none;border-color:#0a6c58}
         .names-search i{position:absolute;top:50%;right:17px;transform:translateY(-50%);color:#7c9a8c;font-size:.9rem}
         .names-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
-        .name-card{position:relative;background:#fff;border:1px solid #e2ece6;border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;box-shadow:0 3px 14px rgba(18,58,42,.05)}
+        .name-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
         .name-num{position:absolute;top:9px;inset-inline-start:10px;font-weight:800;font-size:.64rem;font-family:Cairo,sans-serif;color:#9ab3a7}
         .name-word{margin:0;font-weight:700;font-size:1.32rem;line-height:1.5;font-family:"Amiri Quran","Amiri",Cairo,serif;color:#0a6c58}
         .name-mean{margin:0;font-weight:600;font-size:.74rem;line-height:1.6;font-family:Cairo,sans-serif;color:#5d7a6d}
@@ -37,17 +37,18 @@
         html[data-theme="dark"] body{background:#0E1512;color:#E7EFE9}
         html[data-theme="dark"] .names-search input{background:#141E19;border-color:#24332b;color:#E7EFE9}
         html[data-theme="dark"] .names-search i{color:#6d8a7d}
-        html[data-theme="dark"] .name-card{background:#141E19;border-color:#24332b;box-shadow:none}
+        html[data-theme="dark"] .name-card{}
         html[data-theme="dark"] .name-num{color:#6d8a7d}
         html[data-theme="dark"] .name-word{color:#8ED0B4}
         html[data-theme="dark"] .name-mean{color:#A9C0B5}
-        html[data-theme="dark"] .names-empty{color:#8FA79C}
-    </style>
+        html[data-theme="dark"] .names-empty{color:#8FA79C}</style>
+    <link rel="stylesheet" href="assets/ui-1.0.css?v=4.7.21">
 </head>
 <body class="page-names">
-<script src="js/boot-1.0.js?v=4.5.7"></script>
+<script src="js/boot-1.0.js?v=4.7.21"></script>
 
-<header class="names-head">
+<header class="has-back names-head">
+    <a class="back-btn page-back" href="more.html?v=4.7.21" aria-label="رجوع"><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
     <h1><i class="fas fa-star-and-crescent" aria-hidden="true"></i> أسماء الله الحسنى</h1>
     <p>٩٩ اسمًا مع معنى كل اسم</p>
 </header>
@@ -58,497 +59,497 @@
         <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
     </div>
     <div class="names-list" id="namesList">
-        <article class="name-card" data-search="الرَّحْمَنُ الذي وسعت رحمته كل شيء">
+        <article class="name-card modern-card" data-search="الرَّحْمَنُ الذي وسعت رحمته كل شيء">
             <span class="name-num">١</span>
             <h3 class="name-word">الرَّحْمَنُ</h3>
             <p class="name-mean">الذي وسعت رحمته كل شيء</p>
         </article>
-        <article class="name-card" data-search="الرَّحِيمُ الذي يرحم عباده المؤمنين">
+        <article class="name-card modern-card" data-search="الرَّحِيمُ الذي يرحم عباده المؤمنين">
             <span class="name-num">٢</span>
             <h3 class="name-word">الرَّحِيمُ</h3>
             <p class="name-mean">الذي يرحم عباده المؤمنين</p>
         </article>
-        <article class="name-card" data-search="الْمَلِكُ المالك المتصرف في ملكه كيف يشاء">
+        <article class="name-card modern-card" data-search="الْمَلِكُ المالك المتصرف في ملكه كيف يشاء">
             <span class="name-num">٣</span>
             <h3 class="name-word">الْمَلِكُ</h3>
             <p class="name-mean">المالك المتصرف في ملكه كيف يشاء</p>
         </article>
-        <article class="name-card" data-search="الْقُدُّوسُ المنزّه عن كل نقص وعيب">
+        <article class="name-card modern-card" data-search="الْقُدُّوسُ المنزّه عن كل نقص وعيب">
             <span class="name-num">٤</span>
             <h3 class="name-word">الْقُدُّوسُ</h3>
             <p class="name-mean">المنزّه عن كل نقص وعيب</p>
         </article>
-        <article class="name-card" data-search="السَّلَامُ السالم من كل عيب، ومنه السلام">
+        <article class="name-card modern-card" data-search="السَّلَامُ السالم من كل عيب، ومنه السلام">
             <span class="name-num">٥</span>
             <h3 class="name-word">السَّلَامُ</h3>
             <p class="name-mean">السالم من كل عيب، ومنه السلام</p>
         </article>
-        <article class="name-card" data-search="الْمُؤْمِنُ الذي يؤمّن خلقه من الخوف">
+        <article class="name-card modern-card" data-search="الْمُؤْمِنُ الذي يؤمّن خلقه من الخوف">
             <span class="name-num">٦</span>
             <h3 class="name-word">الْمُؤْمِنُ</h3>
             <p class="name-mean">الذي يؤمّن خلقه من الخوف</p>
         </article>
-        <article class="name-card" data-search="الْمُهَيْمِنُ الرقيب الحفيظ على خلقه">
+        <article class="name-card modern-card" data-search="الْمُهَيْمِنُ الرقيب الحفيظ على خلقه">
             <span class="name-num">٧</span>
             <h3 class="name-word">الْمُهَيْمِنُ</h3>
             <p class="name-mean">الرقيب الحفيظ على خلقه</p>
         </article>
-        <article class="name-card" data-search="الْعَزِيزُ الغالب الذي لا يُغلَب">
+        <article class="name-card modern-card" data-search="الْعَزِيزُ الغالب الذي لا يُغلَب">
             <span class="name-num">٨</span>
             <h3 class="name-word">الْعَزِيزُ</h3>
             <p class="name-mean">الغالب الذي لا يُغلَب</p>
         </article>
-        <article class="name-card" data-search="الْجَبَّارُ الذي يجبر الكسير ويقهر الجبابرة">
+        <article class="name-card modern-card" data-search="الْجَبَّارُ الذي يجبر الكسير ويقهر الجبابرة">
             <span class="name-num">٩</span>
             <h3 class="name-word">الْجَبَّارُ</h3>
             <p class="name-mean">الذي يجبر الكسير ويقهر الجبابرة</p>
         </article>
-        <article class="name-card" data-search="الْمُتَكَبِّرُ الكبير المتعالي عن صفات الخلق">
+        <article class="name-card modern-card" data-search="الْمُتَكَبِّرُ الكبير المتعالي عن صفات الخلق">
             <span class="name-num">١٠</span>
             <h3 class="name-word">الْمُتَكَبِّرُ</h3>
             <p class="name-mean">الكبير المتعالي عن صفات الخلق</p>
         </article>
-        <article class="name-card" data-search="الْخَالِقُ الذي أوجد الأشياء من العدم">
+        <article class="name-card modern-card" data-search="الْخَالِقُ الذي أوجد الأشياء من العدم">
             <span class="name-num">١١</span>
             <h3 class="name-word">الْخَالِقُ</h3>
             <p class="name-mean">الذي أوجد الأشياء من العدم</p>
         </article>
-        <article class="name-card" data-search="الْبَارِئُ الذي خلق الخلق بلا مثال سابق">
+        <article class="name-card modern-card" data-search="الْبَارِئُ الذي خلق الخلق بلا مثال سابق">
             <span class="name-num">١٢</span>
             <h3 class="name-word">الْبَارِئُ</h3>
             <p class="name-mean">الذي خلق الخلق بلا مثال سابق</p>
         </article>
-        <article class="name-card" data-search="الْمُصَوِّرُ الذي صوّر المخلوقات كما شاء">
+        <article class="name-card modern-card" data-search="الْمُصَوِّرُ الذي صوّر المخلوقات كما شاء">
             <span class="name-num">١٣</span>
             <h3 class="name-word">الْمُصَوِّرُ</h3>
             <p class="name-mean">الذي صوّر المخلوقات كما شاء</p>
         </article>
-        <article class="name-card" data-search="الْغَفَّارُ كثير المغفرة لذنوب عباده">
+        <article class="name-card modern-card" data-search="الْغَفَّارُ كثير المغفرة لذنوب عباده">
             <span class="name-num">١٤</span>
             <h3 class="name-word">الْغَفَّارُ</h3>
             <p class="name-mean">كثير المغفرة لذنوب عباده</p>
         </article>
-        <article class="name-card" data-search="الْقَهَّارُ القاهر لكل شيء">
+        <article class="name-card modern-card" data-search="الْقَهَّارُ القاهر لكل شيء">
             <span class="name-num">١٥</span>
             <h3 class="name-word">الْقَهَّارُ</h3>
             <p class="name-mean">القاهر لكل شيء</p>
         </article>
-        <article class="name-card" data-search="الْوَهَّابُ كثير العطاء بلا مقابل">
+        <article class="name-card modern-card" data-search="الْوَهَّابُ كثير العطاء بلا مقابل">
             <span class="name-num">١٦</span>
             <h3 class="name-word">الْوَهَّابُ</h3>
             <p class="name-mean">كثير العطاء بلا مقابل</p>
         </article>
-        <article class="name-card" data-search="الرَّزَّاقُ الذي يرزق كل مخلوق">
+        <article class="name-card modern-card" data-search="الرَّزَّاقُ الذي يرزق كل مخلوق">
             <span class="name-num">١٧</span>
             <h3 class="name-word">الرَّزَّاقُ</h3>
             <p class="name-mean">الذي يرزق كل مخلوق</p>
         </article>
-        <article class="name-card" data-search="الْفَتَّاحُ الذي يفتح أبواب الرحمة والرزق">
+        <article class="name-card modern-card" data-search="الْفَتَّاحُ الذي يفتح أبواب الرحمة والرزق">
             <span class="name-num">١٨</span>
             <h3 class="name-word">الْفَتَّاحُ</h3>
             <p class="name-mean">الذي يفتح أبواب الرحمة والرزق</p>
         </article>
-        <article class="name-card" data-search="الْعَلِيمُ المحيط علمه بكل شيء">
+        <article class="name-card modern-card" data-search="الْعَلِيمُ المحيط علمه بكل شيء">
             <span class="name-num">١٩</span>
             <h3 class="name-word">الْعَلِيمُ</h3>
             <p class="name-mean">المحيط علمه بكل شيء</p>
         </article>
-        <article class="name-card" data-search="الْقَابِضُ الذي يقبض الرزق والأرواح بحكمته">
+        <article class="name-card modern-card" data-search="الْقَابِضُ الذي يقبض الرزق والأرواح بحكمته">
             <span class="name-num">٢٠</span>
             <h3 class="name-word">الْقَابِضُ</h3>
             <p class="name-mean">الذي يقبض الرزق والأرواح بحكمته</p>
         </article>
-        <article class="name-card" data-search="الْبَاسِطُ الذي يبسط الرزق ويوسّعه">
+        <article class="name-card modern-card" data-search="الْبَاسِطُ الذي يبسط الرزق ويوسّعه">
             <span class="name-num">٢١</span>
             <h3 class="name-word">الْبَاسِطُ</h3>
             <p class="name-mean">الذي يبسط الرزق ويوسّعه</p>
         </article>
-        <article class="name-card" data-search="الْخَافِضُ الذي يخفض أهل الكبر">
+        <article class="name-card modern-card" data-search="الْخَافِضُ الذي يخفض أهل الكبر">
             <span class="name-num">٢٢</span>
             <h3 class="name-word">الْخَافِضُ</h3>
             <p class="name-mean">الذي يخفض أهل الكبر</p>
         </article>
-        <article class="name-card" data-search="الرَّافِعُ الذي يرفع أهل الطاعة درجات">
+        <article class="name-card modern-card" data-search="الرَّافِعُ الذي يرفع أهل الطاعة درجات">
             <span class="name-num">٢٣</span>
             <h3 class="name-word">الرَّافِعُ</h3>
             <p class="name-mean">الذي يرفع أهل الطاعة درجات</p>
         </article>
-        <article class="name-card" data-search="الْمُعِزُّ الذي يعز من يشاء">
+        <article class="name-card modern-card" data-search="الْمُعِزُّ الذي يعز من يشاء">
             <span class="name-num">٢٤</span>
             <h3 class="name-word">الْمُعِزُّ</h3>
             <p class="name-mean">الذي يعز من يشاء</p>
         </article>
-        <article class="name-card" data-search="الْمُذِلُّ الذي يذل من يشاء بعدله">
+        <article class="name-card modern-card" data-search="الْمُذِلُّ الذي يذل من يشاء بعدله">
             <span class="name-num">٢٥</span>
             <h3 class="name-word">الْمُذِلُّ</h3>
             <p class="name-mean">الذي يذل من يشاء بعدله</p>
         </article>
-        <article class="name-card" data-search="السَّمِيعُ الذي يسمع كل شيء">
+        <article class="name-card modern-card" data-search="السَّمِيعُ الذي يسمع كل شيء">
             <span class="name-num">٢٦</span>
             <h3 class="name-word">السَّمِيعُ</h3>
             <p class="name-mean">الذي يسمع كل شيء</p>
         </article>
-        <article class="name-card" data-search="الْبَصِيرُ الذي يرى كل شيء">
+        <article class="name-card modern-card" data-search="الْبَصِيرُ الذي يرى كل شيء">
             <span class="name-num">٢٧</span>
             <h3 class="name-word">الْبَصِيرُ</h3>
             <p class="name-mean">الذي يرى كل شيء</p>
         </article>
-        <article class="name-card" data-search="الْحَكَمُ الحاكم الذي لا يُرد حكمه">
+        <article class="name-card modern-card" data-search="الْحَكَمُ الحاكم الذي لا يُرد حكمه">
             <span class="name-num">٢٨</span>
             <h3 class="name-word">الْحَكَمُ</h3>
             <p class="name-mean">الحاكم الذي لا يُرد حكمه</p>
         </article>
-        <article class="name-card" data-search="الْعَدْلُ الذي لا يجور في حكمه">
+        <article class="name-card modern-card" data-search="الْعَدْلُ الذي لا يجور في حكمه">
             <span class="name-num">٢٩</span>
             <h3 class="name-word">الْعَدْلُ</h3>
             <p class="name-mean">الذي لا يجور في حكمه</p>
         </article>
-        <article class="name-card" data-search="اللَّطِيفُ البَرّ بعباده، اللطيف في تدبيره">
+        <article class="name-card modern-card" data-search="اللَّطِيفُ البَرّ بعباده، اللطيف في تدبيره">
             <span class="name-num">٣٠</span>
             <h3 class="name-word">اللَّطِيفُ</h3>
             <p class="name-mean">البَرّ بعباده، اللطيف في تدبيره</p>
         </article>
-        <article class="name-card" data-search="الْخَبِيرُ العالم ببواطن الأمور">
+        <article class="name-card modern-card" data-search="الْخَبِيرُ العالم ببواطن الأمور">
             <span class="name-num">٣١</span>
             <h3 class="name-word">الْخَبِيرُ</h3>
             <p class="name-mean">العالم ببواطن الأمور</p>
         </article>
-        <article class="name-card" data-search="الْحَلِيمُ الذي لا يعاجل بالعقوبة">
+        <article class="name-card modern-card" data-search="الْحَلِيمُ الذي لا يعاجل بالعقوبة">
             <span class="name-num">٣٢</span>
             <h3 class="name-word">الْحَلِيمُ</h3>
             <p class="name-mean">الذي لا يعاجل بالعقوبة</p>
         </article>
-        <article class="name-card" data-search="الْعَظِيمُ ذو العظمة والجلال">
+        <article class="name-card modern-card" data-search="الْعَظِيمُ ذو العظمة والجلال">
             <span class="name-num">٣٣</span>
             <h3 class="name-word">الْعَظِيمُ</h3>
             <p class="name-mean">ذو العظمة والجلال</p>
         </article>
-        <article class="name-card" data-search="الْغَفُورُ الذي يغفر الذنوب كلها">
+        <article class="name-card modern-card" data-search="الْغَفُورُ الذي يغفر الذنوب كلها">
             <span class="name-num">٣٤</span>
             <h3 class="name-word">الْغَفُورُ</h3>
             <p class="name-mean">الذي يغفر الذنوب كلها</p>
         </article>
-        <article class="name-card" data-search="الشَّكُورُ الذي يثيب على القليل بالكثير">
+        <article class="name-card modern-card" data-search="الشَّكُورُ الذي يثيب على القليل بالكثير">
             <span class="name-num">٣٥</span>
             <h3 class="name-word">الشَّكُورُ</h3>
             <p class="name-mean">الذي يثيب على القليل بالكثير</p>
         </article>
-        <article class="name-card" data-search="الْعَلِيُّ المرتفع فوق كل شيء">
+        <article class="name-card modern-card" data-search="الْعَلِيُّ المرتفع فوق كل شيء">
             <span class="name-num">٣٦</span>
             <h3 class="name-word">الْعَلِيُّ</h3>
             <p class="name-mean">المرتفع فوق كل شيء</p>
         </article>
-        <article class="name-card" data-search="الْكَبِيرُ الكبير في ذاته وصفاته">
+        <article class="name-card modern-card" data-search="الْكَبِيرُ الكبير في ذاته وصفاته">
             <span class="name-num">٣٧</span>
             <h3 class="name-word">الْكَبِيرُ</h3>
             <p class="name-mean">الكبير في ذاته وصفاته</p>
         </article>
-        <article class="name-card" data-search="الْحَفِيظُ الذي يحفظ خلقه وأعمالهم">
+        <article class="name-card modern-card" data-search="الْحَفِيظُ الذي يحفظ خلقه وأعمالهم">
             <span class="name-num">٣٨</span>
             <h3 class="name-word">الْحَفِيظُ</h3>
             <p class="name-mean">الذي يحفظ خلقه وأعمالهم</p>
         </article>
-        <article class="name-card" data-search="الْمُقِيتُ الذي يطعم خلقه ويقوتهم">
+        <article class="name-card modern-card" data-search="الْمُقِيتُ الذي يطعم خلقه ويقوتهم">
             <span class="name-num">٣٩</span>
             <h3 class="name-word">الْمُقِيتُ</h3>
             <p class="name-mean">الذي يطعم خلقه ويقوتهم</p>
         </article>
-        <article class="name-card" data-search="الْحَسِيبُ الذي يكفي عباده ويحاسبهم">
+        <article class="name-card modern-card" data-search="الْحَسِيبُ الذي يكفي عباده ويحاسبهم">
             <span class="name-num">٤٠</span>
             <h3 class="name-word">الْحَسِيبُ</h3>
             <p class="name-mean">الذي يكفي عباده ويحاسبهم</p>
         </article>
-        <article class="name-card" data-search="الْجَلِيلُ ذو الجلال والعظمة">
+        <article class="name-card modern-card" data-search="الْجَلِيلُ ذو الجلال والعظمة">
             <span class="name-num">٤١</span>
             <h3 class="name-word">الْجَلِيلُ</h3>
             <p class="name-mean">ذو الجلال والعظمة</p>
         </article>
-        <article class="name-card" data-search="الْكَرِيمُ كثير الخير والجود">
+        <article class="name-card modern-card" data-search="الْكَرِيمُ كثير الخير والجود">
             <span class="name-num">٤٢</span>
             <h3 class="name-word">الْكَرِيمُ</h3>
             <p class="name-mean">كثير الخير والجود</p>
         </article>
-        <article class="name-card" data-search="الرَّقِيبُ الذي لا يغيب عنه شيء">
+        <article class="name-card modern-card" data-search="الرَّقِيبُ الذي لا يغيب عنه شيء">
             <span class="name-num">٤٣</span>
             <h3 class="name-word">الرَّقِيبُ</h3>
             <p class="name-mean">الذي لا يغيب عنه شيء</p>
         </article>
-        <article class="name-card" data-search="الْمُجِيبُ الذي يجيب دعاء الداعي">
+        <article class="name-card modern-card" data-search="الْمُجِيبُ الذي يجيب دعاء الداعي">
             <span class="name-num">٤٤</span>
             <h3 class="name-word">الْمُجِيبُ</h3>
             <p class="name-mean">الذي يجيب دعاء الداعي</p>
         </article>
-        <article class="name-card" data-search="الْوَاسِعُ الواسع في علمه ورحمته">
+        <article class="name-card modern-card" data-search="الْوَاسِعُ الواسع في علمه ورحمته">
             <span class="name-num">٤٥</span>
             <h3 class="name-word">الْوَاسِعُ</h3>
             <p class="name-mean">الواسع في علمه ورحمته</p>
         </article>
-        <article class="name-card" data-search="الْحَكِيمُ الذي يضع الأمور في مواضعها">
+        <article class="name-card modern-card" data-search="الْحَكِيمُ الذي يضع الأمور في مواضعها">
             <span class="name-num">٤٦</span>
             <h3 class="name-word">الْحَكِيمُ</h3>
             <p class="name-mean">الذي يضع الأمور في مواضعها</p>
         </article>
-        <article class="name-card" data-search="الْوَدُودُ المحب لعباده الصالحين">
+        <article class="name-card modern-card" data-search="الْوَدُودُ المحب لعباده الصالحين">
             <span class="name-num">٤٧</span>
             <h3 class="name-word">الْوَدُودُ</h3>
             <p class="name-mean">المحب لعباده الصالحين</p>
         </article>
-        <article class="name-card" data-search="الْمَجِيدُ ذو المجد والشرف">
+        <article class="name-card modern-card" data-search="الْمَجِيدُ ذو المجد والشرف">
             <span class="name-num">٤٨</span>
             <h3 class="name-word">الْمَجِيدُ</h3>
             <p class="name-mean">ذو المجد والشرف</p>
         </article>
-        <article class="name-card" data-search="الْبَاعِثُ الذي يبعث الخلق يوم القيامة">
+        <article class="name-card modern-card" data-search="الْبَاعِثُ الذي يبعث الخلق يوم القيامة">
             <span class="name-num">٤٩</span>
             <h3 class="name-word">الْبَاعِثُ</h3>
             <p class="name-mean">الذي يبعث الخلق يوم القيامة</p>
         </article>
-        <article class="name-card" data-search="الشَّهِيدُ الحاضر الذي لا يغيب عنه شيء">
+        <article class="name-card modern-card" data-search="الشَّهِيدُ الحاضر الذي لا يغيب عنه شيء">
             <span class="name-num">٥٠</span>
             <h3 class="name-word">الشَّهِيدُ</h3>
             <p class="name-mean">الحاضر الذي لا يغيب عنه شيء</p>
         </article>
-        <article class="name-card" data-search="الْحَقُّ الثابت الذي لا يزول">
+        <article class="name-card modern-card" data-search="الْحَقُّ الثابت الذي لا يزول">
             <span class="name-num">٥١</span>
             <h3 class="name-word">الْحَقُّ</h3>
             <p class="name-mean">الثابت الذي لا يزول</p>
         </article>
-        <article class="name-card" data-search="الْوَكِيلُ الكافي لمن توكل عليه">
+        <article class="name-card modern-card" data-search="الْوَكِيلُ الكافي لمن توكل عليه">
             <span class="name-num">٥٢</span>
             <h3 class="name-word">الْوَكِيلُ</h3>
             <p class="name-mean">الكافي لمن توكل عليه</p>
         </article>
-        <article class="name-card" data-search="الْقَوِيُّ التام القوة">
+        <article class="name-card modern-card" data-search="الْقَوِيُّ التام القوة">
             <span class="name-num">٥٣</span>
             <h3 class="name-word">الْقَوِيُّ</h3>
             <p class="name-mean">التام القوة</p>
         </article>
-        <article class="name-card" data-search="الْمَتِينُ الشديد القوة الذي لا يضعف">
+        <article class="name-card modern-card" data-search="الْمَتِينُ الشديد القوة الذي لا يضعف">
             <span class="name-num">٥٤</span>
             <h3 class="name-word">الْمَتِينُ</h3>
             <p class="name-mean">الشديد القوة الذي لا يضعف</p>
         </article>
-        <article class="name-card" data-search="الْوَلِيُّ الناصر لعباده المؤمنين">
+        <article class="name-card modern-card" data-search="الْوَلِيُّ الناصر لعباده المؤمنين">
             <span class="name-num">٥٥</span>
             <h3 class="name-word">الْوَلِيُّ</h3>
             <p class="name-mean">الناصر لعباده المؤمنين</p>
         </article>
-        <article class="name-card" data-search="الْحَمِيدُ المحمود على كل حال">
+        <article class="name-card modern-card" data-search="الْحَمِيدُ المحمود على كل حال">
             <span class="name-num">٥٦</span>
             <h3 class="name-word">الْحَمِيدُ</h3>
             <p class="name-mean">المحمود على كل حال</p>
         </article>
-        <article class="name-card" data-search="الْمُحْصِي الذي أحصى كل شيء عددًا">
+        <article class="name-card modern-card" data-search="الْمُحْصِي الذي أحصى كل شيء عددًا">
             <span class="name-num">٥٧</span>
             <h3 class="name-word">الْمُحْصِي</h3>
             <p class="name-mean">الذي أحصى كل شيء عددًا</p>
         </article>
-        <article class="name-card" data-search="الْمُبْدِئُ الذي بدأ الخلق ابتداءً">
+        <article class="name-card modern-card" data-search="الْمُبْدِئُ الذي بدأ الخلق ابتداءً">
             <span class="name-num">٥٨</span>
             <h3 class="name-word">الْمُبْدِئُ</h3>
             <p class="name-mean">الذي بدأ الخلق ابتداءً</p>
         </article>
-        <article class="name-card" data-search="الْمُعِيدُ الذي يعيد الخلق بعد الفناء">
+        <article class="name-card modern-card" data-search="الْمُعِيدُ الذي يعيد الخلق بعد الفناء">
             <span class="name-num">٥٩</span>
             <h3 class="name-word">الْمُعِيدُ</h3>
             <p class="name-mean">الذي يعيد الخلق بعد الفناء</p>
         </article>
-        <article class="name-card" data-search="الْمُحْيِي الذي يحيي ويمنح الحياة">
+        <article class="name-card modern-card" data-search="الْمُحْيِي الذي يحيي ويمنح الحياة">
             <span class="name-num">٦٠</span>
             <h3 class="name-word">الْمُحْيِي</h3>
             <p class="name-mean">الذي يحيي ويمنح الحياة</p>
         </article>
-        <article class="name-card" data-search="الْمُمِيتُ الذي كتب الموت على خلقه">
+        <article class="name-card modern-card" data-search="الْمُمِيتُ الذي كتب الموت على خلقه">
             <span class="name-num">٦١</span>
             <h3 class="name-word">الْمُمِيتُ</h3>
             <p class="name-mean">الذي كتب الموت على خلقه</p>
         </article>
-        <article class="name-card" data-search="الْحَيُّ الدائم الحياة الذي لا يموت">
+        <article class="name-card modern-card" data-search="الْحَيُّ الدائم الحياة الذي لا يموت">
             <span class="name-num">٦٢</span>
             <h3 class="name-word">الْحَيُّ</h3>
             <p class="name-mean">الدائم الحياة الذي لا يموت</p>
         </article>
-        <article class="name-card" data-search="الْقَيُّومُ القائم بنفسه المقيم لغيره">
+        <article class="name-card modern-card" data-search="الْقَيُّومُ القائم بنفسه المقيم لغيره">
             <span class="name-num">٦٣</span>
             <h3 class="name-word">الْقَيُّومُ</h3>
             <p class="name-mean">القائم بنفسه المقيم لغيره</p>
         </article>
-        <article class="name-card" data-search="الْوَاجِدُ الذي لا يعجزه شيء ولا يفقده شيء">
+        <article class="name-card modern-card" data-search="الْوَاجِدُ الذي لا يعجزه شيء ولا يفقده شيء">
             <span class="name-num">٦٤</span>
             <h3 class="name-word">الْوَاجِدُ</h3>
             <p class="name-mean">الذي لا يعجزه شيء ولا يفقده شيء</p>
         </article>
-        <article class="name-card" data-search="الْمَاجِدُ ذو المجد والكرم">
+        <article class="name-card modern-card" data-search="الْمَاجِدُ ذو المجد والكرم">
             <span class="name-num">٦٥</span>
             <h3 class="name-word">الْمَاجِدُ</h3>
             <p class="name-mean">ذو المجد والكرم</p>
         </article>
-        <article class="name-card" data-search="الْوَاحِدُ الفرد الذي لا شريك له">
+        <article class="name-card modern-card" data-search="الْوَاحِدُ الفرد الذي لا شريك له">
             <span class="name-num">٦٦</span>
             <h3 class="name-word">الْوَاحِدُ</h3>
             <p class="name-mean">الفرد الذي لا شريك له</p>
         </article>
-        <article class="name-card" data-search="الْأَحَدُ المنفرد بالوحدانية">
+        <article class="name-card modern-card" data-search="الْأَحَدُ المنفرد بالوحدانية">
             <span class="name-num">٦٧</span>
             <h3 class="name-word">الْأَحَدُ</h3>
             <p class="name-mean">المنفرد بالوحدانية</p>
         </article>
-        <article class="name-card" data-search="الصَّمَدُ الذي تصمد إليه الخلائق في حوائجها">
+        <article class="name-card modern-card" data-search="الصَّمَدُ الذي تصمد إليه الخلائق في حوائجها">
             <span class="name-num">٦٨</span>
             <h3 class="name-word">الصَّمَدُ</h3>
             <p class="name-mean">الذي تصمد إليه الخلائق في حوائجها</p>
         </article>
-        <article class="name-card" data-search="الْقَادِرُ الذي لا يعجزه شيء">
+        <article class="name-card modern-card" data-search="الْقَادِرُ الذي لا يعجزه شيء">
             <span class="name-num">٦٩</span>
             <h3 class="name-word">الْقَادِرُ</h3>
             <p class="name-mean">الذي لا يعجزه شيء</p>
         </article>
-        <article class="name-card" data-search="الْمُقْتَدِرُ التام القدرة على كل شيء">
+        <article class="name-card modern-card" data-search="الْمُقْتَدِرُ التام القدرة على كل شيء">
             <span class="name-num">٧٠</span>
             <h3 class="name-word">الْمُقْتَدِرُ</h3>
             <p class="name-mean">التام القدرة على كل شيء</p>
         </article>
-        <article class="name-card" data-search="الْمُقَدِّمُ الذي يقدم من يشاء">
+        <article class="name-card modern-card" data-search="الْمُقَدِّمُ الذي يقدم من يشاء">
             <span class="name-num">٧١</span>
             <h3 class="name-word">الْمُقَدِّمُ</h3>
             <p class="name-mean">الذي يقدم من يشاء</p>
         </article>
-        <article class="name-card" data-search="الْمُؤَخِّرُ الذي يؤخر من يشاء بحكمته">
+        <article class="name-card modern-card" data-search="الْمُؤَخِّرُ الذي يؤخر من يشاء بحكمته">
             <span class="name-num">٧٢</span>
             <h3 class="name-word">الْمُؤَخِّرُ</h3>
             <p class="name-mean">الذي يؤخر من يشاء بحكمته</p>
         </article>
-        <article class="name-card" data-search="الْأَوَّلُ الذي ليس قبله شيء">
+        <article class="name-card modern-card" data-search="الْأَوَّلُ الذي ليس قبله شيء">
             <span class="name-num">٧٣</span>
             <h3 class="name-word">الْأَوَّلُ</h3>
             <p class="name-mean">الذي ليس قبله شيء</p>
         </article>
-        <article class="name-card" data-search="الْآخِرُ الذي ليس بعده شيء">
+        <article class="name-card modern-card" data-search="الْآخِرُ الذي ليس بعده شيء">
             <span class="name-num">٧٤</span>
             <h3 class="name-word">الْآخِرُ</h3>
             <p class="name-mean">الذي ليس بعده شيء</p>
         </article>
-        <article class="name-card" data-search="الظَّاهِرُ الظاهر بأدلته وآثاره">
+        <article class="name-card modern-card" data-search="الظَّاهِرُ الظاهر بأدلته وآثاره">
             <span class="name-num">٧٥</span>
             <h3 class="name-word">الظَّاهِرُ</h3>
             <p class="name-mean">الظاهر بأدلته وآثاره</p>
         </article>
-        <article class="name-card" data-search="الْبَاطِنُ العالم بما خفي عن خلقه">
+        <article class="name-card modern-card" data-search="الْبَاطِنُ العالم بما خفي عن خلقه">
             <span class="name-num">٧٦</span>
             <h3 class="name-word">الْبَاطِنُ</h3>
             <p class="name-mean">العالم بما خفي عن خلقه</p>
         </article>
-        <article class="name-card" data-search="الْوَالِي المالك المتصرف في أمور خلقه">
+        <article class="name-card modern-card" data-search="الْوَالِي المالك المتصرف في أمور خلقه">
             <span class="name-num">٧٧</span>
             <h3 class="name-word">الْوَالِي</h3>
             <p class="name-mean">المالك المتصرف في أمور خلقه</p>
         </article>
-        <article class="name-card" data-search="الْمُتَعَالِي المرتفع عن كل نقص">
+        <article class="name-card modern-card" data-search="الْمُتَعَالِي المرتفع عن كل نقص">
             <span class="name-num">٧٨</span>
             <h3 class="name-word">الْمُتَعَالِي</h3>
             <p class="name-mean">المرتفع عن كل نقص</p>
         </article>
-        <article class="name-card" data-search="الْبَرُّ المحسن إلى عباده">
+        <article class="name-card modern-card" data-search="الْبَرُّ المحسن إلى عباده">
             <span class="name-num">٧٩</span>
             <h3 class="name-word">الْبَرُّ</h3>
             <p class="name-mean">المحسن إلى عباده</p>
         </article>
-        <article class="name-card" data-search="التَّوَّابُ الذي يقبل توبة عباده">
+        <article class="name-card modern-card" data-search="التَّوَّابُ الذي يقبل توبة عباده">
             <span class="name-num">٨٠</span>
             <h3 class="name-word">التَّوَّابُ</h3>
             <p class="name-mean">الذي يقبل توبة عباده</p>
         </article>
-        <article class="name-card" data-search="الْمُنْتَقِمُ الذي ينتقم من الظالمين">
+        <article class="name-card modern-card" data-search="الْمُنْتَقِمُ الذي ينتقم من الظالمين">
             <span class="name-num">٨١</span>
             <h3 class="name-word">الْمُنْتَقِمُ</h3>
             <p class="name-mean">الذي ينتقم من الظالمين</p>
         </article>
-        <article class="name-card" data-search="الْعَفُوُّ الذي يعفو عن السيئات">
+        <article class="name-card modern-card" data-search="الْعَفُوُّ الذي يعفو عن السيئات">
             <span class="name-num">٨٢</span>
             <h3 class="name-word">الْعَفُوُّ</h3>
             <p class="name-mean">الذي يعفو عن السيئات</p>
         </article>
-        <article class="name-card" data-search="الرَّءُوفُ شديد الرحمة والرأفة">
+        <article class="name-card modern-card" data-search="الرَّءُوفُ شديد الرحمة والرأفة">
             <span class="name-num">٨٣</span>
             <h3 class="name-word">الرَّءُوفُ</h3>
             <p class="name-mean">شديد الرحمة والرأفة</p>
         </article>
-        <article class="name-card" data-search="مَالِكُ الْمُلْكِ المتصرف في ملكه كيف يشاء">
+        <article class="name-card modern-card" data-search="مَالِكُ الْمُلْكِ المتصرف في ملكه كيف يشاء">
             <span class="name-num">٨٤</span>
             <h3 class="name-word">مَالِكُ الْمُلْكِ</h3>
             <p class="name-mean">المتصرف في ملكه كيف يشاء</p>
         </article>
-        <article class="name-card" data-search="ذُو الْجَلَالِ وَالْإِكْرَامِ ذو العظمة والفضل">
+        <article class="name-card modern-card" data-search="ذُو الْجَلَالِ وَالْإِكْرَامِ ذو العظمة والفضل">
             <span class="name-num">٨٥</span>
             <h3 class="name-word">ذُو الْجَلَالِ وَالْإِكْرَامِ</h3>
             <p class="name-mean">ذو العظمة والفضل</p>
         </article>
-        <article class="name-card" data-search="الْمُقْسِطُ العادل في حكمه">
+        <article class="name-card modern-card" data-search="الْمُقْسِطُ العادل في حكمه">
             <span class="name-num">٨٦</span>
             <h3 class="name-word">الْمُقْسِطُ</h3>
             <p class="name-mean">العادل في حكمه</p>
         </article>
-        <article class="name-card" data-search="الْجَامِعُ الذي يجمع الخلائق ليوم الحساب">
+        <article class="name-card modern-card" data-search="الْجَامِعُ الذي يجمع الخلائق ليوم الحساب">
             <span class="name-num">٨٧</span>
             <h3 class="name-word">الْجَامِعُ</h3>
             <p class="name-mean">الذي يجمع الخلائق ليوم الحساب</p>
         </article>
-        <article class="name-card" data-search="الْغَنِيُّ الذي لا يحتاج إلى أحد">
+        <article class="name-card modern-card" data-search="الْغَنِيُّ الذي لا يحتاج إلى أحد">
             <span class="name-num">٨٨</span>
             <h3 class="name-word">الْغَنِيُّ</h3>
             <p class="name-mean">الذي لا يحتاج إلى أحد</p>
         </article>
-        <article class="name-card" data-search="الْمُغْنِي الذي يغني من يشاء من عباده">
+        <article class="name-card modern-card" data-search="الْمُغْنِي الذي يغني من يشاء من عباده">
             <span class="name-num">٨٩</span>
             <h3 class="name-word">الْمُغْنِي</h3>
             <p class="name-mean">الذي يغني من يشاء من عباده</p>
         </article>
-        <article class="name-card" data-search="الْمَانِعُ الذي يمنع بحكمته ما يشاء">
+        <article class="name-card modern-card" data-search="الْمَانِعُ الذي يمنع بحكمته ما يشاء">
             <span class="name-num">٩٠</span>
             <h3 class="name-word">الْمَانِعُ</h3>
             <p class="name-mean">الذي يمنع بحكمته ما يشاء</p>
         </article>
-        <article class="name-card" data-search="الضَّارُّ الذي لا يقع ضر إلا بإذنه">
+        <article class="name-card modern-card" data-search="الضَّارُّ الذي لا يقع ضر إلا بإذنه">
             <span class="name-num">٩١</span>
             <h3 class="name-word">الضَّارُّ</h3>
             <p class="name-mean">الذي لا يقع ضر إلا بإذنه</p>
         </article>
-        <article class="name-card" data-search="النَّافِعُ الذي كل النفع من عنده">
+        <article class="name-card modern-card" data-search="النَّافِعُ الذي كل النفع من عنده">
             <span class="name-num">٩٢</span>
             <h3 class="name-word">النَّافِعُ</h3>
             <p class="name-mean">الذي كل النفع من عنده</p>
         </article>
-        <article class="name-card" data-search="النُّورُ الذي يهدي ويهدي به">
+        <article class="name-card modern-card" data-search="النُّورُ الذي يهدي ويهدي به">
             <span class="name-num">٩٣</span>
             <h3 class="name-word">النُّورُ</h3>
             <p class="name-mean">الذي يهدي ويهدي به</p>
         </article>
-        <article class="name-card" data-search="الْهَادِي الذي يهدي خلقه إلى الحق">
+        <article class="name-card modern-card" data-search="الْهَادِي الذي يهدي خلقه إلى الحق">
             <span class="name-num">٩٤</span>
             <h3 class="name-word">الْهَادِي</h3>
             <p class="name-mean">الذي يهدي خلقه إلى الحق</p>
         </article>
-        <article class="name-card" data-search="الْبَدِيعُ الذي خلق الخلق على غير مثال">
+        <article class="name-card modern-card" data-search="الْبَدِيعُ الذي خلق الخلق على غير مثال">
             <span class="name-num">٩٥</span>
             <h3 class="name-word">الْبَدِيعُ</h3>
             <p class="name-mean">الذي خلق الخلق على غير مثال</p>
         </article>
-        <article class="name-card" data-search="الْبَاقِي الذي لا يفنى">
+        <article class="name-card modern-card" data-search="الْبَاقِي الذي لا يفنى">
             <span class="name-num">٩٦</span>
             <h3 class="name-word">الْبَاقِي</h3>
             <p class="name-mean">الذي لا يفنى</p>
         </article>
-        <article class="name-card" data-search="الْوَارِثُ الذي يبقى بعد فناء الخلق">
+        <article class="name-card modern-card" data-search="الْوَارِثُ الذي يبقى بعد فناء الخلق">
             <span class="name-num">٩٧</span>
             <h3 class="name-word">الْوَارِثُ</h3>
             <p class="name-mean">الذي يبقى بعد فناء الخلق</p>
         </article>
-        <article class="name-card" data-search="الرَّشِيدُ الذي أفعاله كلها رشد وحكمة">
+        <article class="name-card modern-card" data-search="الرَّشِيدُ الذي أفعاله كلها رشد وحكمة">
             <span class="name-num">٩٨</span>
             <h3 class="name-word">الرَّشِيدُ</h3>
             <p class="name-mean">الذي أفعاله كلها رشد وحكمة</p>
         </article>
-        <article class="name-card" data-search="الصَّبُورُ الذي لا يعاجل العصاة بالعقوبة">
+        <article class="name-card modern-card" data-search="الصَّبُورُ الذي لا يعاجل العصاة بالعقوبة">
             <span class="name-num">٩٩</span>
             <h3 class="name-word">الصَّبُورُ</h3>
             <p class="name-mean">الذي لا يعاجل العصاة بالعقوبة</p>
@@ -559,15 +560,15 @@
 
 <nav aria-label="أقسام التطبيق" class="bottom-nav-fixed">
     <div class="nav-inner">
-        <a href="index.html?v=4.5.7" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
-        <a href="quran.html?v=4.5.7" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
-        <a href="azkar.html?v=4.5.7" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
-        <a href="prayer.html?v=4.5.7" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
-        <a href="more.html?v=4.5.7" class="nav-item-bottom active" aria-current="page"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
+        <a href="index.html?v=4.7.21" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+        <a href="quran.html?v=4.7.21" class="nav-item-bottom"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+        <a href="azkar.html?v=4.7.21" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+        <a href="prayer.html?v=4.7.21" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
+        <a href="more.html?v=4.7.21" class="nav-item-bottom active" aria-current="page"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
     </div>
 </nav>
 
-<script src="js/theme-2.0.js?v=4.5.7"></script>
+<script src="js/theme-2.0.js?v=4.7.21"></script>
 <script>
 (function(){
     const input = document.getElementById('namesSearch');

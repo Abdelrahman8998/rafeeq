@@ -7,6 +7,7 @@
   const load = (key) => { try { return JSON.parse(localStorage.getItem('rafiq.' + key)); } catch { return null; } };
   const cityOK = (c) => c && typeof c.name === 'string' && Number.isFinite(c.latitude) && Number.isFinite(c.longitude) && Math.abs(c.latitude) <= 90 && Math.abs(c.longitude) <= 180 && typeof c.timezone === 'string';
   const ar = (n) => Number(n).toLocaleString('ar-EG');
+  const METHOD_NAMES = {Egyptian:'الهيئة المصرية', MuslimWorldLeague:'رابطة العالم الإسلامي', UmmAlQura:'أم القرى', NorthAmerica:'أمريكا الشمالية', Karachi:'كراتشي', Dubai:'دبي', Kuwait:'الكويت', Qatar:'قطر', Singapore:'سنغافورة', Turkey:'تركيا'};
 
   function autoMethod(zone) {
     return ({'Africa/Cairo':'Egyptian','Asia/Riyadh':'UmmAlQura','Asia/Dubai':'Dubai','Asia/Kuwait':'Kuwait','Asia/Qatar':'Qatar','Asia/Karachi':'Karachi','Asia/Singapore':'Singapore','Europe/Istanbul':'Turkey'})[zone] || (/^America\/(New_York|Chicago|Denver|Los_Angeles|Toronto|Vancouver|Edmonton|Phoenix|Detroit)$/.test(zone) ? 'NorthAmerica' : 'MuslimWorldLeague');
@@ -28,9 +29,21 @@
     }
     const savedMethod = load('method');
     const madhab = load('asr') === 'hanafi' ? 'hanafi' : 'shafi';
-    const timeFmt = new Intl.DateTimeFormat('ar-EG', {timeZone:city.timezone, hour:'numeric', minute:'2-digit', hour12:true});
+    const timeFmt = new Intl.DateTimeFormat('ar-EG', {timeZone:city.timezone, hour:'2-digit', minute:'2-digit', hour12:true});
+    // ساعة واحدة لكل المواقيت: ١٢ ساعة بدون صفر في الأول، زي ما بيقرأها الناس.
+    const fmtTime = (ms) => timeFmt.format(ms).replace(/^\u0660/, '');
     const dayFmt = new Intl.DateTimeFormat('en-GB', {timeZone:city.timezone, year:'numeric', month:'2-digit', day:'2-digit'});
     const method = (savedMethod && window.PrayerCalculator.CalculationMethod[savedMethod]) ? savedMethod : autoMethod(city.timezone);
+    const explicit = !!(savedMethod && window.PrayerCalculator.CalculationMethod[savedMethod]);
+    const methodEl = document.getElementById('npMethod');
+    // N9: من غير مدينة محفوظة، المواقيت اللي فوق مش مواقيت بلده — لازم تتقال بصراحة
+    // في نفس السطر اللي بيشرح مصدر الحساب، مش في سطر جديد ولا كارت جديد.
+    if (methodEl) {
+      methodEl.textContent = savedCity
+        ? 'حساب المواقيت: ' + (METHOD_NAMES[method] || method) + (explicit ? '' : ' • تلقائي')
+        : 'المواقيت دي لمدينة افتراضية';
+      methodEl.classList.toggle('is-default-city', !savedCity);
+    }
     const params = window.PrayerCalculator.CalculationMethod[method]();
     params.madhab = madhab === 'hanafi' ? window.PrayerCalculator.Madhab.Hanafi : window.PrayerCalculator.Madhab.Shafi;
     const coords = new window.PrayerCalculator.Coordinates(city.latitude, city.longitude);
@@ -74,10 +87,14 @@
       if (!next) { nameEl.textContent = 'غير متاحة'; timeEl.textContent = '––'; leftEl.textContent = ''; return; }
       const tomorrow = dayFmt.format(next.when) !== dayFmt.format(now);
       const nameText = names[next.key] + (tomorrow ? ' (بكرة)' : '');
-      const timeText = timeFmt.format(next.when);
+      const timeText = fmtTime(next.when);
       const total = Math.max(0, Math.ceil((next.when - now) / 1000));
-      const h = Math.floor(total / 3600), m = Math.floor(total / 60) % 60, s = total % 60;
-      const leftText = h > 0 ? ('باقي ' + ar(h) + 'س ' + ar(m) + 'د') : ('باقي ' + ar(m) + 'د ' + ar(s) + 'ث');
+      const h = Math.floor(total / 3600);
+      const m = Math.max(0, Math.min(59, Math.floor(total / 60) % 60));
+      const s = Math.max(0, Math.min(59, total % 60));
+      const leftText = h > 0
+        ? ('باقي ' + ar(h) + ' ساعة و' + ar(m) + ' دقيقة')
+        : ('باقي ' + ar(m) + ' دقيقة و' + ar(s) + ' ثانية');
       // كل ثانية بنكتب بس اللي اتغير فعلاً، بدل ما نلمس الـ DOM كله كل ثانية.
       if (nameEl.textContent !== nameText) nameEl.textContent = nameText;
       if (timeEl.textContent !== timeText) timeEl.textContent = timeText;

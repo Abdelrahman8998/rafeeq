@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- لون النافذة قبل ما الصفحة ترسم: أخضر زي الهيدر، عشان مايبانش أسود ولا أبيض في اللحظة دي. -->
+    <color name="app_window_bg">#0A6C58</color>
+
+    <!--
+      ثيم التطبيق: شريط الحالة وشريط التنقل شفافين تمامًا، والصفحة هي اللي بتمتد
+      تحتهما وترسم الخلفية. مفيش أي لون بيتحط في طبقة النظام.
+    -->
+    <style name="AppTheme.Base" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+        <item name="android:windowBackground">@color/app_window_bg</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+
+    <style name="AppTheme" parent="AppTheme.Base" />
+</resources>

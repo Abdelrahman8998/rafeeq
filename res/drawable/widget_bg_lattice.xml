@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- نقشة خفيفة: خطوط قطرية متقاطعة بتخفت ناحية الأطراف عشان الزوايا المدورة تفضل نضيفة. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+    <path android:pathData="M-200.0,0 h1.1 L1.1,200 h-1.1 Z M-200.0,0 h1.1 L-398.9,200 h-1.1 Z M-180.0,0 h1.1 L21.1,200 h-1.1 Z M-180.0,0 h1.1 L-378.9,200 h-1.1 Z M-160.0,0 h1.1 L41.1,200 h-1.1 Z M-160.0,0 h1.1 L-358.9,200 h-1.1 Z M-140.0,0 h1.1 L61.1,200 h-1.1 Z M-140.0,0 h1.1 L-338.9,200 h-1.1 Z M-120.0,0 h1.1 L81.1,200 h-1.1 Z M-120.0,0 h1.1 L-318.9,200 h-1.1 Z M-100.0,0 h1.1 L101.1,200 h-1.1 Z M-100.0,0 h1.1 L-298.9,200 h-1.1 Z M-80.0,0 h1.1 L121.1,200 h-1.1 Z M-80.0,0 h1.1 L-278.9,200 h-1.1 Z M-60.0,0 h1.1 L141.1,200 h-1.1 Z M-60.0,0 h1.1 L-258.9,200 h-1.1 Z M-40.0,0 h1.1 L161.1,200 h-1.1 Z M-40.0,0 h1.1 L-238.9,200 h-1.1 Z M-20.0,0 h1.1 L181.1,200 h-1.1 Z M-20.0,0 h1.1 L-218.9,200 h-1.1 Z M0.0,0 h1.1 L201.1,200 h-1.1 Z M0.0,0 h1.1 L-198.9,200 h-1.1 Z M20.0,0 h1.1 L221.1,200 h-1.1 Z M20.0,0 h1.1 L-178.9,200 h-1.1 Z M40.0,0 h1.1 L241.1,200 h-1.1 Z M40.0,0 h1.1 L-158.9,200 h-1.1 Z M60.0,0 h1.1 L261.1,200 h-1.1 Z M60.0,0 h1.1 L-138.9,200 h-1.1 Z M80.0,0 h1.1 L281.1,200 h-1.1 Z M80.0,0 h1.1 L-118.9,200 h-1.1 Z M100.0,0 h1.1 L301.1,200 h-1.1 Z M100.0,0 h1.1 L-98.9,200 h-1.1 Z M120.0,0 h1.1 L321.1,200 h-1.1 Z M120.0,0 h1.1 L-78.9,200 h-1.1 Z M140.0,0 h1.1 L341.1,200 h-1.1 Z M140.0,0 h1.1 L-58.9,200 h-1.1 Z M160.0,0 h1.1 L361.1,200 h-1.1 Z M160.0,0 h1.1 L-38.9,200 h-1.1 Z M180.0,0 h1.1 L381.1,200 h-1.1 Z M180.0,0 h1.1 L-18.9,200 h-1.1 Z M200.0,0 h1.1 L401.1,200 h-1.1 Z M200.0,0 h1.1 L1.1,200 h-1.1 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="100"
+                android:centerY="100"
+                android:gradientRadius="130"
+                android:startColor="#1A2F6B57"
+                android:endColor="#002F6B57" />
+        </aapt:attr>
+    </path>
+</vector>

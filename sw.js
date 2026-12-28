@@ -1,6 +1,6 @@
 /* رفيق المسلم: عامل خدمة واحد يخزّن التطبيق مرة واحدة ويخدمه من المخزون.
    لا تكرار: كل ملف يتخزن بنسخة واحدة، والبحث يستخدم نفس النسخة. */
-const VERSION = '4.5.7'; // لازم يتغير مع كل إصدار، وإلا المتصفح يفضل يخدم نسخة قديمة
+const VERSION = '4.7.21'; // لازم يتغير مع كل إصدار، وإلا المتصفح يفضل يخدم نسخة قديمة
 const CACHE = 'rafeeq-' + VERSION;
 
 const CORE = [
@@ -16,7 +16,7 @@ const CORE = [
   './settings.html',
   './privacy.html',
   './sources.html',
-  './data/ayat-index.json',
+  './battery.html',
   './more.html',
   './assets/shell-1.2.css',
   './assets/refinements-1.4.css',
@@ -46,9 +46,10 @@ const CORE = [
   './js/home-prayer-1.0.js',
   './audio/adhan/adhan-minshawi.mp3',
   './audio/adhan/adhan-refat.mp3',
-  './audio/adhan/adhan-ismail.mp3',
-  './audio/adhan/adhan-toubar.mp3',
-  './audio/adhan/adhan-naqshabandy.mp3',
+  './audio/adhan/adhan-alafasy.mp3',
+  './audio/adhan/adhan-nafees.mp3',
+  './audio/adhan/adhan-ozcan.mp3',
+  './js/hls.min.js',
   './audio/adhan/adhan-husary.mp3',
   './quran.json',
   './data/adhkar/index.json',
@@ -73,7 +74,7 @@ const CORE = [
   './data/adhkar/s-19.json',
   './names.html',
   './settings.html',
-  './data/ayat-index.json'
+  './data/ayat-daily.json'
 ];
 
 self.addEventListener('install', (event) => {
@@ -119,7 +120,7 @@ self.addEventListener('fetch', (event) => {
       // الصفحات: الشبكة الأول، والمخزون لما النت يقطع
       try {
         const response = await fetch(request);
-        if (response && response.ok && response.type === 'basic') cache.put(key, response.clone());
+        if (response && response.status === 200 && response.type === 'basic') cache.put(key, response.clone());
         return response;
       } catch (error) {
         const cachedPage = await cache.match(key);
@@ -136,14 +137,14 @@ self.addEventListener('fetch', (event) => {
       const cachedAsset = await cache.match(key);
       if (cachedAsset) {
         fetch(request).then((response) => {
-          if (response && response.ok && response.type === 'basic') cache.put(key, response.clone());
+          if (response && response.status === 200 && response.type === 'basic') cache.put(key, response.clone());
         }).catch(() => {});
         return cachedAsset;
       }
     }
     try {
       const response = await fetch(request);
-      if (response && response.ok && response.type === 'basic') cache.put(key, response.clone());
+      if (response && response.status === 200 && response.type === 'basic') cache.put(key, response.clone());
       return response;
     } catch (error) {
       const cachedFallback = await cache.match(key);
