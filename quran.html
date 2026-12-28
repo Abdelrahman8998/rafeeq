@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <script src="js/safe-area-1.0.js?v=4.7.22"></script>
+    <script src="js/safe-area-1.0.js?v=4.7.23"></script>
     <title>القرآن الكريم</title>
 
 
@@ -13,7 +13,7 @@
         // بيانات المصحف بتتحمّل كـJSON بدل ملف جافاسكريبت: نفس البيانات بالظبط،
         // بس JSON.parse أسرع من تجهيز سكريبت بالحجم ده، ومش بيقفل الـmain thread
         // في أول الصفحة قبل ما الهيدر يترسم.
-        window.quranDataReady = fetch('quran.json?v=4.7.22').then(function (r) { return r.json(); })
+        window.quranDataReady = fetch('quran.json?v=4.7.23').then(function (r) { return r.json(); })
             .then(function (d) { window.quranDb = d; return d; })
             .catch(function () { return null; });
     </script>
@@ -592,7 +592,22 @@
         .share-preview img { width: 100%; border-radius: 16px; display: block; border: 1px solid #E4EDE8; }
         .share-preview .share-actions { display: flex; gap: 8px; margin-top: 8px; }
         .share-preview .share-actions button { flex: 1; min-height: 42px; border-radius: 12px; border: 1px solid #D7E3DC; background: #fff; color: #234C3E; font-weight:800;font-size:.82rem;font-family:Cairo, sans-serif; cursor: pointer; }
-        .share-preview .share-actions button.primary { background: #0A6C58; border-color: #0A6C58; color: #fff; }</style>
+        .share-preview .share-actions button.primary { background: #0A6C58; border-color: #0A6C58; color: #fff; }        /* ---- v1.9: القارئ ملء الشاشة، زر التشغيل الدائم، خط التقدم ---- */
+        body.page-quran.reading .bottom-nav-fixed{display:none}
+        body.page-quran.reading #quranViewer{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+        .play-fab{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;border:0;background:var(--primary,#0A6C58);color:#fff;display:none;align-items:center;justify-content:center;font-size:1.1rem;line-height:1;box-shadow:0 6px 16px rgba(10,108,88,.26);z-index:1700;cursor:pointer;padding:0}
+        .play-fab.show{display:inline-flex}
+        .play-fab:active{transform:scale(.96)}
+        body.dark-mode .play-fab{background:#1E7A63;color:#F2EADA;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+        .reader-progress{position:fixed;left:0;right:0;bottom:0;height:3px;background:rgba(10,108,88,.12);z-index:1690;display:none}
+        .reader-progress.show{display:block}
+        .reader-progress i{display:block;height:100%;width:0;background:var(--primary,#0A6C58);transition:width .12s linear}
+        body.dark-mode .reader-progress{background:rgba(212,175,55,.14)}
+        body.dark-mode .reader-progress i{background:#D4AF37}
+        .sheet-backdrop.dock{background:rgba(11,27,21,.16)}
+        .sheet-backdrop.dock .sheet{max-height:64vh;box-shadow:0 -8px 28px rgba(16,47,38,.16)}
+        body.dark-mode .sheet-backdrop.dock{background:rgba(0,0,0,.34)}
+    </style>
     <style>
         /* v1.8: متابعة القراءة، البحث الذكي، حجم الخط، الوضع الليلي */
         .search-row{display:flex;align-items:stretch;gap:8px;max-width:520px;margin:0 auto 12px}
@@ -732,15 +747,15 @@
     <meta name="theme-color" content="#0a6c58">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="stylesheet" href="assets/fa/css/icons.css">
-    <link rel="stylesheet" href="assets/shell-1.2.css?v=4.7.22">
-    <link rel="stylesheet" href="assets/refinements-1.4.css?v=4.7.22">
-    <script defer src="js/pwa-1.9.js?v=4.7.22"></script>
-    <link rel="stylesheet" href="assets/app-2.0.css?v=4.7.22">
-    <link rel="stylesheet" href="assets/dark-2.0.css?v=4.7.22">
-    <link rel="stylesheet" href="assets/safe-area-1.0.css?v=4.7.22">
-    <link rel="stylesheet" href="assets/picker-1.0.css?v=4.7.22">
-    <link rel="stylesheet" href="assets/ui-1.0.css?v=4.7.22">
-    <link rel="stylesheet" href="assets/nextprayer-1.0.css?v=4.7.22">
+    <link rel="stylesheet" href="assets/shell-1.2.css?v=4.7.23">
+    <link rel="stylesheet" href="assets/refinements-1.4.css?v=4.7.23">
+    <script defer src="js/pwa-1.9.js?v=4.7.23"></script>
+    <link rel="stylesheet" href="assets/app-2.0.css?v=4.7.23">
+    <link rel="stylesheet" href="assets/dark-2.0.css?v=4.7.23">
+    <link rel="stylesheet" href="assets/safe-area-1.0.css?v=4.7.23">
+    <link rel="stylesheet" href="assets/picker-1.0.css?v=4.7.23">
+    <link rel="stylesheet" href="assets/ui-1.0.css?v=4.7.23">
+    <link rel="stylesheet" href="assets/nextprayer-1.0.css?v=4.7.23">
 </head>
 <body class="page-quran">
 <a data-np-strip="paper" href="prayer.html"></a>
@@ -936,18 +951,21 @@
     </div>
 </div>
 
+<button type="button" id="readerPlayFab" class="play-fab" aria-label="تشغيل التلاوة من موضعك"><i class="fas fa-play" aria-hidden="true"></i></button>
+<div class="reader-progress" id="readerProgress" aria-hidden="true"><i></i></div>
+
 <nav aria-label="أقسام التطبيق" class="bottom-nav-fixed">
     <div class="nav-inner">
-        <a href="index.html?home=1&v=4.7.22" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
-        <a href="quran.html?v=4.7.22" class="nav-item-bottom active" aria-current="page"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
-        <a href="azkar.html?v=4.7.22" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
-        <a href="prayer.html?v=4.7.22" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
-        <a href="more.html?v=4.7.22" class="nav-item-bottom"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
+        <a href="index.html?home=1&v=4.7.23" class="nav-item-bottom"><i class="fas fa-home" aria-hidden="true"></i><span>الرئيسية</span></a>
+        <a href="quran.html?v=4.7.23" class="nav-item-bottom active" aria-current="page"><i class="fas fa-book-quran" aria-hidden="true"></i><span>المصحف</span></a>
+        <a href="azkar.html?v=4.7.23" class="nav-item-bottom"><i class="fas fa-hands-praying" aria-hidden="true"></i><span>الأذكار</span></a>
+        <a href="prayer.html?v=4.7.23" class="nav-item-bottom"><i class="fas fa-clock" aria-hidden="true"></i><span>المواقيت</span></a>
+        <a href="more.html?v=4.7.23" class="nav-item-bottom"><i class="fas fa-ellipsis" aria-hidden="true"></i><span>المزيد</span></a>
     </div>
 </nav>
 
-<script src="js/num-1.0.js?v=4.7.22"></script>
-<script src="js/reading-1.8.js?v=4.7.22"></script>
+<script src="js/num-1.0.js?v=4.7.23"></script>
+<script src="js/reading-1.8.js?v=4.7.23"></script>
 <script>
     let fullQuranData = [];
     let currentMode = 'read'; 
@@ -1026,6 +1044,7 @@
         if (headerTick) return;
         headerTick = requestAnimationFrame(() => {
             headerTick = 0;
+            updateReaderProgress();
             const floatingHeader = document.getElementById('floatingHeader');
             const vh = document.getElementById('viewerHeader');
             const show = currentMode === 'read' &&
@@ -1037,6 +1056,14 @@
             }
         });
     }, { passive: true });
+
+    // لمسة على فراغ الصفحة تظهر شريط الأدوات وتخفيه، وزر التشغيل بيفضل ظاهر
+    document.getElementById('ayahsContainer').addEventListener('click', function (e) {
+        if (e.target.closest && (e.target.closest('.playable-ayah') || e.target.closest('.ayah-number'))) return;
+        const fh = document.getElementById('floatingHeader');
+        headerShown = !fh.classList.contains('show');
+        fh.classList.toggle('show', headerShown);
+    });
 
     function switchMode(mode) {
         currentMode = mode;
@@ -1066,6 +1093,9 @@
     const readerTriggers=[document.getElementById('reciterButton'),document.getElementById('floatReciterButton')];
     const shortReaderNames={'ar.husary':'الحصري','ar.minshawi':'المنشاوي'};
     let readerOpener;
+    // آخر قارئ اختاره المستخدم بيفضل محفوظ، وزر التشغيل الدائم بيستأنفه
+    try { const savedReaderReciter = localStorage.getItem('rafiq.readerReciter'); if (savedReaderReciter && shortReaderNames[savedReaderReciter]) currentReciter = savedReaderReciter; } catch (e) {}
+    updateReaderChoice();
     function updateReaderChoice() {
         for (const button of readerTriggers) {
             button.querySelector('[data-reader-reciter]').textContent=shortReaderNames[currentReciter];
@@ -1085,6 +1115,7 @@
         const value=button.dataset.ayahReciter;
         if (value!==currentReciter) {
             currentReciter=value;
+            try { localStorage.setItem('rafiq.readerReciter', value); } catch (e) {}
             updateReaderChoice();
             if(currentGlobalAyahNumber!==null&&!audioPlayer.paused) playAyah(currentGlobalAyahNumber,false);
         }
@@ -1164,6 +1195,7 @@
         const viewer = document.getElementById('quranViewer');
         viewer.style.display = 'block';
         document.body.classList.add('reading');
+        syncReaderChrome();
         
         viewer.classList.remove('fade-up');
         void viewer.offsetWidth;
@@ -1268,11 +1300,51 @@
         document.getElementById('floatStopAudioBtn').style.display = 'none';
     }
 
+    /* ---- v1.9: زر التشغيل الدائم وخط التقدم ---- */
+    const readerFab = document.getElementById('readerPlayFab');
+    const readerProgressEl = document.getElementById('readerProgress');
+    const readerProgressBar = readerProgressEl.querySelector('i');
+    function readerOpenNow() {
+        const v = document.getElementById('quranViewer');
+        return currentMode === 'read' && !!v && v.style.display === 'block';
+    }
+    function updateReaderProgress() {
+        if (!readerOpenNow()) return;
+        const span = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = span > 60 ? Math.min(1, Math.max(0, window.scrollY / span)) : 0;
+        readerProgressBar.style.width = (ratio * 100).toFixed(1) + '%';
+    }
+    function syncReaderChrome() {
+        const on = readerOpenNow();
+        readerFab.classList.toggle('show', on);
+        readerProgressEl.classList.toggle('show', on);
+        const playing = on && currentGlobalAyahNumber !== null && !audioPlayer.paused;
+        readerFab.innerHTML = '<i class="fas ' + (playing ? 'fa-pause' : 'fa-play') + '" aria-hidden="true"></i>';
+        readerFab.setAttribute('aria-label', playing ? 'إيقاف التلاوة مؤقتًا' : 'تشغيل التلاوة من موضعك');
+        updateReaderProgress();
+    }
+    function toggleReaderPlay() {
+        if (!readerOpenNow()) return;
+        if (currentGlobalAyahNumber !== null && !audioPlayer.paused) { audioPlayer.pause(); syncReaderChrome(); return; }
+        if (currentGlobalAyahNumber !== null && audioPlayer.paused && audioPlayer.getAttribute('src')) {
+            audioPlayer.play().catch(function () {}); syncReaderChrome(); return;
+        }
+        const ayah = nearestAyahAtMiddle();
+        const globalNum = ayah >= 1 ? currentSurahAyahsList[ayah - 1] : null;
+        if (globalNum) playAyah(globalNum);
+        syncReaderChrome();
+    }
+    if (readerFab) readerFab.addEventListener('click', toggleReaderPlay);
+    audioPlayer.addEventListener('play', syncReaderChrome);
+    audioPlayer.addEventListener('pause', syncReaderChrome);
+    audioPlayer.addEventListener('ended', function () { setTimeout(syncReaderChrome, 40); });
+
     function closeViewer() {
         stopAudio();
         document.getElementById('floatingHeader').classList.remove('show');
         document.getElementById('quranViewer').style.display = 'none';
         document.body.classList.remove('reading');
+        syncReaderChrome();
         document.getElementById('surahGrid').style.display = 'grid';
         updateResumeBanner(false);
         updateSurahCardMark(currentSurahNumber);
@@ -2218,11 +2290,13 @@
         document.querySelector('#ayahSheet .sheet-actions').hidden = false;
         paintFavButton();
         document.getElementById('sheetTafsirBody').innerHTML = '<p class="loading">اضغط «مفضلة» لحفظ الآية، أو استنى التفسير…</p>';
+        document.getElementById('ayahSheet').classList.add('dock');
         document.getElementById('ayahSheet').hidden = false;
         loadTafsir(s, a);
     }
 
     function closeSheet() {
+        document.getElementById('ayahSheet').classList.remove('dock');
         document.getElementById('ayahSheet').hidden = true;
     }
 
@@ -2270,7 +2344,7 @@
         if (tafsirCache[s] && tafsirCache[s][a]) { show(tafsirCache[s][a]); return; }
         body.innerHTML = '<p class="loading">بنجيب التفسير…</p>';
         var url = 'https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/ar-tafsir-muyassar/' + s + '/' + a + '.json';
-        var localUrl = 'data/tafsir/' + s + '.json?v=4.7.22';
+        var localUrl = 'data/tafsir/' + s + '.json?v=4.7.23';
         function run(attempt) {
             // من غير إنترنت: منستناش محاولات هتفشل، نقول له على طول.
             if (typeof navigator !== 'undefined' && navigator.onLine === false) {
@@ -2390,10 +2464,10 @@
     refreshFavCount();
 
 </script>
-<script src="js/theme-2.0.js?v=4.7.22">
+<script src="js/theme-2.0.js?v=4.7.23">
 </script>
-    <script defer src="js/picker-1.0.js?v=4.7.22"></script>
-<script defer src="js/prayer-calculator.js?v=4.7.22"></script>
-<script defer src="js/nextprayer-strip-1.0.js?v=4.7.22"></script>
+    <script defer src="js/picker-1.0.js?v=4.7.23"></script>
+<script defer src="js/prayer-calculator.js?v=4.7.23"></script>
+<script defer src="js/nextprayer-strip-1.0.js?v=4.7.23"></script>
 </body>
 </html>

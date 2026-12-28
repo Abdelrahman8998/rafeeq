@@ -61,7 +61,7 @@ body.page-quran .floating-header{
   border-radius:0 0 20px 20px;
 }
 body.page-quran .floating-header::after{
-  content:'';position:absolute;left:-100vw;right:-100vw;bottom:-22px;height:22px;
+  content:'';position:absolute;left:-100vw;right:-100vw;bottom:-34px;height:34px;
   background:linear-gradient(to bottom, var(--bg-color, #FBF3DD), transparent);
   pointer-events:none;border-radius:0 0 20px 20px;
 }
